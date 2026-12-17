@@ -12,6 +12,30 @@ const cover = (file) => `${CDN}projects/808/${file}`;
 
 window.PROJECTS = [
   {
+    id: "onemall",
+    title: "ONE MALL",
+    kind: "Logo Design & Brand Identity",
+    cats: ["branding"],
+    year: "2026",
+    accent: "#d8d4ff",
+    blurb: "A bold, architectural mark for a shopping mall, built into a full identity system across signage, stationery and digital touchpoints.",
+    url: "https://www.behance.net/gallery/259023169/ONE-MALL-Logo-Design-Brand-Identity",
+    cover: "ce8e86259023169.Y3JvcCwyMDM4LDE1OTQsMzM0OSww.jpg",
+    images: ["50eafa259023169.6b06ffc5ca32a.jpg","502d22259023169.6b06ffc5c82df.jpg","024c57259023169.6b06ffc5c6977.jpg","e9476b259023169.6b06ffc5c587e.jpg","b88670259023169.6b06ffc5cc313.jpg","567715259023169.6b06ffc5c71ee.jpg","fa7717259023169.6b06ffc5c6141.jpg","047af8259023169.6b06ffc5cb332.jpg","53b16f259023169.6b06ffc5c8b28.jpg","26cb9d259023169.6b06ffc5cd2ab.jpg","6a76c7259023169.6b06ffc5c7a5b.jpg","5ee010259023169.6b06ffc5cab3f.jpg","37a738259023169.6b06ffc5cbb04.jpg","df272a259023169.6b06ffc5c9b45.jpg","ef36e8259023169.6b06ffc5ccacd.jpg","1e4247259023169.6b06ffc5c936d.jpg"]
+  },
+  {
+    id: "nbm",
+    title: "NBM — New Best Mix",
+    kind: "Brand Identity & Rebranding",
+    cats: ["branding"],
+    year: "2026",
+    accent: "#7fd1ff",
+    blurb: "Rebranding a ready-mix concrete company: a stronger mark, an industrial colour system and applications from trucks to uniforms.",
+    url: "https://www.behance.net/gallery/258992639/NBM-New-Best-Mix-Brand-Identity-Rebranding",
+    cover: "edeb6e258992639.Y3JvcCwxMzUwLDEwNTUsMCw1Mw.png",
+    images: ["2851fc258992639.6b06587938297.jpg","36304f258992639.6b0658793ddc6.jpg","4d2fe9258992639.6b0658793c98b.jpg","dd72d3258992639.6b06587939bd6.jpg","ab6248258992639.6b06587938f76.jpg","38fbce258992639.6b0658793a4e3.jpg","76bd14258992639.6b0658793872d.jpg","538a59258992639.6b0658793b044.jpg","bf5bc4258992639.6b0658793b438.jpg","39eda7258992639.6b0658793d52e.jpg","855fb7258992639.6b0658793a89d.jpg","2639bf258992639.6b0658793bc19.jpg","70b1c3258992639.6b06587938b7b.jpg","dd4fa5258992639.6b0658793b81c.jpg","dd794f258992639.6b0658793c032.jpg","845d5c258992639.6b0658793cd55.jpg"]
+  },
+  {
     id: "nobilia",
     title: "NOBILIA",
     kind: "Brand Identity Design",
@@ -157,4 +181,16 @@ window.PROJECTS = [
   }
 ];
 
+/* Older Behance projects shown as small archive cards (cover + link only). */
+window.ARCHIVE = [
+  { title: "DLS", kind: "Brand identity", url: "https://www.behance.net/gallery/218601419/DLS-brand-identity", cover: "4449e3218601419.Y3JvcCwxMzQ2LDEwNTMsMjYsMA.jpg" },
+  { title: "Twinky Studio", kind: "Visual identity", url: "https://www.behance.net/gallery/206607607/Twinky-Studio-visual-identity", cover: "93d5c9206607607.Y3JvcCwzMDY4LDI0MDAsMCww.jpg" },
+  { title: "AGRO TH", kind: "Packaging", url: "https://www.behance.net/gallery/199801845/AGRO-TH-Packaging-Project", cover: "291ad2199801845.Y3JvcCwyMDUwLDE2MDQsMTA2LDA.jpg" },
+  { title: "NADC", kind: "Constructions company", url: "https://www.behance.net/gallery/160728123/NADC-Constructions-company", cover: "373844160728123.Y3JvcCwxMjg0LDEwMDQsMjQ4LDc5.png" },
+  { title: "Wisteria", kind: "Online boutique", url: "https://www.behance.net/gallery/147386131/Wisteria-Online-Boutique", cover: "061476147386131.Y3JvcCwyMDQ1LDE2MDAsMTc3LDA.png" },
+  { title: "Dopamine", kind: "Restaurant", url: "https://www.behance.net/gallery/204109095/Dopamine-restaurant-", cover: "c20529204109095.Y3JvcCw5ODgsNzcyLDAsNDc5Mw.jpg" },
+  { title: "Let's Go Driving School", kind: "Social media", url: "https://www.behance.net/gallery/238694889/lets-go-driving-school-Social-Media", cover: "df00e7238694889.Y3JvcCwyMzYyLDE4NDcsMCw1NDk.jpg" },
+  { title: "Farha Pasta", kind: "Social media", url: "https://www.behance.net/gallery/225405479/Farha-Pasta-Social-Media-Design-Project", cover: "0698f3225405479.Y3JvcCwzODM1LDMwMDAsODUsMA.jpg" }
+];
+window.BEHANCE_COUNT = 46;
 window.KAH_IMG = { img, cover };

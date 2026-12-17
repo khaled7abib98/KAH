@@ -1,19 +1,34 @@
-# KAH — Khaled Habib Portfolio
+# KAH — Khaled Habib · Portfolio v3 (3D)
 
-Static site. No build step needed. It runs as-is on GitHub Pages.
+"Brands, built in layers." A scroll-driven 3D journey built with Three.js, GSAP ScrollTrigger and Lenis.
+Everything is static: no build step. It runs as-is on GitHub Pages.
 
-## Publishing on GitHub Pages
-1. Upload everything in this folder (index.html, styles.css, app.js, data.js, assets/, vendor/) to the root of the `KAH` repo, replacing the old files.
-2. In the repo, go to Settings → Pages → Deploy from branch → `main` / root.
-3. Wait about a minute, then open https://khaledhabib-gd.github.io/KAH/
+## Publish on GitHub Pages
+Upload everything in this folder to the root of the `KAH` repo, replacing the old files, then commit.
+The `tools/` folder is optional on the server (it's only for you).
 
-## Adding or editing a project
-Everything lives in `data.js`:
-- `url`: the Behance project link
-- `cover`: the cover file name from Behance
-- `images`: image file names from the project. Open the project on Behance, right-click an image, choose Copy image address, and keep only the part after the last `/`.
-- `cats`: branding / social / advertising (these control the filters)
+## Preview on your Mac before uploading
+The 3D needs a small local server (double-clicking index.html won't load the 3D modules):
+    cd "path/to/this/folder"
+    python3 -m http.server 8000
+Then open http://localhost:8000
+- add `?hq` to the address to force full quality on any machine
+- add `?lite` to preview the light mobile version
 
-To change the 5 big stacked case cards in "Selected work", edit the `FEAT` list in `app.js` (project id + card colours). The hero carousel order is the `ARC` list.
+## Logos strip
+The site reads `assets/logos/logos.json`. To add or remove logos, put the PNGs in your logos folder and run:
+    pip3 install pillow
+    python3 tools/build-logos.py "/Volumes/SSD/#KAH/PORTOFOLIO/PNG LOGOS"
+Every logo is trimmed, turned white and fitted into the same frame automatically.
+Open `assets/logos/logos.json` to edit a logo's `name` (shown on hover) or `url` (opens on click). Your edits are kept the next time you run the script.
 
-A direct link to any project works too: `.../KAH/#project-osool`
+## Projects
+All project data is in `data.js`.
+- The 8 projects in the 3D "Selected work" helix are the `FEATURED` list at the top of `app.js`.
+- Other projects appear under "More work", plus the `ARCHIVE` list (cover + Behance link only).
+
+## Arabic version (EN / AR button)
+- The language button sits in the top bar. The choice is remembered on the visitor's browser.
+- Arabic browsers open in Arabic automatically. Direct links: add `?lang=ar` or `?lang=en` to the address.
+- English text lives in `index.html`; all Arabic text lives in `i18n.js` (one line per element). To change any Arabic wording, edit `i18n.js` only.
+- Project descriptions in Arabic are in `i18n.js` under `projects`, matched by the project id from `data.js`.
