@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Store — Khaled Habib · Plugins &amp; Apps</title>
+  <meta name="description" content="Adobe plugins, scripts and creative workflow tools by Khaled Habib — built for Photoshop, Illustrator and After Effects." />
+  <meta name="theme-color" content="#07070a" />
+  <meta property="og:title" content="KAH Store — Plugins &amp; Apps by Khaled Habib" />
+  <meta property="og:description" content="Adobe plugins, scripts and workflow utilities built from real design studio workflows." />
+  <meta property="og:image" content="assets/khaled-habib-profile.jpg" />
+  <link rel="icon" href="assets/logo-kah.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="store.css" />
+</head>
+<body class="ready">
+  <a class="skip" href="#catalog" data-i18n="skip">Skip to tools &amp; plugins</a>
+
+  <!-- DEEP-SPACE BACKGROUND -->
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div class="store-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span>Open</span></div>
+
+  <!-- HUD -->
+  <div class="hud" aria-hidden="true">
+    <span class="hud-tl mono" data-i18n="hudTl">KAH / Store 2026</span>
+    <span class="hud-tr mono"><span id="clock">--:--</span> <span class="hud-city" data-i18n="hudCity">Cairo</span></span>
+    <span class="hud-bl mono"><b>LAB</b> · <em data-i18n="hudName">Plugins &amp; Apps</em></span>
+    <span class="hud-br mono" data-i18n="hudHint">Click any tool for specs &amp; download</span>
+    <div class="hud-progress"><i id="hudBar"></i></div>
+  </div>
+
+  <!-- PILL NAV -->
+  <nav class="pill" id="pill" aria-label="Primary">
+    <a href="index.html" class="pill-me" aria-label="Khaled Habib, back to portfolio">
+      <img src="assets/khaled-habib-profile.jpg" alt="" width="34" height="34" />
+      <span data-i18n="brandName">Khaled Habib</span>
+    </a>
+    <div class="pill-links">
+      <a href="index.html#work" data-i18n="navWork">Work</a>
+      <a href="index.html#services" data-i18n="navServices">Services</a>
+      <a href="index.html#experience" data-i18n="navExp">Experience</a>
+      <a href="store.html" class="on" data-i18n="navStore">Store</a>
+    </div>
+    <a href="index.html" class="pill-store-mob" data-i18n="navPortfolioMob">Portfolio</a>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language / تغيير اللغة"><span data-l="en">EN</span><span data-l="ar">AR</span></button>
+    <a href="index.html#brief" class="pill-cta"><i class="live"></i><span data-i18n="navCta">Start a project</span></a>
+  </nav>
+
+  <main>
+    <!-- STORE HERO -->
+    <section class="store-hero" id="top">
+      <div class="store-hero-top">
+        <div>
+          <p class="kicker mono"><i class="live"></i><span data-i18n="heroBadge">KAH Lab · Plugins &amp; Apps</span></p>
+          <h1 class="store-title" data-i18n="heroTitle">Tools, built<br />for <em>craft.</em></h1>
+          <p class="store-lede" data-i18n="heroLede">Adobe plugins, scripts and lightweight creative apps engineered from real agency workflows — built to save hours on <strong>Photoshop, Illustrator and After Effects</strong>.</p>
+        </div>
+        <aside class="store-hero-note">
+          <span class="mono" data-i18n="noteEyebrow">Supported platforms</span>
+          <div class="store-apps-row">
+            <span class="app-pill"><b>Ps</b> Photoshop</span>
+            <span class="app-pill"><b>Ai</b> Illustrator</span>
+            <span class="app-pill"><b>Ae</b> After Effects</span>
+            <span class="app-pill"><b>OS</b> macOS &amp; Win</span>
+          </div>
+          <p data-i18n="noteBody">Instant checkout via Gumroad / Lemon Squeezy, direct download for freebies, or quick order via WhatsApp for local payment in Egypt &amp; the Gulf.</p>
+        </aside>
+      </div>
+
+      <ul class="stats store-stats">
+        <li><b><span id="statTotal">0</span></b><span data-i18n="stat1">plugins, scripts &amp; tools in the lab</span></li>
+        <li><b><span>Ps · Ai · Ae</span></b><span data-i18n="stat2">built natively for Adobe Creative Cloud</span></li>
+        <li><b><span>RTL</span></b><span data-i18n="stat3">Arabic &amp; English workflow ready</span></li>
+        <li><b><span>100%</span></b><span data-i18n="stat4">commercial license &amp; direct support</span></li>
+      </ul>
+    </section>
+
+    <!-- CATALOG -->
+    <section class="store-catalog" id="catalog">
+      <header class="sec-head in">
+        <h2 class="sec-title" data-i18n="catTitle">PLUGINS &amp; <u>TOOLS</u></h2>
+        <p data-i18n="catSub">Filter by Adobe app or browse free utilities. Click any product to inspect features, compatibility and download options.</p>
+      </header>
+
+      <div class="store-bar">
+        <div class="store-filters" id="storeFilters" role="tablist" aria-label="Filter products"></div>
+        <label class="store-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="storeSearch" placeholder="Search plugins, scripts…" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="store-grid" id="storeGrid"></div>
+
+      <!-- CUSTOM TOOL REQUEST -->
+      <div class="store-custom">
+        <div>
+          <span class="eyebrow mono" data-i18n="customEyebrow">Custom development</span>
+          <h2 data-i18n="customTitle">Need a custom plugin or script for your studio?</h2>
+          <p data-i18n="customDesc">If your team repeats the same export, layout, or formatting task every day in Photoshop, Illustrator, or After Effects, I can build a custom tool tailored to your workflow.</p>
+        </div>
+        <div class="store-custom-actions">
+          <a href="#" id="customWaBtn" class="btn btn-solid magnetic" target="_blank" rel="noopener" data-i18n="customWa">Request via WhatsApp →</a>
+          <a href="index.html#brief" class="btn btn-line magnetic" data-i18n="customBrief">Start a project</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="f-main">
+      <p class="f-status"><i class="live"></i><span data-i18n="fStatus">Available for freelance projects, custom plugins and full-time remote roles.</span></p>
+      <h2 class="f-title" data-i18n="fTitle">Looking for a designer<br /><span>who turns briefs into brands?</span><br />Let's talk.</h2>
+      <button class="f-mail copy" data-copy="khaledamgadhabib@gmail.com" type="button">khaledamgadhabib@gmail.com <small data-i18n="copyHint">Click to copy</small></button>
+    </div>
+    <div class="f-stripe" aria-hidden="true"><img src="assets/logo-kah.svg" alt="" width="120" height="120" /></div>
+    <div class="f-side">
+      <p class="f-time mono"><span class="ft-place" data-i18n="fPlace">Menoufia, EG</span> · <span id="clock2">--:--</span> · UTC+2</p>
+      <a href="index.html"><span data-i18n="fPortfolio">Back to Portfolio</span>↗</a>
+      <a href="https://www.behance.net/khaled7abib" target="_blank" rel="noopener"><span data-i18n="fBehance">Behance</span>↗</a>
+      <a href="https://www.linkedin.com/in/khaled-habib-b48740171/" target="_blank" rel="noopener"><span data-i18n="fLinkedin">LinkedIn</span>↗</a>
+      <a href="https://wa.me/201552309125" target="_blank" rel="noopener"><span data-i18n="fWa">WhatsApp · +20 155 230 9125</span>↗</a>
+      <div class="f-bottom"><span>© <span id="year"></span> <span class="f-name" data-i18n="brandName">Khaled Habib</span></span><a href="#top" data-i18n="fTop">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" data-i18n="toast">Email copied</div>
+
+  <!-- FLOATING QUICK-REACH WHATSAPP DOCK -->
+  <a href="https://wa.me/201552309125?text=Hi%20Khaled%20%F0%9F%91%8B%20%E2%80%94%20I%27m%20interested%20in%20your%20plugins%20%2F%20design%20services." target="_blank" rel="noopener" class="quick-wa" id="quickWa" aria-label="Chat on WhatsApp">
+    <i class="live"></i>
+    <span data-i18n="quickWa">WhatsApp · Quick order</span>
+  </a>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="case" id="pmModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="case-scroll" id="pmScroll">
+      <button class="case-close" id="pmClose" aria-label="Close product">✕</button>
+      <header class="case-head">
+        <span class="mono" id="pmKind"></span>
+        <h2 id="pmTitle"></h2>
+        <p id="pmTagline"></p>
+      </header>
+
+      <div class="pm-grid">
+        <div class="pm-left">
+          <div class="pm-preview" id="pmPreview"></div>
+          <div class="pm-gallery" id="pmGallery" hidden></div>
+
+          <div class="pm-block">
+            <h3 data-i18n="pmAbout">Overview</h3>
+            <p class="pm-desc" id="pmDesc"></p>
+          </div>
+
+          <div class="pm-block">
+            <h3 data-i18n="pmHighlights">What's included</h3>
+            <ul class="pm-list" id="pmHighlights"></ul>
+          </div>
+
+          <div class="pm-block">
+            <h3 data-i18n="pmCompat">Compatibility</h3>
+            <div class="p-compat" id="pmCompat"></div>
+          </div>
+
+          <div class="pm-block">
+            <h3 data-i18n="pmChangelog">Changelog</h3>
+            <div class="pm-changelog" id="pmChangelog"></div>
+          </div>
+        </div>
+
+        <aside class="pm-ticket" id="pmTicket">
+          <div class="pm-ticket-top">
+            <span class="mono" id="pmTicketVer">v1.0</span>
+            <span class="pm-ticket-status" id="pmTicketStatus"></span>
+          </div>
+          <div class="pm-ticket-price" id="pmTicketPrice"></div>
+          <dl id="pmSpecs"></dl>
+          <div id="pmActions" style="display:grid;gap:10px"></div>
+          <p class="pm-ticket-note" id="pmTicketNote"></p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">←</button>
+    <figure><img id="lbImg" alt="" /><figcaption class="mono" id="lbCap"></figcaption></figure>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">→</button>
+  </div>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script src="store-data.js"></script>
+  <script src="store.js"></script>
+</body>
+</html>

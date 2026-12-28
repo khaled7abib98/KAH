@@ -263,6 +263,38 @@ $("#grid").innerHTML =
 $$("#grid .reveal").forEach((el) => rev.observe(el));
 }
 
+/* store teaser grid: featured plugins & tools from store-data.js */
+function renderStoreTeaser() {
+  const el = $("#storeTeaserGrid");
+  const list = (window.KAH_PRODUCTS || []);
+  if (!el || !list.length) return;
+  const featured = list.filter((p) => p.featured);
+  const items = (featured.length ? featured : list).slice(0, 3);
+  const cfg = window.KAH_STORE_CONFIG || { currency: "$" };
+  const appCode = { ps: "Ps", ai: "Ai", ae: "Ae", app: "APP" };
+  const statusMap = isAR()
+    ? { live: "متاح الآن", free: "مجاني", "coming-soon": "قريبًا" }
+    : { live: "Available", free: "Free", "coming-soon": "Coming Soon" };
+  el.innerHTML = items.map((p) => {
+    const title = isAR() ? (p.title.ar || p.title.en) : p.title.en;
+    const tag = isAR() ? (p.tagline.ar || p.tagline.en) : p.tagline.en;
+    const badge = statusMap[p.status] || p.status;
+    const price = p.status === "free" || p.price === 0 ? (isAR() ? "مجاني" : "FREE") : `${cfg.currency}${p.price}`;
+    const code = appCode[(p.apps || [])[0]] || "KAH";
+    return `
+      <a class="st-card reveal" href="store.html#product-${p.id}" style="--ca:${p.accent || "#9d8cff"}">
+        <div class="st-top">
+          <span class="st-app">${code}</span>
+          <span class="st-badge">${badge}</span>
+        </div>
+        <h3><span>${title}</span><span class="arr" aria-hidden="true">↗</span></h3>
+        <p>${tag}</p>
+        <div class="st-foot-row"><span>${price}</span><span class="st-ver">${p.version}</span></div>
+      </a>`;
+  }).join("");
+  $$("#storeTeaserGrid .reveal").forEach((card) => rev.observe(card));
+}
+
 /* experience ruler (same data as the CV) */
 function ruler() {
   const el = $("#ruler"); if (!el) return;
@@ -396,10 +428,39 @@ document.addEventListener("keydown", (e) => {
    7. Brief builder + copy email
    --------------------------------------------------------- */
 const state = { need: [], timeline: "", budget: "" };
-function selectOpt(name, label) {
+function selectOpt(name, label, clearFirst = false) {
   const g = $(`.opts[data-name="${name}"]`);
+  if (!g) return;
+  if (clearFirst) $$(".opt.on", g).forEach((o) => o.classList.remove("on"));
   $$(".opt", g).forEach((o) => { if (o.dataset.key === label && !o.classList.contains("on")) o.click(); });
 }
+
+/* Interactive Service Cards & Packages -> auto-fill Brief Builder & jump */
+$$(".svc-card[data-svc]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const key = card.dataset.svc;
+    selectOpt("need", key, true);
+    const msg = isAR() && AR && AR.js.svcMsgs ? (AR.js.svcMsgs[key] || card.dataset.svcMsg) : card.dataset.svcMsg;
+    if (msg) $("#fMsg").value = msg;
+    updateBrief();
+    go("#brief");
+    setTimeout(() => $("#fName")?.focus({ preventScroll: true }), 900);
+  });
+});
+
+$$(".pkg-btn").forEach((btn, idx) => {
+  btn.addEventListener("click", () => {
+    const needs = (btn.dataset.pkgNeed || "").split(",").map((s) => s.trim()).filter(Boolean);
+    needs.forEach((n, i) => selectOpt("need", n, i === 0));
+    if (btn.dataset.pkgTime) selectOpt("timeline", btn.dataset.pkgTime, true);
+    if (btn.dataset.pkgBudget) selectOpt("budget", btn.dataset.pkgBudget, true);
+    const msg = isAR() && AR && AR.js.pkgMsgs ? (AR.js.pkgMsgs[idx] || btn.dataset.pkgMsg) : btn.dataset.pkgMsg;
+    if (msg) $("#fMsg").value = msg;
+    updateBrief();
+    go("#brief");
+    setTimeout(() => $("#fName")?.focus({ preventScroll: true }), 900);
+  });
+});
 $$(".opts").forEach((g) => {
   const name = g.dataset.name, multi = !!g.dataset.multi;
   $$(".opt", g).forEach((o) => o.addEventListener("click", () => {
@@ -449,7 +510,7 @@ function setLang(l, first) {
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = isAR() ? AR.description : EN_META.desc;
   applyStatic();
   buildManifesto();
-  renderGrid(); renderFallback(); ruler();
+  renderGrid(); renderStoreTeaser(); renderFallback(); ruler();
   setWork(Math.max(0, workActive), true);
   const sec = document.querySelector(`.chapter[data-ch="${curCh}"]`);
   hudName.textContent = isAR() ? tr("chapters", {})[curCh] : (sec ? sec.dataset.name : hudName.textContent);

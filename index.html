@@ -51,7 +51,9 @@
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#experience">Experience</a>
+      <a href="store.html">Store</a>
     </div>
+    <a href="store.html" class="pill-store-mob">Store</a>
     <button class="lang" id="langBtn" type="button" aria-label="Switch language / تغيير اللغة"><span data-l="en">EN</span><span data-l="ar">AR</span></button>
     <a href="#contact" class="pill-cta"><i class="live"></i>Start a project</a>
   </nav>
@@ -70,6 +72,7 @@
         <div class="hero-cta">
           <a href="#contact" class="btn btn-solid magnetic">Start a project <span aria-hidden="true">→</span></a>
           <a href="#work" class="btn btn-line magnetic">See selected work</a>
+          <a href="store.html" class="btn btn-ghost magnetic">Plugins &amp; Store ↗</a>
         </div>
       </div>
       <p class="hero-note mono" aria-hidden="true">Drag the mark · move your cursor</p>
@@ -140,6 +143,18 @@
       <div class="grid" id="grid"><!-- JS --></div>
     </section>
 
+    <!-- STORE TEASER (Plugins & Apps) -->
+    <section class="store-teaser wrap" id="store-teaser">
+      <header class="sec-head">
+        <h2 class="sec-title">PLUGINS &amp; <u>TOOLS</u></h2>
+        <p>Adobe plugins, scripts and creative workflow utilities I build for designers. <a href="store.html">Open full Store ↗</a></p>
+      </header>
+      <div class="st-grid" id="storeTeaserGrid"><!-- JS --></div>
+      <div class="st-foot">
+        <a href="store.html" class="btn btn-line st-all magnetic">Explore all plugins &amp; apps →</a>
+      </div>
+    </section>
+
     <!-- 04 · SERVICES -->
     <section class="services chapter wrap" id="services" data-ch="04" data-name="Services">
       <header class="sec-head">
@@ -147,13 +162,100 @@
         <p>Six things clients hire me for, often together. Every project ends with organised, ready-to-use files.</p>
       </header>
       <ol class="svc">
-        <li class="svc-card tilt"><span class="mono">01</span><h3>Brand visual identity</h3><p>Logos, colour and type systems, brand rules and the applications that carry them.</p></li>
-        <li class="svc-card tilt"><span class="mono">02</span><h3>Advertising design</h3><p>Campaign key visuals, banners and offer creatives built to convert.</p></li>
-        <li class="svc-card tilt"><span class="mono">03</span><h3>Social media systems</h3><p>Post series, templates and monthly content in Arabic and English.</p></li>
-        <li class="svc-card tilt"><span class="mono">04</span><h3>Packaging &amp; print</h3><p>Labels, boxes, menus and collateral, delivered print-ready.</p></li>
-        <li class="svc-card tilt"><span class="mono">05</span><h3>Creative retouching</h3><p>Product enhancement, compositing and colour treatment.</p></li>
-        <li class="svc-card tilt"><span class="mono">06</span><h3>AI-assisted concepts</h3><p>Moodboards, style routes and fast concept tests before the final craft.</p></li>
+        <li class="svc-card tilt" data-svc="Brand identity" data-svc-msg="I'm looking for a brand visual identity / logo design.">
+          <span class="mono">01</span>
+          <h3>Brand visual identity</h3>
+          <p>Logos, colour and type systems, brand rules and the applications that carry them.</p>
+          <button type="button" class="svc-cta">Request this service <span aria-hidden="true">→</span></button>
+        </li>
+        <li class="svc-card tilt" data-svc="Advertising" data-svc-msg="I need advertising / campaign key visuals.">
+          <span class="mono">02</span>
+          <h3>Advertising design</h3>
+          <p>Campaign key visuals, banners and offer creatives built to convert.</p>
+          <button type="button" class="svc-cta">Request this service <span aria-hidden="true">→</span></button>
+        </li>
+        <li class="svc-card tilt" data-svc="Social media" data-svc-msg="I need a social media design system / monthly content.">
+          <span class="mono">03</span>
+          <h3>Social media systems</h3>
+          <p>Post series, templates and monthly content in Arabic and English.</p>
+          <button type="button" class="svc-cta">Request this service <span aria-hidden="true">→</span></button>
+        </li>
+        <li class="svc-card tilt" data-svc="Print" data-svc-msg="I need packaging / print-ready collateral design.">
+          <span class="mono">04</span>
+          <h3>Packaging &amp; print</h3>
+          <p>Labels, boxes, menus and collateral, delivered print-ready.</p>
+          <button type="button" class="svc-cta">Request this service <span aria-hidden="true">→</span></button>
+        </li>
+        <li class="svc-card tilt" data-svc="Retouching" data-svc-msg="I need creative retouching / product enhancement.">
+          <span class="mono">05</span>
+          <h3>Creative retouching</h3>
+          <p>Product enhancement, compositing and colour treatment.</p>
+          <button type="button" class="svc-cta">Request this service <span aria-hidden="true">→</span></button>
+        </li>
+        <li class="svc-card tilt" data-svc="Not sure yet" data-svc-msg="I'd like to explore AI-assisted visual concepts for my brand.">
+          <span class="mono">06</span>
+          <h3>AI-assisted concepts</h3>
+          <p>Moodboards, style routes and fast concept tests before the final craft.</p>
+          <button type="button" class="svc-cta">Request this service <span aria-hidden="true">→</span></button>
+        </li>
       </ol>
+
+      <!-- POPULAR PACKAGES (Direct Service Ordering) -->
+      <div class="pkgs" id="packages">
+        <div class="pkgs-head">
+          <span class="eyebrow mono">Ready-to-book packages</span>
+          <p class="pkgs-sub">Pick a starting scope to pre-fill your brief in one click — or customize everything below.</p>
+        </div>
+        <div class="pkg-grid">
+          <article class="pkg-card reveal">
+            <div class="pkg-top">
+              <span class="mono">PKG 01</span>
+              <span class="pkg-turn mono">5–7 days</span>
+            </div>
+            <h3>Logo &amp; Brand Mark</h3>
+            <p class="pkg-for">For new brands &amp; startups needing an unmistakable mark fast.</p>
+            <ul class="pkg-list">
+              <li>2–3 distinct logo directions</li>
+              <li>Primary mark, icon &amp; colour palette</li>
+              <li>Arabic &amp; English font pairing</li>
+              <li>Print &amp; web vector source files</li>
+            </ul>
+            <button type="button" class="btn btn-line full pkg-btn" data-pkg-need="Brand identity" data-pkg-time="2–4 weeks" data-pkg-budget="Starter" data-pkg-msg="I want to book the Logo & Brand Mark package.">Order Logo Package →</button>
+          </article>
+
+          <article class="pkg-card pkg-hot reveal">
+            <div class="pkg-top">
+              <span class="mono">PKG 02 · Most popular</span>
+              <span class="pkg-turn mono">2–3 weeks</span>
+            </div>
+            <h3>Full Brand Identity</h3>
+            <p class="pkg-for">Complete visual system built to scale across digital &amp; print.</p>
+            <ul class="pkg-list">
+              <li>Logo suite, patterns &amp; visual language</li>
+              <li>Full colour, type &amp; layout guidelines</li>
+              <li>Stationery, packaging &amp; social starter kit</li>
+              <li>Organised client-ready handover files</li>
+            </ul>
+            <button type="button" class="btn btn-solid full pkg-btn" data-pkg-need="Brand identity" data-pkg-time="2–4 weeks" data-pkg-budget="Standard" data-pkg-msg="I want to book the Full Brand Identity package.">Book Full Identity →</button>
+          </article>
+
+          <article class="pkg-card reveal">
+            <div class="pkg-top">
+              <span class="mono">PKG 03</span>
+              <span class="pkg-turn mono">1–2 weeks / Monthly</span>
+            </div>
+            <h3>Social &amp; Campaign Kit</h3>
+            <p class="pkg-for">Scroll-stopping ads and consistent monthly content that converts.</p>
+            <ul class="pkg-list">
+              <li>Campaign key visuals &amp; offer creatives</li>
+              <li>Reusable Arabic &amp; English post templates</li>
+              <li>Stories, reels covers &amp; ad resize formats</li>
+              <li>Fast turnaround &amp; direct revisions</li>
+            </ul>
+            <button type="button" class="btn btn-line full pkg-btn" data-pkg-need="Social media,Advertising" data-pkg-time="ASAP" data-pkg-budget="Standard" data-pkg-msg="I want to book the Social & Campaign Kit package.">Order Social Kit →</button>
+          </article>
+        </div>
+      </div>
       <ol class="steps">
         <li class="step reveal"><b class="mono">T-03</b><h3>Decode the brief</h3><p>Audience, offer, competitors and tone become one clear creative target.</p></li>
         <li class="step reveal"><b class="mono">T-02</b><h3>Visual routes</h3><p>Moodboards and directions, so you choose a territory, not a guess.</p></li>
@@ -243,6 +345,7 @@
     <div class="f-stripe" aria-hidden="true"><img src="assets/logo-kah.svg" alt="" width="120" height="120" /></div>
     <div class="f-side">
       <p class="f-time mono"><span class="ft-place">Menoufia, EG</span> · <span id="clock2">--:--</span> · UTC+2</p>
+      <a href="store.html"><span>Store · Plugins &amp; Apps</span>↗</a>
       <a href="https://www.behance.net/khaled7abib" target="_blank" rel="noopener"><span>Behance</span>↗</a>
       <a href="https://www.linkedin.com/in/khaled-habib-b48740171/" target="_blank" rel="noopener"><span>LinkedIn</span>↗</a>
       <a href="https://wa.me/201552309125" target="_blank" rel="noopener"><span>WhatsApp · +20 155 230 9125</span>↗</a>
@@ -252,6 +355,12 @@
   </footer>
 
   <div class="toast" id="toast" role="status">Email copied</div>
+
+  <!-- FLOATING QUICK-REACH WHATSAPP DOCK -->
+  <a href="https://wa.me/201552309125?text=Hi%20Khaled%20%F0%9F%91%8B%20%E2%80%94%20I%27d%20like%20to%20discuss%20a%20design%20project%20or%20plugin." target="_blank" rel="noopener" class="quick-wa" id="quickWa" aria-label="Chat on WhatsApp">
+    <i class="live"></i>
+    <span class="qwa-txt">WhatsApp · Quick order</span>
+  </a>
 
   <!-- CASE MODAL -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
@@ -285,6 +394,7 @@
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
   <script src="data.js"></script>
+  <script src="store-data.js"></script>
   <script src="i18n.js"></script>
   <script type="module" src="app.js"></script>
 </body>

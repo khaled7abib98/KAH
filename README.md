@@ -27,6 +27,12 @@ All project data is in `data.js`.
 - The 8 projects in the 3D "Selected work" helix are the `FEATURED` list at the top of `app.js`.
 - Other projects appear under "More work", plus the `ARCHIVE` list (cover + Behance link only).
 
+## Store (Plugins, Scripts & Apps)
+The store lives at `store.html` and reads all products from `store-data.js` (also used for the homepage teaser section).
+- To add a new plugin or app, copy one product block in `store-data.js` and edit its `id`, `title`, `price`, `apps` (`ps`, `ai`, `ae`, `app`), and `status` (`"live"`, `"free"`, or `"coming-soon"`).
+- Put screenshots/covers in `assets/store/` and reference them in `cover` and `gallery`. If `cover` is left empty, a matching KAH blueprint preview is rendered automatically.
+- Supports external checkout links (`buyUrl`, e.g. Gumroad / Lemon Squeezy), direct file download (`downloadUrl`), and automatic WhatsApp ordering.
+
 ## Arabic version (EN / AR button)
 - The language button sits in the top bar. The choice is remembered on the visitor's browser.
 - Arabic browsers open in Arabic automatically. Direct links: add `?lang=ar` or `?lang=en` to the address.
