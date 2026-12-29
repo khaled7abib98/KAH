@@ -526,7 +526,7 @@ html[dir="rtl"] body,html[dir="rtl"] .mono,html[dir="rtl"] .eyebrow,html[dir="rt
 html[dir="rtl"] .hero-note,html[dir="rtl"] .wi-kind,html[dir="rtl"] .layers,html[dir="rtl"] .wi-slides .mono,html[dir="rtl"] .sec-title,html[dir="rtl"] .h2,html[dir="rtl"] .hero-title{letter-spacing:0;text-transform:none}
 html[dir="rtl"] .mono{font-family:"Somar",var(--mono);font-weight:600}
 html[dir="rtl"] .hero-title{font-weight:400;line-height:1.22;font-size:clamp(40px,6.8vw,104px)}
-html[dir="rtl"] .hero-title .line{padding-top:.06em;padding-bottom:.16em}
+html[dir="rtl"] .hero-title .line{padding-top:.3em;margin-top:-.22em;padding-bottom:.18em}
 html[dir="rtl"] .sec-title{font-weight:400;line-height:1.2}
 html[dir="rtl"] .h2,html[dir="rtl"] .wi-title,html[dir="rtl"] .f-title,html[dir="rtl"] .case-head h2{line-height:1.25}
 html[dir="rtl"] .manifesto{line-height:1.65;font-weight:500}
