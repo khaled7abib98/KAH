@@ -13,16 +13,16 @@
 /* ---------- Store Hero ---------- */
 .store-hero{padding:clamp(124px,15vh,170px) var(--pad) clamp(48px,7vh,80px);max-width:var(--max);margin:0 auto;position:relative}
 .store-hero-top{display:grid;grid-template-columns:1.25fr .75fr;gap:32px 48px;align-items:end}
-.store-title{font-family:var(--wide);font-weight:900;font-variation-settings:"wdth" 120;font-size:clamp(44px,7.2vw,108px);line-height:.94;letter-spacing:-.02em;margin:20px 0 22px}
+.store-title{font-family:var(--wide);font-weight:400;font-size:clamp(44px,6.6vw,98px);line-height:1.1;letter-spacing:0;margin:20px 0 22px}
 .store-title em{font-style:normal;background:linear-gradient(95deg,#fff 10%,var(--accent) 55%,#7fd1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.store-lede{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:#c9c6be;max-width:580px}
-.store-lede strong{color:var(--ink);font-weight:600}
+.store-lede{font-size:clamp(17px,1.4vw,20px);line-height:1.58;color:#c9c6be;max-width:580px}
+.store-lede strong{color:var(--ink);font-weight:800}
 .store-hero-note{padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:rgba(20,20,22,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;gap:12px}
 .store-hero-note .mono{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .store-hero-note p{font-size:14px;color:var(--muted);line-height:1.55}
 .store-apps-row{display:flex;flex-wrap:wrap;gap:8px}
 .app-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;color:var(--ink)}
-.app-pill b{font:700 11px var(--wide);color:var(--accent);letter-spacing:.02em}
+.app-pill b{font:800 12px var(--body);color:var(--accent);letter-spacing:.02em}
 
 .store-stats{margin-top:clamp(36px,5vh,56px)}
 
@@ -59,7 +59,7 @@
 .p-bp-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .p-bp-ver{font:500 11px var(--mono);color:rgba(243,241,236,.65);padding:4px 9px;border-radius:999px;border:1px solid rgba(243,241,236,.16);background:rgba(7,7,10,.55)}
 .p-bp-center{display:flex;align-items:center;gap:14px;margin:auto 0}
-.p-bp-icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font:900 18px var(--wide);color:var(--ink-dark);background:var(--ca,var(--accent));box-shadow:0 12px 30px -8px color-mix(in srgb,var(--ca,var(--accent)) 70%,transparent);flex:none}
+.p-bp-icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font:800 19px var(--body);color:var(--ink-dark);background:var(--ca,var(--accent));box-shadow:0 12px 30px -8px color-mix(in srgb,var(--ca,var(--accent)) 70%,transparent);flex:none}
 .p-bp-lines{display:grid;gap:6px;flex:1}
 .p-bp-lines i{display:block;height:6px;border-radius:4px;background:rgba(243,241,236,.18)}
 .p-bp-lines i:first-child{width:76%;background:rgba(243,241,236,.42)}
@@ -74,7 +74,7 @@
 .p-status.soon{color:var(--accent);border-color:rgba(157,140,255,.4)}
 .p-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .p-app-tags{display:flex;gap:5px}
-.p-app-tag{padding:4px 8px;border-radius:8px;font:700 11px var(--wide);background:rgba(7,7,10,.78);border:1px solid var(--line);color:var(--ink)}
+.p-app-tag{padding:4px 8px;border-radius:8px;font:800 11px var(--body);background:rgba(7,7,10,.78);border:1px solid var(--line);color:var(--ink)}
 
 .p-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;position:relative;z-index:1}
 .p-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--ca,var(--accent));margin-bottom:8px}
@@ -97,7 +97,7 @@
 
 /* ---------- Custom Tool CTA Banner ---------- */
 .store-custom{margin-top:clamp(60px,8vw,100px);padding:clamp(28px,4vw,48px);border-radius:26px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(157,140,255,.12),rgba(20,20,22,.85) 55%);display:grid;grid-template-columns:1.35fr auto;gap:24px 40px;align-items:center}
-.store-custom h2{font-family:var(--wide);font-weight:800;font-size:clamp(24px,3.2vw,40px);line-height:1.08;margin:10px 0 10px}
+.store-custom h2{font-family:var(--wide);font-weight:400;font-size:clamp(24px,3.2vw,40px);line-height:1.2;margin:10px 0 10px;letter-spacing:0}
 .store-custom p{color:#c9c6be;font-size:15px;max-width:560px}
 .store-custom-actions{display:flex;gap:12px;flex-wrap:wrap}
 
@@ -137,7 +137,7 @@
 .pm-ticket-note{font-size:12px;color:#555;line-height:1.5;text-align:center;margin-top:2px}
 
 /* ---------- RTL Support for Store ---------- */
-html[dir="rtl"] .store-title{font-weight:800;line-height:1.18;font-size:clamp(38px,6.4vw,88px);letter-spacing:0}
+html[dir="rtl"] .store-title{font-weight:400;line-height:1.22;font-size:clamp(38px,6vw,86px);letter-spacing:0}
 html[dir="rtl"] .store-hero-note .mono,
 html[dir="rtl"] .p-status,
 html[dir="rtl"] .pm-block h3{letter-spacing:0;text-transform:none}
