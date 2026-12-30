@@ -36,6 +36,59 @@ window.KAH_STORE_CONFIG = {
 
 window.KAH_PRODUCTS = [
   {
+    id: "packglass-3d-studio",
+    featured: true,
+    status: "live",        // First live commercial app on KAH Store!
+    category: "app",
+    apps: ["app", "ai", "ps"],
+    version: "v3.0.0",
+    price: 29,
+    oldPrice: 49,
+    accent: "#D71921",
+    badge: { en: "Desktop App · Now Live", ar: "برنامج سطح مكتب · متاح الآن" },
+    title: { en: "PackGlass 3D Studio v3", ar: "PackGlass 3D Studio v3" },
+    tagline: {
+      en: "3D packaging design, live dieline folding & 4K product video studio — runs 100% offline on Mac & Windows.",
+      ar: "استوديو تصميم العبوات ثلاثي الأبعاد وطيّ الدايلاين وفيديو المنتجات بدقة 4K — يعمل محليًا بالكامل على ماك وويندوز."
+    },
+    description: {
+      en: "Our first flagship desktop app built for packaging designers and brand studios. Pick a parametric box template or import your own SVG dieline (CUT/CREASE), apply outside & inside artwork from Illustrator or Photoshop with live 3D folding, and render 4K stills (up to 8192px print textures), GLB 3D models, or 60fps MP4 & transparent WebM product videos. One-time purchase — zero monthly subscriptions.",
+      ar: "أول برنامج رسمي من مختبر KAH مصمّم خصيصًا لمصممي التغليف واستوديوهات الهويات البصرية. اختر قالب عبوة جاهز أو استورد ملف SVG دايلاين خاص بك (CUT/CREASE)، وطبّق تصميمك من إليستريتور أو فوتوشوب مع معاينة طيّ ثلاثية الأبعاد فورية، ثم صدّر صورًا بدقة 4K (خامات طباعة حتى 8192px) أو ملفات 3D GLB أو فيديوهات MP4 وWebM شفافة بسرعة 60 إطارًا. دفعة واحدة مدى الحياة — بدون اشتراك شهري."
+    },
+    compatibility: ["macOS (Apple Silicon & Intel)", "Windows 10/11 (x64)", "Arabic & English UI", "Offline · One-Time"],
+    compatibilityAr: ["ماك (Apple Silicon و Intel)", "ويندوز 10/11 (64-bit)", "واجهة عربية وإنجليزية", "بدون اشتراك شهري"],
+    highlights: {
+      en: [
+        "3 integrated workspaces: Structure (Dieline), Artwork (Outside & Inside), and 3D Studio",
+        "Import custom SVG dielines with automatic CUT & CREASE fold detection",
+        "Export 4K PNG stills (up to 8192px textures), 3D GLB, and 1080p60 / 4K60 MP4 & transparent WebM",
+        "Full native Arabic & English interface with offline .packglass project files",
+        "One-time $29 launch license (Save 41% off $49) — no recurring subscription"
+      ],
+      ar: [
+        "3 مساحات عمل متكاملة: الهيكل والدايلاين، تطبيق التصميم (خارجي وداخلي)، واستوديو الإخراج ثلاثي الأبعاد",
+        "استيراد ملفات SVG Dieline المخصصة مع التعرّف التلقائي على خطوط القصّ والطيّ",
+        "تصدير صور 4K (حتى 8192px) وملفات 3D GLB وفيديوهات 1080p60 / 4K60 بصيغ MP4 وWebM شفاف",
+        "واجهة عربية وإنجليزية أصلية بالكامل مع حفظ مشاريع .packglass محليًا بدون إنترنت",
+        "رخصة شراء لمرة واحدة بسعر الإطلاق $29 بدلًا من $49 (وفّر 41%) بدون أي اشتراك شهري"
+      ]
+    },
+    specs: {
+      format: ".dmg (macOS) + .exe (Win)",
+      size: "100–120 MB",
+      license: { en: "One-Time Purchase · No Subscription", ar: "شراء لمرة واحدة · بدون اشتراك شهري" },
+      updates: { en: "Free v3.x updates included", ar: "تحديثات إصدار v3.x مجانية" }
+    },
+    changelog: [
+      { v: "v3.0.0", date: "Dec 2026", notes: { en: "Public launch release — macOS Apple Silicon, macOS Intel & Windows Portable builds, 4K60 video engine, full Arabic & English UI.", ar: "إصدار الإطلاق الرسمي — نسخ macOS Apple Silicon وIntel وWindows، محرك فيديو 4K60، وواجهة عربية وإنجليزية كاملة." } }
+    ],
+    buyUrl: "",       // Paste Gumroad / Lemon Squeezy checkout URL anytime
+    downloadUrl: "",  // Keep installers private (delivered after purchase, never in public repo)
+    demoUrl: "",
+    cover: "assets/store/packglass-banner.jpg",
+    gallery: ["assets/store/packglass-banner.jpg"]
+  },
+  {
     id: "kah-layer-exporter",
     featured: true,
     status: "coming-soon", // "live" | "free" | "coming-soon"

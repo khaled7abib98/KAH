@@ -344,7 +344,9 @@ function renderStoreTeaser() {
     const title = isAR() ? (p.title.ar || p.title.en) : p.title.en;
     const tag = isAR() ? (p.tagline.ar || p.tagline.en) : p.tagline.en;
     const badge = statusMap[p.status] || p.status;
-    const price = p.status === "free" || p.price === 0 ? (isAR() ? "مجاني" : "FREE") : `${cfg.currency}${p.price}`;
+    const price = p.status === "free" || p.price === 0
+      ? (isAR() ? "مجاني" : "FREE")
+      : (p.oldPrice ? `<s style="opacity:.5;font-size:.82em;margin-inline-end:6px">${cfg.currency}${p.oldPrice}</s>${cfg.currency}${p.price}` : `${cfg.currency}${p.price}`);
     const code = appCode[(p.apps || [])[0]] || "KAH";
     return `
       <a class="st-card reveal" href="store.html#product-${p.id}" style="--ca:#D71921">
