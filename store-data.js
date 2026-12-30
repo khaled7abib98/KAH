@@ -49,11 +49,11 @@ window.KAH_PRODUCTS = [
     title: { en: "KAH Social Packager", ar: "KAH Social Packager" },
     tagline: {
       en: "Export multi-size Arabic & English social campaigns from Photoshop in one click.",
-      ar: "تصدير حملات السوشيال بكل المقاسات بالعربي والإنجليزي من فوتوشوب بضغطة واحدة."
+      ar: "تصدير حملات السوشيال ميديا بجميع المقاسات بالعربية والإنجليزية من فوتوشوب بنقرة واحدة."
     },
     description: {
       en: "Built from real agency workflows. Select your artboards or layer comps, choose platform presets (Instagram 4:5, Stories 9:16, LinkedIn, X, Print), and export clean, client-ready folders with automatic naming and compression.",
-      ar: "مبني من واقع شغل الوكالات اليومي. اختار الأرتبوردز أو الطبقات، وحدد مقاسات المنصات (إنستجرام 4:5، ستوري 9:16، لينكدإن، X، طباعة)، وهيتصدروا في فولدرات منظمة وجاهزة للعميل بتسمية تلقائية وضغط ذكي."
+      ar: "إضافة عملية مستوحاة من سير العمل اليومي في الوكالات. حدّد الأرتبوردز أو الطبقات، واختر مقاسات المنصات المطلوبة (إنستجرام 4:5، ستوري 9:16، لينكدإن، X، والطباعة)، ليتم تصديرها في مجلدات منظّمة وجاهزة للعميل بتسمية تلقائية وضغط ذكي يحافظ على الجودة."
     },
     compatibility: ["Photoshop CC 2023+", "macOS & Windows", "UXP Native"],
     compatibilityAr: ["Photoshop CC 2023+", "ماك وويندوز", "UXP أصلي"],
@@ -65,10 +65,10 @@ window.KAH_PRODUCTS = [
         "Custom preset saving per client brand"
       ],
       ar: [
-        "تصدير جماعي بضغطة واحدة لإنستجرام وستوري وتيك توك ولينكدإن",
-        "تنظيم تلقائي للفولدرات وتسمية ذكية بالعربي والإنجليزي",
-        "ضبط تلقائي للحدة وتحويل الألوان لـ sRGB للويب",
-        "حفظ إعدادات مخصصة لكل عميل أو براند"
+        "تصدير جماعي فوري لإنستجرام وستوري وتيك توك ولينكدإن وواتساب",
+        "تنظيم تلقائي للمجلدات وتسمية ذكية بالعربية والإنجليزية",
+        "ضبط تلقائي للحدة وتحويل الألوان إلى sRGB للعرض الرقمي",
+        "إمكانية حفظ إعدادات مخصصة لكل علامة تجارية أو عميل"
       ]
     },
     specs: {
@@ -100,11 +100,11 @@ window.KAH_PRODUCTS = [
     title: { en: "Logo Grid & Spec Sheet", ar: "Logo Grid & Spec Sheet" },
     tagline: {
       en: "Generate clean construction grids, clear-space guides and Behance spec sheets automatically.",
-      ar: "إنشاء شبكات البناء ومساحات الأمان وشيت المواصفات لعرض الشعارات على بيهانس تلقائيًا."
+      ar: "توليد شبكات بناء الشعارات ومساحات الأمان وبطاقات المواصفات لعرض الهويات تلقائيًا."
     },
     description: {
       en: "Stop drawing logo construction lines by hand. Select any vector mark in Adobe Illustrator to auto-generate anchor handles, bounding proportions, clear-space X-units, and colour swatch bars ready for client guidelines.",
-      ar: "وفّر وقت رسم خطوط البناء يدويًا. حدد أي شعار فيكتور في إليستريتور وهينشئ لك تلقائيًا نقاط الارتكاز، النسب الهندسية، مساحات الأمان بوحدة X، وشريط الألوان جاهز لملف الهوية البصرية."
+      ar: "وفّر عناء رسم خطوط بناء الشعار يدويًا. حدّد أي شعار فيكتور في Adobe Illustrator ليقوم السكربت تلقائيًا بإنشاء نقاط الارتكاز، النسب الهندسية، مساحات الأمان بوحدة X، وشريط الألوان جاهزًا للإدراج المباشر في دليل الهوية البصرية."
     },
     compatibility: ["Illustrator CC 2022+", "macOS & Windows", "JSX Script"],
     compatibilityAr: ["Illustrator CC 2022+", "ماك وويندوز", "سكربت JSX"],
@@ -116,10 +116,10 @@ window.KAH_PRODUCTS = [
         "Dark & light presentation themes included"
       ],
       ar: [
-        "إظهار فوري لنقاط الارتكاز والمنحنيات على طبقة منفصلة",
-        "توليد مساحة أمان تلقائية حسب وحدة X قابلة للتعديل",
-        "إنشاء كارت ألوان تلقائي بـ CMYK و RGB و HEX بضغطة واحدة",
-        "ثيم عرض داكن وفاتح جاهز للعرض"
+        "إظهار فوري لنقاط الارتكاز والمنحنيات على طبقة مستقلة ومنظمة",
+        "إنشاء شبكة مساحة الأمان تلقائيًا وفق وحدة X قابلة للتخصيص",
+        "توليد بطاقات ألوان شاملة لقيم CMYK وRGB وHEX بنقرة واحدة",
+        "يتضمن نمطين جاهزين للعرض: الداكن والفاتح"
       ]
     },
     specs: {
@@ -151,11 +151,11 @@ window.KAH_PRODUCTS = [
     title: { en: "KAH Kinetic Type Rig", ar: "KAH Kinetic Type Rig" },
     tagline: {
       en: "RTL-aware kinetic typography presets & beat-snapped text reveals for After Effects.",
-      ar: "تحريك نصوص ديناميكي يدعم العربية بالكامل ومضبوط على الإيقاع لـ After Effects."
+      ar: "تحريك نصوص ديناميكي متوافق كليًا مع العربية ومضبوط على الإيقاع لبرنامج After Effects."
     },
     description: {
       en: "Most After Effects text presets break Arabic ligatures or animate left-to-right. KAH Kinetic Type Rig ships with 30+ clean editorial reveals engineered specifically for bilingual Arabic & English brand films and reels.",
-      ar: "معظم بريستات After Effects بتبوظ حروف العربي أو بتتحرك من الشمال لليمين. KAH Kinetic Type Rig بيوفر أكثر من 30 حركة تايبوجرافي احترافية مصممة خصيصًا لفيديوهات البراند والريلز بالعربي والإنجليزي."
+      ar: "تُعاني معظم قوالب النصوص الجاهزة في After Effects من تقطيع الحروف العربية أو عكس اتجاه الحركة. تقدّم إضافة KAH Kinetic Type Rig أكثر من 30 حركة تايبوجرافي احترافية مُهندسة خصيصًا لفيديوهات العلامات التجارية والريلز باللغتين العربية والإنجليزية."
     },
     compatibility: ["After Effects CC 2023+", "macOS & Windows", "Arabic RTL Native"],
     compatibilityAr: ["After Effects CC 2023+", "ماك وويندوز", "دعم عربي أصلي"],
@@ -167,10 +167,10 @@ window.KAH_PRODUCTS = [
         "Auto-snap markers to audio beats"
       ],
       ar: [
-        "أكثر من 30 حركة نصوص احترافية مصممة لاتجاه اليمين لليسار",
-        "بدون أي تقطيع في اتصال الحروف العربية",
-        "تحكم سريع في السرعة والنعومة بسلايدر واحد على كل لاير",
-        "مزامنة تلقائية للحركات مع إيقاع الصوت"
+        "أكثر من 30 حركة نصوص احترافية مصممة خصيصًا لاتجاه اليمين إلى اليسار",
+        "حفاظ تام على اتصال الحروف والتشكيل العربي دون أي تقطيع",
+        "تحكم سريع بالسرعة والانسيابية عبر منزلق واحد لكل طبقة",
+        "مزامنة تلقائية لعلامات الحركة مع إيقاع الصوت والموسيقى"
       ]
     },
     specs: {
@@ -202,11 +202,11 @@ window.KAH_PRODUCTS = [
     title: { en: "KAH File Hygiene", ar: "KAH File Hygiene" },
     tagline: {
       en: "Clean empty layers, unused swatches & hidden guides before sending files to clients.",
-      ar: "تنظيف الطبقات الفارغة والألوان غير المستخدمة والخطوط المخفية قبل تسليم الملف للعميل."
+      ar: "تنظيف الطبقات الفارغة والألوان غير المستخدمة والخطوط الإرشادية المخفية قبل تسليم الملف للعميل."
     },
     description: {
       en: "A lightweight pre-delivery checklist script for Photoshop and Illustrator. Strip empty groups, purge unused styles/swatches, verify colour mode (RGB/CMYK), and package a spotless source file in seconds.",
-      ar: "سكربت خفيف لمراجعة وتنظيف ملفاتك قبل التسليم في فوتوشوب وإليستريتور. بيمسح الجروبات الفارغة، وينضف الألوان والستايلات غير المستخدمة، ويتأكد من نظام الألوان في ثوانٍ."
+      ar: "سكربت خفيف لمراجعة وتنظيف ملفات العمل قبل تسليمها النهائي في فوتوشوب وإليستريتور. يقوم بحذف المجموعات الفارغة، وتصفية الألوان والأنماط غير المستخدمة، والتحقق من نظام الألوان (RGB/CMYK) لتقديم ملف مصدري مرتّب واحترافي خلال ثوانٍ."
     },
     compatibility: ["Photoshop & Illustrator", "macOS & Windows", "Free Download"],
     compatibilityAr: ["فوتوشوب وإليستريتور", "ماك وويندوز", "تحميل مجاني"],
@@ -219,9 +219,9 @@ window.KAH_PRODUCTS = [
       ],
       ar: [
         "حذف الطبقات الفارغة والألوان غير المستخدمة والنقاط الزائدة",
-        "فحص نظام الألوان والدقة قبل التسليم النهائي",
-        "تقرير سريع قبل تنفيذ التنظيف للحفاظ على ملفك",
-        "مجاني 100% للاستخدام الشخصي والتجاري"
+        "فحص نظام الألوان والدقة الطباعية أو الرقمية قبل التسليم",
+        "عرض تقرير مختصر قبل تطبيق التعديلات لضمان أمان الملف",
+        "مجاني بالكامل للاستخدام الشخصي والتجاري"
       ]
     },
     specs: {
