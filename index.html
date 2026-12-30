@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Khaled Habib — Senior Graphic Designer</title>
   <meta name="description" content="Khaled Habib — Senior Graphic Designer. Brand identities, campaigns and social content for brands in Saudi Arabia, Kuwait, Jordan and Egypt: education, food, healthcare, real estate, retail and fashion." />
-  <meta name="theme-color" content="#07070a" />
+  <meta name="theme-color" content="#080809" />
   <meta property="og:title" content="Khaled Habib — Senior Graphic Designer" />
   <meta property="og:description" content="Brands, built in layers. Brand identities, advertising and social media systems." />
   <meta property="og:image" content="assets/khaled-habib-profile.jpg" />
@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;800&family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
 </head>
 <body class="is-loading">
@@ -26,28 +26,40 @@
     <div class="loader-bar"><i id="loaderBar"></i></div>
   </div>
 
-  <!-- 3D STAGE -->
+  <!-- LIQUID GLASS SVG REFRACTION FILTER (Chromium desktop) -->
+  <svg class="lg-svg" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgMap" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 3D STAGE + STUDIO DOT GRID -->
   <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="studio-grid" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"><span>Open</span></div>
 
   <!-- HUD -->
   <div class="hud" aria-hidden="true">
-    <span class="hud-tl mono">KAH / Portfolio 2026</span>
-    <span class="hud-tr mono"><span id="clock">--:--</span> <span class="hud-city">Cairo</span></span>
-    <span class="hud-bl mono"><b id="hudNum">00</b> / 06 · <em id="hudName">The mark</em></span>
+    <span class="hud-tl mono">KAH // Portfolio 2026</span>
+    <span class="hud-tr mono"><span id="clock" class="doto">--:--</span> <span class="hud-city">Cairo</span></span>
+    <span class="hud-bl mono"><b id="hudNum" class="doto">00</b> <span class="doto">/ 06</span> · <em id="hudName">The mark</em></span>
     <span class="hud-br mono" id="hudHint">Scroll to explore ↓</span>
     <div class="hud-progress"><i id="hudBar"></i></div>
   </div>
 
-  <!-- PILL NAV -->
-  <nav class="pill" id="pill" aria-label="Primary">
+  <!-- LIQUID GLASS TOP BAR -->
+  <nav class="pill lg" id="pill" aria-label="Primary">
     <a href="#top" class="pill-me" aria-label="Khaled Habib, back to top">
       <img src="assets/khaled-habib-profile.jpg" alt="" width="34" height="34" />
       <span>Khaled Habib</span>
     </a>
-    <div class="pill-links">
+    <div class="pill-links" id="pillLinks">
+      <i class="pill-glider" id="pillGlider" aria-hidden="true"></i>
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#experience">Experience</a>
@@ -68,11 +80,12 @@
           <span class="line"><span class="w">built in <em>layers.</em></span></span>
         </h1>
         <p class="hero-lede">I'm <strong>Khaled Habib</strong>. I design brands, campaigns and social content that sell, for clients in <strong>Saudi Arabia, Kuwait, Jordan and Egypt</strong>.</p>
+        <hr class="hero-rule" aria-hidden="true" />
         <p class="hero-tags mono">Education · Food &amp; beverage · Healthcare · Real estate · Retail · Fashion &amp; beauty</p>
         <div class="hero-cta">
-          <a href="#contact" class="btn btn-solid magnetic">Start a project <span aria-hidden="true">→</span></a>
-          <a href="#work" class="btn btn-line magnetic">See selected work</a>
-          <a href="store.html" class="btn btn-ghost magnetic">Plugins &amp; Store ↗</a>
+          <a href="#contact" class="btn btn-solid lg-btn magnetic">Start a project <span aria-hidden="true">→</span></a>
+          <a href="#work" class="btn btn-glass lg magnetic">See selected work</a>
+          <a href="store.html" class="btn btn-glass lg magnetic">Plugins &amp; Store ↗</a>
         </div>
       </div>
       <p class="hero-note mono" aria-hidden="true">Drag the mark · move your cursor</p>
@@ -103,12 +116,46 @@
         </div>
       </div>
       </div>
-      <ul class="stats">
-        <li><b><span data-count="46">0</span></b><span>projects published on Behance</span></li>
-        <li><b><span data-count="5">0</span></b><span>agencies &amp; studios, Egypt and Kuwait</span></li>
-        <li><b><span data-count="5">0</span></b><span>countries: SA, KW, JO, EG, IQ</span></li>
-        <li><b><span data-count="2018">0</span></b><span>first Behance project</span></li>
-      </ul>
+      <!-- NOTHING WIDGET GRID + INTERACTIVE DOT-MATRIX PANEL -->
+      <div class="widget-grid" aria-label="Studio status & metrics">
+        <div class="w-tile w-matrix">
+          <div class="w-top"><span class="mono" id="dotMatrixCh" dir="ltr">LOGO // PICKER</span><i class="live"></i></div>
+          <canvas id="dotMatrix" width="180" height="180" aria-label="Interactive Logo Style Picker"></canvas>
+          <div class="w-m-modes" role="tablist" aria-label="Logo types">
+            <button type="button" class="wm-btn on" data-wm="symbol">Icon</button>
+            <button type="button" class="wm-btn" data-wm="letter">Typography</button>
+            <button type="button" class="wm-btn" data-wm="emblem">Icon + Name</button>
+            <button type="button" class="wm-btn" data-wm="minimal">Monogram</button>
+          </div>
+          <span class="w-cap" id="dotMatrixTip">Icon / Symbol Logo — a clean visual mark with no text</span>
+          <button type="button" class="wm-apply mono" id="wmApply">Request this style →</button>
+        </div>
+        <div class="w-tile w-stat">
+          <span class="mono w-k" dir="ltr">01 // BEHANCE</span>
+          <b class="doto"><span data-count="46">0</span></b>
+          <span class="w-lbl">projects published on Behance</span>
+        </div>
+        <div class="w-tile w-stat">
+          <span class="mono w-k" dir="ltr">02 // STUDIOS</span>
+          <b class="doto"><span data-count="5">0</span></b>
+          <span class="w-lbl">agencies &amp; studios, Egypt and Kuwait</span>
+        </div>
+        <div class="w-tile w-stat">
+          <span class="mono w-k" dir="ltr">03 // MARKETS</span>
+          <b class="doto"><span data-count="5">0</span></b>
+          <span class="w-lbl">countries: SA, KW, JO, EG, IQ</span>
+        </div>
+        <div class="w-tile w-stat">
+          <span class="mono w-k" dir="ltr">04 // SINCE</span>
+          <b class="doto"><span data-count="2018">0</span></b>
+          <span class="w-lbl">first Behance project</span>
+        </div>
+        <div class="w-tile w-wide w-status-tile">
+          <div class="w-top"><span class="mono" dir="ltr">STATUS // AVAILABILITY</span><span class="w-pill"><i class="live"></i><em class="w-avail">Open for Q1</em></span></div>
+          <p class="w-loc">Egypt · Remote worldwide (SA / KW / JO / EG)</p>
+          <div class="w-tags mono"><span>Ps</span><span>Ai</span><span>Lr</span><span>Ae</span><span>Pr</span><span>AI</span></div>
+        </div>
+      </div>
     </section>
 
     <!-- 03 · SELECTED WORK (3D helix) -->
@@ -116,9 +163,9 @@
       <div class="work-sticky">
         <header class="work-head">
           <span class="eyebrow mono">03 — Selected work</span>
-          <span class="work-count mono"><b id="workIdx">01</b> / <span id="workTotal">08</span></span>
+          <span class="work-count mono"><b id="workIdx" class="doto">01</b> <span class="doto">/ <span id="workTotal">08</span></span></span>
         </header>
-        <div class="work-info" id="workInfo" aria-live="polite">
+        <div class="work-info lg" id="workInfo" aria-live="polite">
           <span class="wi-kind mono" id="wiKind"></span>
           <h2 class="wi-title" id="wiTitle"></h2>
           <p class="wi-blurb" id="wiBlurb"></p>
@@ -256,6 +303,62 @@
           </article>
         </div>
       </div>
+      <!-- INTERACTIVE CLIENT BRAND DIRECTION LAB -->
+      <div class="brand-lab" id="brandLab">
+        <div class="lab-head">
+          <div>
+            <span class="eyebrow mono">Interactive · For clients</span>
+            <h3>Brand Direction Finder</h3>
+            <p class="lab-sub">Pick your industry, vibe and goal to preview a tailored colour system, typography direction and recommended package in 10 seconds.</p>
+          </div>
+          <span class="mono lab-tag">LIVE PREVIEW // 03 STEPS</span>
+        </div>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <div class="lab-row">
+              <span class="mono lab-k">01 // Industry</span>
+              <div class="lab-opts">
+                <button type="button" class="lab-opt on" data-lab-group="industry" data-lab-val="food">Food &amp; Cafe</button>
+                <button type="button" class="lab-opt" data-lab-group="industry" data-lab-val="realestate">Real Estate</button>
+                <button type="button" class="lab-opt" data-lab-group="industry" data-lab-val="fashion">Fashion &amp; Beauty</button>
+                <button type="button" class="lab-opt" data-lab-group="industry" data-lab-val="tech">Tech &amp; Services</button>
+                <button type="button" class="lab-opt" data-lab-group="industry" data-lab-val="health">Healthcare</button>
+                <button type="button" class="lab-opt" data-lab-group="industry" data-lab-val="education">Education</button>
+                <button type="button" class="lab-opt" data-lab-group="industry" data-lab-val="retail">Retail &amp; Store</button>
+              </div>
+            </div>
+            <div class="lab-row">
+              <span class="mono lab-k">02 // Brand Tone</span>
+              <div class="lab-opts">
+                <button type="button" class="lab-opt on" data-lab-group="tone" data-lab-val="luxury">Minimal &amp; Luxury</button>
+                <button type="button" class="lab-opt" data-lab-group="tone" data-lab-val="bold">Bold &amp; High-Impact</button>
+                <button type="button" class="lab-opt" data-lab-group="tone" data-lab-val="warm">Warm &amp; Friendly</button>
+              </div>
+            </div>
+            <div class="lab-row">
+              <span class="mono lab-k">03 // Primary Goal</span>
+              <div class="lab-opts">
+                <button type="button" class="lab-opt on" data-lab-group="goal" data-lab-val="identity">Full Brand Identity</button>
+                <button type="button" class="lab-opt" data-lab-group="goal" data-lab-val="logo">New Logo Fast</button>
+                <button type="button" class="lab-opt" data-lab-group="goal" data-lab-val="social">Ads &amp; Social Growth</button>
+              </div>
+            </div>
+          </div>
+          <aside class="lab-result" aria-live="polite">
+            <div class="lab-res-top">
+              <span class="mono lab-k">SUGGESTED DIRECTION</span>
+              <button type="button" class="lab-shuffle mono" id="labShuffle">Try other colours ↻</button>
+            </div>
+            <div class="lab-swatches" id="labSwatches"></div>
+            <dl class="lab-meta">
+              <div><dt class="mono">Typography</dt><dd id="labType">—</dd></div>
+              <div><dt class="mono">Recommended</dt><dd id="labPkg">—</dd></div>
+            </dl>
+            <button type="button" class="btn btn-solid full" id="labApply">Use this direction in my Brief →</button>
+          </aside>
+        </div>
+      </div>
+
       <ol class="steps">
         <li class="step reveal"><b class="mono">T-03</b><h3>Decode the brief</h3><p>Audience, offer, competitors and tone become one clear creative target.</p></li>
         <li class="step reveal"><b class="mono">T-02</b><h3>Visual routes</h3><p>Moodboards and directions, so you choose a territory, not a guess.</p></li>
@@ -344,20 +447,20 @@
     </div>
     <div class="f-stripe" aria-hidden="true"><img src="assets/logo-kah.svg" alt="" width="120" height="120" /></div>
     <div class="f-side">
-      <p class="f-time mono"><span class="ft-place">Menoufia, EG</span> · <span id="clock2">--:--</span> · UTC+2</p>
+      <p class="f-time mono"><span class="ft-place">Egypt</span> · <span id="clock2">--:--</span> · UTC+2</p>
       <a href="store.html"><span>Store · Plugins &amp; Apps</span>↗</a>
       <a href="https://www.behance.net/khaled7abib" target="_blank" rel="noopener"><span>Behance</span>↗</a>
       <a href="https://www.linkedin.com/in/khaled-habib-b48740171/" target="_blank" rel="noopener"><span>LinkedIn</span>↗</a>
-      <a href="https://wa.me/201552309125" target="_blank" rel="noopener"><span>WhatsApp · +20 155 230 9125</span>↗</a>
+      <a href="https://wa.me/201098597273" target="_blank" rel="noopener"><span>WhatsApp · +20 109 859 7273</span>↗</a>
       <a href="tel:+201098597273"><span>Phone · +20 109 859 7273</span>↗</a>
       <div class="f-bottom"><span>© <span id="year"></span> <span class="f-name">Khaled Habib</span></span><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status">Email copied</div>
+  <div class="toast lg" id="toast" role="status">Email copied</div>
 
   <!-- FLOATING QUICK-REACH WHATSAPP DOCK -->
-  <a href="https://wa.me/201552309125?text=Hi%20Khaled%20%F0%9F%91%8B%20%E2%80%94%20I%27d%20like%20to%20discuss%20a%20design%20project%20or%20plugin." target="_blank" rel="noopener" class="quick-wa" id="quickWa" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/201098597273?text=Hi%20Khaled%20%F0%9F%91%8B%20%E2%80%94%20I%27d%20like%20to%20discuss%20a%20design%20project%20or%20plugin." target="_blank" rel="noopener" class="quick-wa lg" id="quickWa" aria-label="Chat on WhatsApp">
     <i class="live"></i>
     <span class="qwa-txt">WhatsApp · Quick order</span>
   </a>
@@ -396,6 +499,6 @@
   <script src="data.js"></script>
   <script src="store-data.js?v=5"></script>
   <script src="i18n.js?v=5"></script>
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
    ========================================================= */
 
 window.KAH_STORE_CONFIG = {
-  whatsapp: "201552309125",
+  whatsapp: "201098597273",
   email: "khaledamgadhabib@gmail.com",
   currency: "$",
   /* Shown in the store hero & teaser */
@@ -44,7 +44,7 @@ window.KAH_PRODUCTS = [
     version: "v1.0",
     price: 19,
     oldPrice: null,
-    accent: "#9d8cff",
+    accent: "#D71921",
     badge: { en: "UXP Plugin", ar: "بلاجن UXP" },
     title: { en: "KAH Social Packager", ar: "KAH Social Packager" },
     tagline: {
@@ -95,7 +95,7 @@ window.KAH_PRODUCTS = [
     version: "v1.0",
     price: 15,
     oldPrice: null,
-    accent: "#7fd1ff",
+    accent: "#D71921",
     badge: { en: "Illustrator Script", ar: "سكربت إليستريتور" },
     title: { en: "Logo Grid & Spec Sheet", ar: "Logo Grid & Spec Sheet" },
     tagline: {
@@ -146,7 +146,7 @@ window.KAH_PRODUCTS = [
     version: "v1.0",
     price: 24,
     oldPrice: null,
-    accent: "#ff9f5a",
+    accent: "#D71921",
     badge: { en: "AE ScriptUI Panel", ar: "بانل After Effects" },
     title: { en: "KAH Kinetic Type Rig", ar: "KAH Kinetic Type Rig" },
     tagline: {
@@ -197,7 +197,7 @@ window.KAH_PRODUCTS = [
     version: "v1.0",
     price: 0,
     oldPrice: null,
-    accent: "#3ad26b",
+    accent: "#D71921",
     badge: { en: "Free Utility", ar: "أداة مجانية" },
     title: { en: "KAH File Hygiene", ar: "KAH File Hygiene" },
     tagline: {

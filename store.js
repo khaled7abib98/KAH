@@ -5,7 +5,7 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const html = document.documentElement;
-  const CFG = window.KAH_STORE_CONFIG || { whatsapp: "201552309125", email: "khaledamgadhabib@gmail.com", currency: "$" };
+  const CFG = window.KAH_STORE_CONFIG || { whatsapp: "201098597273", email: "khaledamgadhabib@gmail.com", currency: "$" };
   const PRODUCTS = window.KAH_PRODUCTS || [];
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,6 +40,18 @@
       stat2: "built natively for Adobe Creative Cloud",
       stat3: "Arabic & English workflow ready",
       stat4: "commercial license & direct support",
+      sbEyebrow: "Interactive · For designers",
+      sbTitle: "Try the Designer Sandbox",
+      sbSub: "Test a live browser preview of how KAH plugins work — toggle construction grids & anchor points, or inspect social safe-zones.",
+      sbModeGrid: "Logo Grid Inspector",
+      sbModeSafe: "Social Safe-Zone",
+      sbLayers: "GRID LAYERS",
+      sbTGrid: "Construction Grid",
+      sbTSafe: "Clear-Space Box (X)",
+      sbTNodes: "Vector Anchor Nodes",
+      sbTTheme: "Light Paper Sheet",
+      sbPresets: "EXPORT PRESETS",
+      sbCta: "Browse full Adobe plugins ↓",
       catTitle: "PLUGINS &amp; <u>TOOLS</u>",
       catSub: "Filter by Adobe app or browse free utilities. Click any product to inspect features, compatibility and download options.",
       searchPh: "Search plugins, scripts…",
@@ -51,11 +63,11 @@
       fStatus: "Available for freelance projects, custom plugins and full-time remote roles.",
       fTitle: "Looking for a designer<br /><span>who turns briefs into brands?</span><br />Let's talk.",
       copyHint: "Click to copy",
-      fPlace: "Menoufia, EG",
+      fPlace: "Egypt",
       fPortfolio: "Back to Portfolio",
       fBehance: "Behance",
       fLinkedin: "LinkedIn",
-      fWa: "WhatsApp · +20 155 230 9125",
+      fWa: "WhatsApp · +20 109 859 7273",
       fTop: "Back to top ↑",
       toast: "Email copied",
       pmAbout: "Overview",
@@ -111,6 +123,18 @@
       stat2: "مصممة خصيصًا لبرامج Adobe Creative Cloud",
       stat3: "متوافقة بالكامل مع العربية والإنجليزية",
       stat4: "رخصة استخدام تجاري ودعم مباشر",
+      sbEyebrow: "تفاعلي · للمصممين",
+      sbTitle: "جرّب مختبر أدوات المصممين",
+      sbSub: "اختبر معاينة حية لطريقة عمل إضافات KAH مباشرة في المتصفح — تحكّم بشبكة بناء الشعار أو افحص مناطق الأمان لمقاسات السوشيال.",
+      sbModeGrid: "فاحص شبكة الشعار",
+      sbModeSafe: "مناطق أمان السوشيال",
+      sbLayers: "طبقات الشبكة",
+      sbTGrid: "شبكة البناء الهندسية",
+      sbTSafe: "إطار مساحة الأمان (X)",
+      sbTNodes: "نقاط الارتكاز (Anchors)",
+      sbTTheme: "عرض الورق الفاتح",
+      sbPresets: "مقاسات التصدير",
+      sbCta: "تصفّح الإضافات الكاملة لأدوبي ↓",
       catTitle: "البلاجنز <u>والأدوات</u>",
       catSub: "صفِّ الأدوات حسب برنامج أدوبي أو تصفّح الإضافات المجانية، وانقر على أي منتج لاستعراض المميزات والتوافق وخيارات الحصول عليه.",
       searchPh: "ابحث عن بلاجن أو سكربت…",
@@ -122,11 +146,11 @@
       fStatus: "متاح حاليًا لمشاريع التصميم، تطوير الإضافات المخصصة، والتعاون عن بُعد.",
       fTitle: "هل تبحث عن مصمم<br /><span>يحوّل فكرتك إلى علامة مؤثرة؟</span><br />لنتواصل اليوم.",
       copyHint: "انقر للنسخ",
-      fPlace: "المنوفية، مصر",
+      fPlace: "مصر",
       fPortfolio: "العودة لمعرض الأعمال",
       fBehance: "بيهانس",
       fLinkedin: "لينكدإن",
-      fWa: 'واتساب · <bdi dir="ltr">+20 155 230 9125</bdi>',
+      fWa: 'واتساب · <bdi dir="ltr">+20 109 859 7273</bdi>',
       fTop: "العودة للأعلى ↑",
       toast: "تم نسخ البريد الإلكتروني",
       pmAbout: "نظرة عامة",
@@ -183,15 +207,47 @@
   }
 
   const pill = $("#pill"), hudBar = $("#hudBar");
-  let lastY = 0;
   addEventListener("scroll", () => {
     const y = scrollY;
-    if (y > lastY + 4 && y > 400) pill.classList.add("hide");
-    if (y < lastY - 4) pill.classList.remove("hide");
-    lastY = y;
+    pill.classList.toggle("compact", y > 80);
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     hudBar.style.width = ((y / max) * 100).toFixed(2) + "%";
   }, { passive: true });
+
+  /* Interactive Designer Sandbox wiring */
+  const sbGridView = $("#sbGridView"), sbSafeView = $("#sbSafeView");
+  const sbCtrlGrid = $("#sbCtrlGrid"), sbCtrlSafe = $("#sbCtrlSafe");
+  const sbSafeDim = $("#sbSafeDim");
+  const RATIO_LABELS = { ig45: "1080 × 1350 · IG 4:5", reels: "1080 × 1920 · 9:16", li: "1200 × 628 · 1.91:1" };
+  document.addEventListener("click", (e) => {
+    const modeBtn = e.target.closest("[data-sb-mode]");
+    if (modeBtn) {
+      const m = modeBtn.dataset.sbMode;
+      $$("[data-sb-mode]").forEach((b) => b.classList.toggle("on", b === modeBtn));
+      if (sbGridView) sbGridView.hidden = m !== "grid";
+      if (sbSafeView) sbSafeView.hidden = m !== "safe";
+      if (sbCtrlGrid) sbCtrlGrid.hidden = m !== "grid";
+      if (sbCtrlSafe) sbCtrlSafe.hidden = m !== "safe";
+      return;
+    }
+    const tog = e.target.closest("[data-sb-toggle]");
+    if (tog && sbGridView) {
+      const k = tog.dataset.sbToggle;
+      const isOn = tog.classList.toggle("on");
+      const b = tog.querySelector("b");
+      if (b) b.textContent = isOn ? "ON" : "OFF";
+      if (k === "theme") sbGridView.dataset.theme = isOn ? "light" : "dark";
+      else sbGridView.dataset[k] = isOn ? "1" : "0";
+      return;
+    }
+    const rat = e.target.closest("[data-sb-ratio]");
+    if (rat && sbSafeView) {
+      const r = rat.dataset.sbRatio;
+      $$("[data-sb-ratio]").forEach((b) => b.classList.toggle("on", b === rat));
+      sbSafeView.dataset.ratio = r;
+      if (sbSafeDim) sbSafeDim.textContent = RATIO_LABELS[r] || "";
+    }
+  });
 
   const tickClock = () => {
     try {
@@ -224,7 +280,7 @@
         r: Math.random() * 1.35 + 0.35,
         a: Math.random() * 0.55 + 0.2,
         s: Math.random() * 0.4 + 0.15,
-        tint: Math.random() > 0.82 ? "157,140,255" : "243,241,236"
+        tint: Math.random() > 0.85 ? "215,25,33" : "244,244,242"
       }));
     };
     resize();
@@ -365,7 +421,7 @@
         ? `<img src="${p.cover}" alt="${loc(p.title)}" loading="lazy" decoding="async" />`
         : blueprintHTML(p);
       return `
-        <article class="p-card" data-product="${p.id}" tabindex="0" role="button" aria-label="${loc(p.title)}" style="--ca:${p.accent || "#9d8cff"}">
+        <article class="p-card" data-product="${p.id}" tabindex="0" role="button" aria-label="${loc(p.title)}" style="--ca:${p.accent || "#D71921"}">
           <div class="p-media">
             ${media}
             <div class="p-badges">
@@ -421,7 +477,7 @@
     if (!p) return;
     activeProduct = p;
     if (modal.hidden) lastFocus = document.activeElement;
-    modal.style.setProperty("--ca", p.accent || "#9d8cff");
+    modal.style.setProperty("--ca", p.accent || "#D71921");
 
     $("#pmKind").textContent = `${loc(p.badge)} · ${p.version}`;
     $("#pmTitle").textContent = loc(p.title);

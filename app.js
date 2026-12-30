@@ -161,17 +161,82 @@ const chObs = new IntersectionObserver((ents) => ents.forEach((en) => {
   const c = en.target;
   hudNum.textContent = c.dataset.ch; curCh = c.dataset.ch; hudName.textContent = isAR() ? tr("chapters", {})[c.dataset.ch] || c.dataset.name : c.dataset.name;
   hudHint.textContent = (isAR() ? tr("hints", {}) : HINTS)[c.dataset.ch] || "";
-  $$(".pill-links a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + c.id));
+  $$(".pill-links a").forEach((a) => {
+    const on = a.getAttribute("href") === "#" + c.id;
+    a.classList.toggle("on", on);
+    if (on) activeNavLink = a;
+  });
+  if (c.id === "top" || c.id === "logos" || c.id === "about") activeNavLink = null;
+  moveGlider(activeNavLink);
 }), { rootMargin: "-45% 0px -50% 0px" });
 $$(".chapter").forEach((c) => chObs.observe(c));
 
-const pill = $("#pill");
-let lastY = 0;
+const pill = $("#pill"), pillLinks = $("#pillLinks"), pillGlider = $("#pillGlider");
+let activeNavLink = null;
+function moveGlider(el) {
+  if (!pillGlider || !pillLinks) return;
+  if (!el) { pillGlider.classList.remove("on"); return; }
+  const pr = pillLinks.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (!r.width) return;
+  pillGlider.style.width = r.width + "px";
+  pillGlider.style.transform = `translateX(${r.left - pr.left}px)`;
+  pillGlider.classList.add("on");
+}
+if (pillLinks && pillGlider) {
+  $$("a", pillLinks).forEach((a) => {
+    a.addEventListener("pointerenter", () => moveGlider(a));
+    a.addEventListener("focus", () => moveGlider(a));
+  });
+  pillLinks.addEventListener("pointerleave", () => moveGlider(activeNavLink));
+  addEventListener("resize", () => moveGlider(activeNavLink));
+}
+
+/* Liquid Glass optical edge displacement map (Chromium desktop only, 60fps safe) */
+(function initLiquidGlass() {
+  const isChromium = !!window.chrome && !/Firefox|FxiOS/i.test(navigator.userAgent);
+  const redTrans = matchMedia("(prefers-reduced-transparency: reduce)").matches;
+  const lgMap = $("#lgMap");
+  if (isChromium && !lowPower && !touch && !redTrans && lgMap) {
+    const W = 256, H = 96;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    const imgData = ctx.createImageData(W, H);
+    const d = imgData.data;
+    const edge = 0.22;
+    for (let y = 0; y < H; y++) {
+      const ny = (y / (H - 1)) * 2 - 1;
+      for (let x = 0; x < W; x++) {
+        const nx = (x / (W - 1)) * 2 - 1;
+        const ax = Math.max(0, (Math.abs(nx) - (1 - edge)) / edge);
+        const ay = Math.max(0, (Math.abs(ny) - (1 - edge)) / edge);
+        const rx = Math.sign(nx) * ax * ax;
+        const ry = Math.sign(ny) * ay * ay;
+        const idx = (y * W + x) * 4;
+        d[idx] = Math.round(128 + rx * 110);     // R = horizontal lens bend
+        d[idx + 1] = Math.round(128 + ry * 110); // G = vertical lens bend
+        d[idx + 2] = 128;
+        d[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    lgMap.setAttribute("href", c.toDataURL("image/png"));
+    html.classList.add("has-lg-refract");
+  }
+  if (!touch) {
+    $$(".lg").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--lg-x", (e.clientX - r.left) + "px");
+        el.style.setProperty("--lg-y", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+})();
+
 addEventListener("scroll", () => {
   const y = scrollY;
-  if (y > lastY + 4 && y > 500) pill.classList.add("hide");
-  if (y < lastY - 4) pill.classList.remove("hide");
-  lastY = y;
+  pill.classList.toggle("compact", y > 80);
   hudBar.style.width = (prog.page * 100).toFixed(2) + "%";
 }, { passive: true });
 
@@ -256,7 +321,7 @@ $("#grid").innerHTML =
       <div class="card-body"><span class="k">${pKind(p)} · ${p.year}</span><h3>${p.title}<span>↗</span></h3><p>${pBlurb(p)}</p></div>
     </article>`).join("") +
   ARCHIVE.map((a, k) => `
-    <a class="card reveal" href="${a.url}" target="_blank" rel="noopener" style="--ca:#9d8cff">
+    <a class="card reveal" href="${a.url}" target="_blank" rel="noopener" style="--ca:#D71921">
       <div class="card-media">${imgTag(cover(a.cover), a.title, "", "https://mir-s3-cdn-cf.behance.net/projects/404/" + a.cover)}</div>
       <div class="card-body"><span class="k">${isAR() && AR ? AR.archive[k] || a.kind : a.kind} · ${tr("behance", "Behance")}</span><h3>${a.title}<span>↗</span></h3></div>
     </a>`).join("");
@@ -282,7 +347,7 @@ function renderStoreTeaser() {
     const price = p.status === "free" || p.price === 0 ? (isAR() ? "مجاني" : "FREE") : `${cfg.currency}${p.price}`;
     const code = appCode[(p.apps || [])[0]] || "KAH";
     return `
-      <a class="st-card reveal" href="store.html#product-${p.id}" style="--ca:${p.accent || "#9d8cff"}">
+      <a class="st-card reveal" href="store.html#product-${p.id}" style="--ca:#D71921">
         <div class="st-top">
           <span class="st-app">${code}</span>
           <span class="st-badge">${badge}</span>
@@ -295,13 +360,12 @@ function renderStoreTeaser() {
   $$("#storeTeaserGrid .reveal").forEach((card) => rev.observe(card));
 }
 
-/* experience ruler (same data as the CV) */
+/* experience ruler (work history only — starts at first real company, 2019) */
 function ruler() {
   const el = $("#ruler"); if (!el) return;
-  const Y0 = 2016, Y1 = 2027, n = Y1 - Y0;
+  const Y0 = 2019, Y1 = 2027, n = Y1 - Y0;
   const bars = [
-    { t: "Al-Menoufia University · B.A.", a: 2016, b: 2020.5, row: 0, cls: "soft" },
-    { t: "LAVIO PRINT", a: 2019.67, b: 2020.17, row: 1, cls: "soft" },
+    { t: "LAVIO PRINT", a: 2019.67, b: 2020.25, row: 1, cls: "soft" },
     { t: "Freelance · Remote", a: 2022.25, b: 2026.95, row: 0, cls: "hot" },
     { t: "Vendo", a: 2022.42, b: 2023.25, row: 1, cls: "" },
     { t: "Handile Agency", a: 2023.25, b: 2025.75, row: 1, cls: "" },
@@ -487,7 +551,7 @@ const briefText = () => {
 };
 $("#sendWa").addEventListener("click", (e) => {
   const b = e.currentTarget; b.classList.add("launching");
-  setTimeout(() => { window.open("https://wa.me/201552309125?text=" + encodeURIComponent(briefText()), "_blank", "noopener"); b.classList.remove("launching"); }, 450);
+  setTimeout(() => { window.open("https://wa.me/201098597273?text=" + encodeURIComponent(briefText()), "_blank", "noopener"); b.classList.remove("launching"); }, 450);
 });
 $("#sendMail").addEventListener("click", () => {
   location.href = "mailto:khaledamgadhabib@gmail.com?subject=" + encodeURIComponent(tr("subject", "New design project brief")) + "&body=" + encodeURIComponent(briefText());
@@ -500,8 +564,124 @@ $$(".copy").forEach((b) => b.addEventListener("click", async () => {
 const yearEl = $("#year"); if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ---------------------------------------------------------
-   7b. Language switch (EN / AR)
+   7b. Language switch (EN / AR) + Brand Lab multi-palette state
    --------------------------------------------------------- */
+const labState = { industry: "food", tone: "luxury", goal: "identity", palIdx: 0 };
+const LAB_PRESETS = {
+  food: {
+    palettes: [
+      ["#12100E", "#C89B5B", "#F3EDE2", "#D71921"],
+      ["#1F1712", "#D97742", "#F6EFE6", "#3E5C49"],
+      ["#0C0C0E", "#D71921", "#F5B82E", "#F4F4F2"],
+      ["#191414", "#8C2F39", "#F5E6D3", "#D4A373"]
+    ],
+    typeEn: { luxury: "High-Contrast Serif + Clean Sans", bold: "Heavy Display + Geometric Sans", warm: "Friendly Rounded + Warm Editorial" },
+    typeAr: { luxury: "خط عربي كلاسيكي فاخر + خط حديث واضح", bold: "خط عربي عريض جريء + خط هندسي نظيف", warm: "خط عربي ودود ومريح + تباين دافئ" }
+  },
+  realestate: {
+    palettes: [
+      ["#0A0B0D", "#C4A77D", "#EAE6DF", "#2E333B"],
+      ["#0B0C0E", "#E6E6E6", "#D71921", "#2A2D34"],
+      ["#141916", "#8FA68E", "#F2EFE9", "#B68B5A"],
+      ["#0F172A", "#D4AF37", "#F8FAFC", "#334155"]
+    ],
+    typeEn: { luxury: "Architectural Sans + Thin Mono", bold: "Condensed Industrial + Sharp Grid", warm: "Modern Humanist + Balanced Arabic" },
+    typeAr: { luxury: "خط معماري متزن + تفاصيل هندسية دقيقة", bold: "خط حديث قوي + شبكة عرض منظّمة", warm: "خط إنساني عصري + ألوان طبيعية موثوقة" }
+  },
+  fashion: {
+    palettes: [
+      ["#09090B", "#E8E4DC", "#A69888", "#D71921"],
+      ["#1E1816", "#D8A79B", "#F7F1EC", "#6E5A52"],
+      ["#080809", "#F4F4F2", "#D71921", "#222226"],
+      ["#161215", "#C9A8B8", "#FAF6F2", "#3A2E39"]
+    ],
+    typeEn: { luxury: "Editorial Display + Ultra-Clean Sans", bold: "High-Impact Grotesk + Mono Tags", warm: "Soft Editorial + Elegant Script Accent" },
+    typeAr: { luxury: "خط تحريري راقٍ + مسافات بيضاء واسعة", bold: "تايبوجرافي جريء + لمسة ألوان عالية التباين", warm: "خط عربي ناعم وأنيق + ألوان دافئة هادئة" }
+  },
+  tech: {
+    palettes: [
+      ["#080809", "#F4F4F2", "#8E8E95", "#D71921"],
+      ["#0B1120", "#38BDF8", "#F1F5F9", "#1E293B"],
+      ["#0A0A0C", "#D71921", "#FFFFFF", "#2B2B30"],
+      ["#0D1117", "#34D399", "#F4F4F2", "#1F2937"]
+    ],
+    typeEn: { luxury: "Geist / Neo-Grotesk + Dot-Matrix Digits", bold: "Sharp Grotesk + Technical Mono", warm: "Friendly Geometric + Clean Body" },
+    typeAr: { luxury: "خط هندسي حديث + نظام شبكي دقيق", bold: "خط عصري مباشر + هوية تقنية واثقة", warm: "خط حديث سلس + ألوان مريحة وواضحة" }
+  },
+  health: {
+    palettes: [
+      ["#0C1819", "#2FA4A9", "#F2F7F7", "#1E3A3B"],
+      ["#0F172A", "#60A5FA", "#F8FAFC", "#1E3A5F"],
+      ["#121A17", "#68A691", "#F5F7F4", "#2E473F"],
+      ["#141416", "#D71921", "#F4F4F2", "#94A3B8"]
+    ],
+    typeEn: { luxury: "Calm Clinical Sans + Crisp Spacing", bold: "Trustworthy Modern Sans + Clean Icons", warm: "Soft Rounded Sans + Reassuring Palette" },
+    typeAr: { luxury: "خط طبي هادئ وواضح + تباين مريح للعين", bold: "خط عصري موثوق + تنظيم بصري واضح", warm: "خط إنساني ناعم + ألوان تبعث على الطمأنينة" }
+  },
+  education: {
+    palettes: [
+      ["#0E1320", "#E8A838", "#F6F4EF", "#253252"],
+      ["#0A0A0C", "#D71921", "#F4F4F2", "#3B82F6"],
+      ["#111827", "#10B981", "#F9FAFB", "#374151"],
+      ["#18181B", "#F59E0B", "#FAFAF9", "#52525B"]
+    ],
+    typeEn: { luxury: "Academic Editorial + Clear Hierarchy", bold: "Energetic Geometric + High Legibility", warm: "Approachable Sans + Structured Cards" },
+    typeAr: { luxury: "خط أكاديمي رصين + تسلسل قراءة واضح", bold: "خط حديث حيوي + وضوح عالٍ للمحتوى", warm: "خط قريب ومريح + تنظيم تعليمي سلس" }
+  },
+  retail: {
+    palettes: [
+      ["#0A0A0C", "#D71921", "#F4F4F2", "#26262A"],
+      ["#171412", "#E07A5F", "#F4F1DE", "#3D405B"],
+      ["#0B1315", "#2A9D8F", "#F4F4F2", "#E9C46A"],
+      ["#111113", "#F4F4F2", "#D97706", "#27272A"]
+    ],
+    typeEn: { luxury: "Modern Boutique Sans + Clean Tags", bold: "High-Conversion Display + Offer Badges", warm: "Friendly Retail Sans + Inviting Contrast" },
+    typeAr: { luxury: "خط تجاري أنيق + عرض واضح للمنتجات", bold: "خط إعلاني قوي + تركيز عالٍ على العروض", warm: "خط ودود ومألوف + ألوان جذابة للتسوق" }
+  }
+};
+let activeLabPalette = LAB_PRESETS.food.palettes[0];
+function updateBrandLab() {
+  const root = $("#brandLab");
+  if (!root) return;
+  const ind = LAB_PRESETS[labState.industry] || LAB_PRESETS.food;
+  const idx = labState.palIdx % ind.palettes.length;
+  const sw = ind.palettes[idx];
+  activeLabPalette = sw;
+  const swEl = $("#labSwatches");
+  if (swEl) {
+    swEl.innerHTML = sw
+      .map((hex) => `<span class="lab-sw" style="--c:${hex}" title="${hex}"><i></i><b class="mono" dir="ltr">${hex}</b></span>`)
+      .join("");
+  }
+  const shuf = $("#labShuffle");
+  if (shuf) {
+    shuf.textContent = isAR()
+      ? `اختر ألوان أخرى (${idx + 1}/${ind.palettes.length}) ↻`
+      : `Try other colours (${idx + 1}/${ind.palettes.length}) ↻`;
+  }
+  const typeEl = $("#labType");
+  if (typeEl) typeEl.textContent = isAR() ? ind.typeAr[labState.tone] : ind.typeEn[labState.tone];
+
+  const pkgNamesEn = ["Logo & Brand Mark (5–7 days)", "Full Brand Identity (2–3 weeks)", "Social & Campaign Kit (1–2 weeks)"];
+  const pkgNamesAr = ["باقة الشعار والعلامة التجارية (5–7 أيام)", "باقة الهوية البصرية المتكاملة (2–3 أسابيع)", "باقة السوشيال والحملات (1–2 أسبوع)"];
+  const recIdx = labState.goal === "social" ? 2 : labState.goal === "logo" ? 0 : 1;
+  const pkgEl = $("#labPkg");
+  if (pkgEl) pkgEl.textContent = isAR() ? pkgNamesAr[recIdx] : pkgNamesEn[recIdx];
+  root.dataset.recPkg = String(recIdx);
+}
+
+let wmMode = "symbol";
+const WM_TIPS = {
+  symbol: { en: "Icon / Symbol Logo — a clean visual mark that speaks without text", ar: "شعار أيقونة (Icon Logo) — رمز بصري مميّز يعبّر عن علامتك بدون نص" },
+  letter: { en: "Typography / Wordmark — your brand name in bespoke custom lettering", ar: "شعار تايبوجرافي (Typography) — اسم علامتك بخط مصمّم خصيصًا لك" },
+  emblem: { en: "Combination Mark — iconic symbol paired with your brand name", ar: "شعار مدمج (أيقونة + اسم) — يجمع بين الرمز البصري واسم العلامة" },
+  minimal: { en: "Monogram Logo — bold initials distilled into a timeless mark", ar: "شعار حروف (Monogram) — اختصار أنيق من أول حروف اسم علامتك" }
+};
+function updateWmTip() {
+  const el = $("#dotMatrixTip");
+  if (el && WM_TIPS[wmMode]) el.textContent = isAR() ? WM_TIPS[wmMode].ar : WM_TIPS[wmMode].en;
+}
+
 const langBtn = $("#langBtn");
 function setLang(l, first) {
   lang = l === "ar" && AR ? "ar" : "en";
@@ -510,7 +690,7 @@ function setLang(l, first) {
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = isAR() ? AR.description : EN_META.desc;
   applyStatic();
   buildManifesto();
-  renderGrid(); renderStoreTeaser(); renderFallback(); ruler();
+  renderGrid(); renderStoreTeaser(); renderFallback(); ruler(); updateBrandLab(); typeof updateWmTip === "function" && updateWmTip();
   setWork(Math.max(0, workActive), true);
   const sec = document.querySelector(`.chapter[data-ch="${curCh}"]`);
   hudName.textContent = isAR() ? tr("chapters", {})[curCh] : (sec ? sec.dataset.name : hudName.textContent);
@@ -519,7 +699,7 @@ function setLang(l, first) {
   updateBrief();
   if (!caseEl.hidden) openCase(P[ci].id);
   try { localStorage.setItem("kah-lang", lang); } catch {}
-  if (!first && hasGSAP) requestAnimationFrame(() => ScrollTrigger.refresh());
+  if (!first && hasGSAP) requestAnimationFrame(() => { ScrollTrigger.refresh(); moveGlider(activeNavLink); });
 }
 langBtn.addEventListener("click", () => {
   document.body.classList.add("lang-swap");
@@ -532,6 +712,204 @@ langBtn.addEventListener("click", () => {
   setLang(l, true);
 })();
 watch();
+
+/* ---------------------------------------------------------
+   7c. Interactive Logo Style Picker (Nothing LED Dot-Matrix)
+   --------------------------------------------------------- */
+(function initDotMatrix() {
+  const cv = $("#dotMatrix");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const G = 15;
+  const STYLES = {
+    // Icon / Brandmark: pure visual symbol only
+    symbol: [
+      "...............",
+      "......###......",
+      ".....#####.....",
+      "....###.###....",
+      "...###...###...",
+      "..###..#..###..",
+      ".###..###..###.",
+      "..###..#..###..",
+      "...###...###...",
+      "....###.###....",
+      ".....#####.....",
+      "......###......",
+      "...............",
+      "...............",
+      "..............."
+    ],
+    // Wordmark / Typography: brand name lettering only
+    letter: [
+      "...............",
+      "...............",
+      "...............",
+      "...............",
+      ".#..#..##..#.#.",
+      ".#.#..#..#.#.#.",
+      ".##...####.###.",
+      ".#.#..#..#.#.#.",
+      ".#..#.#..#.#.#.",
+      "...............",
+      ".#############.",
+      "...............",
+      "...............",
+      "...............",
+      "..............."
+    ],
+    // Combination Mark: icon on top + brand name below
+    emblem: [
+      "...............",
+      "......###......",
+      ".....#####.....",
+      "....##...##....",
+      ".....#####.....",
+      "......###......",
+      "...............",
+      "...............",
+      ".#..#..##..#.#.",
+      ".#.#..#..#.#.#.",
+      ".##...####.###.",
+      ".#.#..#..#.#.#.",
+      ".#..#.#..#.#.#.",
+      "...............",
+      "..............."
+    ],
+    // Monogram / Lettermark: bold single/dual initial inside minimal corners
+    minimal: [
+      "...............",
+      ".###.......###.",
+      ".#...........#.",
+      ".#..##...##..#.",
+      "....##..##.....",
+      "....##.##......",
+      "....####.......",
+      "....####.......",
+      "....##.##......",
+      "....##..##.....",
+      "....##...##....",
+      ".#..##....##.#.",
+      ".#...........#.",
+      ".###.......###.",
+      "..............."
+    ]
+  };
+  const order = ["symbol", "letter", "emblem", "minimal"];
+  const cells = Array.from({ length: G * G }, () => ({ v: 0, h: 0 }));
+  let mx = -99, my = -99;
+  cv.addEventListener("pointermove", (e) => {
+    const r = cv.getBoundingClientRect();
+    mx = ((e.clientX - r.left) / r.width) * G;
+    my = ((e.clientY - r.top) / r.height) * G;
+  });
+  cv.addEventListener("pointerleave", () => { mx = -99; my = -99; });
+  cv.addEventListener("click", () => {
+    const next = order[(order.indexOf(wmMode) + 1) % order.length];
+    wmMode = next;
+    $$(".wm-btn").forEach((b) => b.classList.toggle("on", b.dataset.wm === wmMode));
+    updateWmTip();
+    cells.forEach((c) => (c.h = Math.min(1, c.h + 0.6)));
+  });
+
+  document.addEventListener("click", (e) => {
+    const wb = e.target.closest(".wm-btn");
+    if (wb) {
+      wmMode = wb.dataset.wm;
+      $$(".wm-btn").forEach((b) => b.classList.toggle("on", b === wb));
+      updateWmTip();
+      cells.forEach((c) => (c.h = Math.min(1, c.h + 0.5)));
+      return;
+    }
+    if (e.target.closest("#wmApply")) {
+      const styleLabel = $(`.wm-btn.on`)?.textContent.trim() || wmMode;
+      selectOpt("need", "Brand identity", true);
+      $("#fMsg").value = isAR()
+        ? `أرغب في تصميم شعار وهوية بصرية بأسلوب (${styleLabel}).`
+        : `I want a logo & brand identity in the (${styleLabel}) style.`;
+      updateBrief();
+      go("#brief");
+      setTimeout(() => $("#fName")?.focus({ preventScroll: true }), 900);
+    }
+  });
+
+  const labelEl = $("#dotMatrixCh");
+  function drawMatrix() {
+    const w = cv.width, h = cv.height;
+    ctx.clearRect(0, 0, w, h);
+    const pat = STYLES[wmMode] || STYLES.symbol;
+    const titles = { symbol: "ICON // LOGO", letter: "TYPE // LOGO", emblem: "ICON + NAME", minimal: "MONOGRAM" };
+    if (labelEl) labelEl.textContent = titles[wmMode] || "LOGO // TYPES";
+    const stepX = w / G, stepY = h / G;
+    for (let y = 0; y < G; y++) {
+      for (let x = 0; x < G; x++) {
+        const i = y * G + x;
+        const target = pat[y]?.[x] === "#" ? 1 : 0;
+        const dist = Math.hypot(x + 0.5 - mx, y + 0.5 - my);
+        const hoverBoost = dist < 3.2 ? (1 - dist / 3.2) : 0;
+        cells[i].v += (target - cells[i].v) * 0.16;
+        cells[i].h += (hoverBoost - cells[i].h) * 0.22;
+        const val = Math.min(1, cells[i].v + cells[i].h * 0.9);
+        const isRed = cells[i].h > 0.22 || (target && (x + y) % 6 === 0);
+        const r = stepX * (0.18 + val * 0.18);
+        ctx.beginPath();
+        ctx.arc((x + 0.5) * stepX, (y + 0.5) * stepY, r, 0, Math.PI * 2);
+        if (val > 0.12) {
+          ctx.fillStyle = isRed
+            ? `rgba(215, 25, 33, ${(0.35 + val * 0.65).toFixed(2)})`
+            : `rgba(244, 244, 242, ${(0.18 + val * 0.78).toFixed(2)})`;
+        } else {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+        }
+        ctx.fill();
+      }
+    }
+    if (!reduce) requestAnimationFrame(drawMatrix);
+  }
+  updateWmTip();
+  drawMatrix();
+})();
+
+/* ---------------------------------------------------------
+   7d. Client Interactive Brand Direction Lab (#brandLab) events
+   --------------------------------------------------------- */
+document.addEventListener("click", (e) => {
+  const opt = e.target.closest("[data-lab-group]");
+  if (opt) {
+    const grp = opt.dataset.labGroup;
+    labState[grp] = opt.dataset.labVal;
+    if (grp === "industry") labState.palIdx = 0;
+    $$(`[data-lab-group="${grp}"]`).forEach((b) => b.classList.toggle("on", b === opt));
+    updateBrandLab();
+    return;
+  }
+  if (e.target.closest("#labShuffle")) {
+    labState.palIdx += 1;
+    updateBrandLab();
+    return;
+  }
+  if (e.target.closest("#labApply")) {
+    const root = $("#brandLab");
+    const recIdx = +(root?.dataset.recPkg || 1);
+    const needMap = ["Brand identity", "Brand identity", "Social media,Advertising"];
+    const timeMap = ["2–4 weeks", "2–4 weeks", "ASAP"];
+    const budMap = ["Starter", "Standard", "Standard"];
+    needMap[recIdx].split(",").forEach((n, i) => selectOpt("need", n.trim(), i === 0));
+    selectOpt("timeline", timeMap[recIdx], true);
+    selectOpt("budget", budMap[recIdx], true);
+    const indTxt = $(`[data-lab-group="industry"].on`)?.textContent.trim() || labState.industry;
+    const toneTxt = $(`[data-lab-group="tone"].on`)?.textContent.trim() || labState.tone;
+    const pkgTxt = $("#labPkg")?.textContent.trim() || "";
+    const palTxt = (activeLabPalette || []).join(", ");
+    $("#fMsg").value = isAR()
+      ? `نتيجة مختبر الهوية: القطاع (${indTxt}) · الطابع (${toneTxt}) · الألوان (${palTxt}) · الباقة المقترحة (${pkgTxt}).`
+      : `Brand Direction Lab result: Industry (${indTxt}) · Tone (${toneTxt}) · Palette (${palTxt}) · Recommended (${pkgTxt}).`;
+    updateBrief();
+    go("#brief");
+    setTimeout(() => $("#fName")?.focus({ preventScroll: true }), 900);
+  }
+});
+updateBrandLab();
 
 /* ---------------------------------------------------------
    8. Logos: manifest → DOM marquee + accessible list
@@ -551,7 +929,7 @@ const canvas = $("#stage");
 const stage = { paused: false, ok: false };
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: "high-performance", alpha: false });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: "high-performance", alpha: true });
   stage.ok = true;
 } catch (e) {
   html.classList.add("no-webgl");
@@ -564,65 +942,71 @@ async function initStage() {
   let dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.25 : 1.75);
   renderer.setPixelRatio(dpr);
   renderer.setSize(innerWidth, innerHeight, false);
-  renderer.setClearColor(0x07070a, 1);
+  renderer.setClearColor(0x080809, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.12;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x07070a, 14, 42);
+  scene.fog = new THREE.Fog(0x080809, 16, 46);
   const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 200);
   camera.position.set(0, 0, 12);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.4); keyLight.position.set(4, 6, 8); scene.add(keyLight);
-  const violet = new THREE.PointLight(0x9d8cff, 60, 30, 2); violet.position.set(-4, 2, 5); scene.add(violet);
-  const cyan = new THREE.PointLight(0x7fd1ff, 40, 30, 2); cyan.position.set(5, -2, 4); scene.add(cyan);
-  scene.add(new THREE.AmbientLight(0x404060, 0.4));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.8); keyLight.position.set(4, 7, 8); scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0xc8cbd4, 0.85); fillLight.position.set(-6, 3, 6); scene.add(fillLight);
+  const redRim = new THREE.PointLight(0xd71921, 140, 20, 1.6); redRim.position.set(-3.8, -1.6, 2.8); scene.add(redRim);
+  const redBack = new THREE.DirectionalLight(0xd71921, 2.4); redBack.position.set(4, -3, -5); scene.add(redBack);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.16));
 
   setLoad(0.25);
 
-  /* ---- 9a. stars: a deep field that drifts as you scroll (vertical camera feel) ---- */
-  const STAR_N = lowPower ? 900 : 2400;
-  const starGeo = new THREE.BufferGeometry();
-  const sp = new Float32Array(STAR_N * 3), ss = new Float32Array(STAR_N);
-  for (let i = 0; i < STAR_N; i++) {
-    sp[i * 3] = (Math.random() - 0.5) * 80; sp[i * 3 + 1] = (Math.random() - 0.5) * 80; sp[i * 3 + 2] = -5 - Math.random() * 55;
-    ss[i] = Math.random();
+  /* ---- 9a. subtle studio dot-grid backdrop plane inside 3D so thick glass physically refracts dots ---- */
+  const starMat = { uniforms: { uTime: { value: 0 }, uScroll: { value: 0 }, uPx: { value: dpr } } };
+  if (!lowPower) {
+    const dc = document.createElement("canvas");
+    dc.width = 64; dc.height = 64;
+    const dctx = dc.getContext("2d");
+    dctx.fillStyle = "#080809";
+    dctx.fillRect(0, 0, 64, 64);
+    dctx.fillStyle = "rgba(255,255,255,0.22)";
+    dctx.beginPath(); dctx.arc(32, 32, 2.2, 0, Math.PI * 2); dctx.fill();
+    const dotTex = new THREE.CanvasTexture(dc);
+    dotTex.wrapS = dotTex.wrapT = THREE.RepeatWrapping;
+    dotTex.repeat.set(46, 30);
+    dotTex.colorSpace = THREE.SRGBColorSpace;
+    const bgPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(52, 34),
+      new THREE.MeshBasicMaterial({ map: dotTex, depthWrite: false })
+    );
+    bgPlane.position.set(0, 0, -6);
+    scene.add(bgPlane);
   }
-  starGeo.setAttribute("position", new THREE.BufferAttribute(sp, 3));
-  starGeo.setAttribute("aSeed", new THREE.BufferAttribute(ss, 1));
-  const starMat = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { uTime: { value: 0 }, uScroll: { value: 0 }, uPx: { value: dpr } },
-    vertexShader: `
-      attribute float aSeed; uniform float uTime, uScroll, uPx; varying float vA; varying float vWarm;
-      void main(){
-        vec3 p = position;
-        p.y = mod(p.y + uScroll * (0.4 + aSeed * 0.6) + 40.0, 80.0) - 40.0;
-        vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_Position = projectionMatrix * mv;
-        gl_PointSize = (1.0 + aSeed * 2.2) * uPx * (22.0 / -mv.z);
-        vA = 0.35 + 0.65 * abs(sin(uTime * (0.4 + aSeed) + aSeed * 40.0));
-        vWarm = step(0.88, aSeed);
-      }`,
-    fragmentShader: `
-      varying float vA; varying float vWarm;
-      void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;
-        vec3 c = mix(vec3(1.0), vec3(0.78, 0.74, 1.0), vWarm);
-        gl_FragColor = vec4(c, vA * smoothstep(0.5, 0.0, d)); }`
-  });
-  const stars = new THREE.Points(starGeo, starMat);
-  scene.add(stars);
 
-  /* ---- 9b. the KAH mark, extruded from the real logo SVG, one mesh per path (= one layer) ---- */
+  /* ---- 9b. the KAH mark, extruded from the real logo SVG as clear thick optical glass with red rim ---- */
   const svgSrc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566.93 566.93">${$$(".loader-logo path").map((p) => `<path d="${p.getAttribute("d")}" fill="#fff"/>`).join("")}</svg>`;
   const svgData = new SVGLoader().parse(svgSrc);
   const markMat = new THREE.MeshPhysicalMaterial({
-    color: 0x16161f, metalness: 0.95, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.12,
-    iridescence: 0.55, iridescenceIOR: 1.5, envMapIntensity: 1.35
+    color: 0xf4f4f6,
+    metalness: 0.02,
+    roughness: 0.04,
+    transmission: lowPower ? 0.0 : 0.96,
+    transparent: lowPower,
+    opacity: lowPower ? 0.34 : 1,
+    thickness: 2.6,
+    ior: 1.52,
+    clearcoat: 1,
+    clearcoatRoughness: 0.02,
+    attenuationColor: new THREE.Color(0x18181d),
+    attenuationDistance: 3.2,
+    specularIntensity: 1.0,
+    specularColor: new THREE.Color(0xffffff),
+    sheen: 0.85,
+    sheenColor: new THREE.Color(0xd71921),
+    sheenRoughness: 0.22,
+    envMapIntensity: 1.15
   });
   const mark = new THREE.Group();          // position / scale on screen
   const markSpin = new THREE.Group();      // cursor + drag rotation
@@ -653,7 +1037,7 @@ async function initStage() {
 
   // thin "artboard" frames that appear between the layers in the exploded view
   const frames = new THREE.Group(); markSpin.add(frames);
-  const frameMat = new THREE.LineBasicMaterial({ color: 0x9d8cff, transparent: true, opacity: 0 });
+  const frameMat = new THREE.LineBasicMaterial({ color: 0xd71921, transparent: true, opacity: 0 });
   for (let i = 0; i < 6; i++) {
     const f = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(4.6, 4.2)), frameMat);
     f.userData.i = i; frames.add(f);
@@ -712,12 +1096,12 @@ async function initStage() {
       float t = smoothstep(uMix * 1.25 - 0.12, uMix * 1.25, w);
       vec3 col = mix(b, a, mix(1.0, t, uHasB));
       float seam = (1.0 - abs(t - 0.5) * 2.0) * uHasB * step(0.01, uMix) * step(uMix, 0.99);
-      col += vec3(0.62, 0.55, 1.0) * seam * 0.9;
+      col += vec3(0.84, 0.10, 0.13) * seam * 0.85;
       float g = dot(col, vec3(0.299, 0.587, 0.114));
       col = mix(vec3(g) * 0.5, col, 0.3 + 0.7 * uActive);
       col *= 0.5 + 0.5 * uActive + 0.1 * uHover;
       float edge = smoothstep(-0.012, 0.0, d);
-      col += vec3(0.62, 0.55, 1.0) * edge * (0.25 + 0.6 * uActive);
+      col += vec3(0.84, 0.10, 0.13) * edge * (0.2 + 0.55 * uActive);
       gl_FragColor = vec4(col, mask * uOpacity);
     }`;
   const texCache = new Map();
@@ -784,7 +1168,7 @@ async function initStage() {
   for (let k = orbPool.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [orbPool[k], orbPool[r]] = [orbPool[r], orbPool[k]]; }
   const orbGeo = new THREE.PlaneGeometry(1.15, 0.86);
   const orbItems = orbPool.slice(0, ORB_N).map(({ p, f }, k) => {
-    const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, depthTest: false, color: 0x8a86a8 });
+    const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, depthTest: false, color: 0x9e9ea6 });
     const m = new THREE.Mesh(orbGeo, mat);
     m.renderOrder = 1;
     m.userData = { a: (k / ORB_N) * Math.PI * 2, y: (Math.random() - 0.5) * 3.2, loaded: false, url: img(f) };
@@ -830,8 +1214,8 @@ async function initStage() {
     fragmentShader: `
       uniform float uOpacity; varying float vSeed; varying float vR;
       void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;
-        vec3 c = mix(vec3(0.62, 0.55, 1.0), vec3(0.5, 0.82, 1.0), vR);
-        c = mix(c, vec3(1.0), step(0.93, vSeed) * 0.7);
+        vec3 c = mix(vec3(0.84, 0.10, 0.13), vec3(0.88, 0.88, 0.90), smoothstep(0.18, 0.78, vR));
+        c = mix(c, vec3(0.84, 0.10, 0.13), step(0.86, vSeed) * 0.9);
         gl_FragColor = vec4(c, uOpacity * smoothstep(0.5, 0.05, d) * 0.85); }`
   });
   const galaxy = new THREE.Points(galGeo, galMat);
@@ -930,13 +1314,10 @@ async function initStage() {
     camera.position.x = damp(camera.position.x, pointer.nx * 0.55, 2.5, dt);
     camera.position.y = damp(camera.position.y, pointer.ny * 0.35, 2.5, dt);
     camera.lookAt(0, 0, 0);
-    starMat.uniforms.uTime.value = t;
-    starMat.uniforms.uScroll.value = prog.page * 60;
-    stars.rotation.z = Math.sin(t * 0.02) * 0.05;
 
-    // lights orbit with the cursor so reflections slide across the chrome
-    violet.position.set(-4 + pointer.nx * 3, 2 + pointer.ny * 2, 5);
-    cyan.position.set(5 - pointer.nx * 2, -2 - pointer.ny * 1.5, 4);
+    // lights orbit with the cursor so reflections slide across the glass mark
+    redRim.position.set(-4.2 + pointer.nx * 3.5, -1.6 + pointer.ny * 2.5, 3.8);
+    fillLight.position.set(5 - pointer.nx * 2, 3 - pointer.ny * 1.5, 6);
 
     /* mark */
     const visibleMark = live.mz > -24;
