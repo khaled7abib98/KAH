@@ -41,6 +41,8 @@ html[dir="rtl"] .pg-scrim{background:linear-gradient(270deg,rgba(8,8,9,.96) 0%,r
 .pg-title{font-family:var(--wide);font-weight:900;font-size:clamp(30px,4.2vw,54px);line-height:1.02;letter-spacing:-.035em;color:var(--ink)}
 .pg-title .doto{color:var(--accent);font-size:.78em}
 .pg-desc{font-size:16px;line-height:1.6;color:#d2d2d8;max-width:540px}
+.pg-onetime{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:10px 16px;border-radius:12px;border:1px solid rgba(215,25,33,.55);background:rgba(215,25,33,.14);color:var(--ink);font-size:14.5px;line-height:1.4}
+.pg-onetime strong{color:#fff;font-weight:700}
 .pg-tags{display:flex;flex-wrap:wrap;gap:7px}
 .pg-tags span{padding:5px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(12,12,14,.72);font-size:12px;color:#d2d2d8}
 .pg-foot{display:flex;align-items:center;justify-content:space-between;gap:18px 24px;flex-wrap:wrap;padding-top:16px;margin-top:4px;border-top:1px dotted var(--line-dot)}
@@ -122,6 +124,16 @@ html[dir="rtl"] .pg-scrim{background:linear-gradient(270deg,rgba(8,8,9,.96) 0%,r
 .p-media{aspect-ratio:16/10;position:relative;overflow:hidden;background:#0c0c10;border-bottom:1px solid var(--line)}
 .p-media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .p-card:hover .p-media img{transform:scale(1.05)}
+/* Crisp editorial title lockup in the left negative space of the PackGlass cover */
+.p-cover-lockup{position:absolute;left:18px;bottom:18px;z-index:2;pointer-events:none;display:grid;gap:4px;max-width:48%;direction:ltr;text-align:left}
+.p-cover-lockup .pcl-eyebrow{font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:6px}
+.p-cover-lockup .pcl-eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.p-cover-lockup .pcl-name{font-family:var(--wide);font-weight:900;font-size:clamp(18px,1.9vw,23px);line-height:1.02;letter-spacing:-.035em;color:#f4f4f2;white-space:pre-line;text-shadow:0 4px 18px rgba(0,0,0,.75)}
+.pm-preview .p-cover-lockup{left:28px;bottom:28px;max-width:46%}
+.pm-preview .p-cover-lockup .pcl-name{font-size:clamp(24px,2.8vw,38px)}
+.p-onetime-tag{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font:600 11.5px var(--mono);color:var(--ink);padding:4px 9px;border-radius:7px;border:1px solid rgba(215,25,33,.45);background:rgba(215,25,33,.12);width:fit-content}
+.pm-onetime{padding:11px 14px;border-radius:12px;background:rgba(215,25,33,.1);border:1px solid rgba(215,25,33,.35);color:#111;font-size:13.5px;font-weight:600;line-height:1.45}
+.pm-onetime b{color:var(--accent);font-weight:800}
 
 /* Procedural KAH blueprint preview when no cover image is uploaded yet */
 .p-blueprint{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:54px 18px 16px;background:

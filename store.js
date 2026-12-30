@@ -43,10 +43,12 @@
       pgBadge: "FIRST RELEASE · NOW LIVE",
       pgSave: "SAVE 41%",
       pgDesc: "3D packaging design, live SVG dieline folding, 4K stills & 60fps product video — running 100% offline on macOS & Windows with full Arabic & English UI.",
-      pgNoSub: "One-time · No subscription",
-      pgPriceNote: "Launch offer · Lifetime v3",
-      pgBuyBtn: "Get PackGlass v3 — $29 →",
+      pgOneTimeBanner: "<strong>One-time purchase · No subscription.</strong> Pay $29 once and own it forever.",
+      pgPriceNote: "One-time payment · Zero monthly fees",
+      pgBuyBtn: "Get PackGlass — $29 →",
       pgSpecBtn: "Inspect features & specs",
+      oneTimePill: "One-time · No subscription",
+      oneTimeTicket: "<b>One-time purchase · No subscription.</b> Pay $29 once — zero monthly fees, yours forever.",
       sbEyebrow: "Interactive · For designers",
       sbTitle: "Try the Designer Sandbox",
       sbSub: "Test a live browser preview of how KAH plugins work — toggle construction grids & anchor points, or inspect social safe-zones.",
@@ -133,10 +135,12 @@
       pgBadge: "الإصدار الأول · متاح الآن",
       pgSave: "خصم 41%",
       pgDesc: "برنامج تصميم العبوات ثلاثي الأبعاد وطيّ الدايلاين وإخراج صور 4K وفيديوهات 60 إطارًا — يعمل محليًا بالكامل على ماك وويندوز بواجهة عربية وإنجليزية.",
-      pgNoSub: "دفعة واحدة · بدون اشتراك",
-      pgPriceNote: "عرض الإطلاق · رخصة مدى الحياة",
-      pgBuyBtn: "احصل على PackGlass v3 بـ $29 ←",
+      pgOneTimeBanner: "<strong>شراء لمرة واحدة · بدون اشتراك شهري.</strong> ادفع $29 مرة واحدة فقط وامتلكه للأبد.",
+      pgPriceNote: "دفعة واحدة فقط · بدون أي رسوم شهرية",
+      pgBuyBtn: "احصل على PackGlass بـ $29 ←",
       pgSpecBtn: "استعراض المميزات والمواصفات",
+      oneTimePill: "دفعة واحدة · بدون اشتراك",
+      oneTimeTicket: "<b>شراء لمرة واحدة · بدون اشتراك شهري.</b> تدفع $29 فقط مرة واحدة — لا توجد أي رسوم متكررة.",
       sbEyebrow: "تفاعلي · للمصممين",
       sbTitle: "جرّب مختبر أدوات المصممين",
       sbSub: "اختبر معاينة حية لطريقة عمل إضافات KAH مباشرة في المتصفح — تحكّم بشبكة بناء الشعار أو افحص مناطق الأمان لمقاسات السوشيال.",
@@ -431,9 +435,13 @@
     grid.innerHTML = list.map((p) => {
       const stCls = p.status === "live" ? "live" : p.status === "free" ? "free" : "soon";
       const compat = isAR() ? (p.compatibilityAr || p.compatibility) : p.compatibility;
+      const lockup = p.coverTitle
+        ? `<div class="p-cover-lockup"><span class="pcl-eyebrow">KAH STUDIO</span><span class="pcl-name">${p.coverTitle}</span></div>`
+        : "";
       const media = p.cover
-        ? `<img src="${p.cover}" alt="${loc(p.title)}" loading="lazy" decoding="async" />`
+        ? `<img src="${p.cover}" alt="${loc(p.title)}" loading="lazy" decoding="async" />${lockup}`
         : blueprintHTML(p);
+      const oneTimeBadge = p.oneTime ? `<span class="p-onetime-tag">${T().oneTimePill}</span>` : "";
       return `
         <article class="p-card" data-product="${p.id}" tabindex="0" role="button" aria-label="${loc(p.title)}" style="--ca:${p.accent || "#D71921"}">
           <div class="p-media">
@@ -449,7 +457,7 @@
             <p>${loc(p.tagline)}</p>
             <div class="p-compat">${(compat || []).slice(0, 3).map((c) => `<span><bdi dir="auto">${c}</bdi></span>`).join("")}</div>
             <div class="p-foot">
-              <div class="p-price">${priceHTML(p)}</div>
+              <div><div class="p-price">${priceHTML(p)}</div>${oneTimeBadge}</div>
               <span class="p-open-lbl">${T().viewDetails}</span>
             </div>
           </div>
@@ -502,8 +510,11 @@
     const images = [p.cover, ...(p.gallery || [])].filter(Boolean);
     lbImages = images;
     const prevEl = $("#pmPreview");
+    const lockup = p.coverTitle
+      ? `<div class="p-cover-lockup"><span class="pcl-eyebrow">KAH STUDIO</span><span class="pcl-name">${p.coverTitle}</span></div>`
+      : "";
     if (images.length) {
-      prevEl.innerHTML = `<img src="${images[0]}" alt="${loc(p.title)}" data-lb="0" />`;
+      prevEl.innerHTML = `<img src="${images[0]}" alt="${loc(p.title)}" data-lb="0" />${lockup}`;
     } else {
       prevEl.innerHTML = blueprintHTML(p, true);
     }
@@ -536,6 +547,11 @@
     $("#pmTicketVer").textContent = p.version;
     $("#pmTicketStatus").textContent = T().status[p.status] || p.status;
     $("#pmTicketPrice").innerHTML = priceHTML(p);
+    const otEl = $("#pmOneTime");
+    if (otEl) {
+      if (p.oneTime) { otEl.hidden = false; otEl.innerHTML = T().oneTimeTicket; }
+      else { otEl.hidden = true; otEl.innerHTML = ""; }
+    }
 
     const sp = p.specs || {};
     $("#pmSpecs").innerHTML = `

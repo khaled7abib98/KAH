@@ -46,7 +46,9 @@ window.KAH_PRODUCTS = [
     oldPrice: 49,
     accent: "#D71921",
     badge: { en: "Desktop App · Now Live", ar: "برنامج سطح مكتب · متاح الآن" },
-    title: { en: "PackGlass 3D Studio v3", ar: "PackGlass 3D Studio v3" },
+    title: { en: "PackGlass 3D Studio", ar: "PackGlass 3D Studio" },
+    coverTitle: "PackGlass\n3D Studio",
+    oneTime: true,
     tagline: {
       en: "3D packaging design, live dieline folding & 4K product video studio — runs 100% offline on Mac & Windows.",
       ar: "استوديو تصميم العبوات ثلاثي الأبعاد وطيّ الدايلاين وفيديو المنتجات بدقة 4K — يعمل محليًا بالكامل على ماك وويندوز."
@@ -63,14 +65,14 @@ window.KAH_PRODUCTS = [
         "Import custom SVG dielines with automatic CUT & CREASE fold detection",
         "Export 4K PNG stills (up to 8192px textures), 3D GLB, and 1080p60 / 4K60 MP4 & transparent WebM",
         "Full native Arabic & English interface with offline .packglass project files",
-        "One-time $29 launch license (Save 41% off $49) — no recurring subscription"
+        "One-time $29 launch license (Save 41% off $49) — pay once, no recurring subscription"
       ],
       ar: [
         "3 مساحات عمل متكاملة: الهيكل والدايلاين، تطبيق التصميم (خارجي وداخلي)، واستوديو الإخراج ثلاثي الأبعاد",
         "استيراد ملفات SVG Dieline المخصصة مع التعرّف التلقائي على خطوط القصّ والطيّ",
         "تصدير صور 4K (حتى 8192px) وملفات 3D GLB وفيديوهات 1080p60 / 4K60 بصيغ MP4 وWebM شفاف",
         "واجهة عربية وإنجليزية أصلية بالكامل مع حفظ مشاريع .packglass محليًا بدون إنترنت",
-        "رخصة شراء لمرة واحدة بسعر الإطلاق $29 بدلًا من $49 (وفّر 41%) بدون أي اشتراك شهري"
+        "رخصة شراء لمرة واحدة بسعر الإطلاق $29 بدلًا من $49 (وفّر 41%) — تدفع مرة واحدة فقط بدون اشتراك شهري"
       ]
     },
     specs: {
