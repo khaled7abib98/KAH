@@ -688,10 +688,8 @@ async function initStage() {
   const panelGeo = new THREE.PlaneGeometry(PW, PH, 24, 12);
   const panelVS = `
     uniform float uVel, uTime, uActive; varying vec2 vUv;
-    void main(){ vUv = uv; vec3 p = position;
-      p.z += sin(uv.x * 3.14159) * uVel * 0.35 + sin(uv.y * 3.14159) * uVel * 0.15;
-      p.z += sin(uv.x * 6.2831 + uTime * 1.6) * 0.035 * uActive;          // the active card "breathes"
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`;
+    void main(){ vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
   const PA = (PW / PH).toFixed(3), PAH = (PW / PH / 2).toFixed(3);
   const panelFS = `
     uniform sampler2D uMap, uMapB; uniform float uHasMap, uHasB, uMix, uActive, uOpacity, uHover, uAspA, uAspB, uVel, uTime;
@@ -699,18 +697,16 @@ async function initStage() {
     float sdRound(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
     vec2 coverUv(vec2 uv, float a){ float pa = ${PA};
       if (a > pa) uv.x = (uv.x - 0.5) * pa / a + 0.5; else uv.y = (uv.y - 0.5) * a / pa + 0.5; return uv; }
-    vec3 tex(sampler2D m, vec2 uv, float a, float split){
-      vec2 c = coverUv(uv, a);
-      return vec3(texture2D(m, c + vec2(split, 0.0)).r, texture2D(m, c).g, texture2D(m, c - vec2(split, 0.0)).b); }
+    vec3 tex(sampler2D m, vec2 uv, float a){
+      return texture2D(m, coverUv(uv, a)).rgb; }
     void main(){
       vec2 p = (vUv - 0.5) * vec2(${PA}, 1.0);
       float d = sdRound(p, vec2(${PAH}, 0.5), 0.045);
       float mask = 1.0 - smoothstep(0.0, 0.004, d);
       if (mask <= 0.0) discard;
-      vec2 uv = (vUv - 0.5) * (1.0 - 0.05 * uHover - 0.03 * uMix) + 0.5;
-      float split = uVel * 0.012 + uHover * 0.002;
-      vec3 a = mix(uColor * 0.35, tex(uMap, uv, uAspA, split), uHasMap);
-      vec3 b = tex(uMapB, (vUv - 0.5) * (1.06 - 0.06 * uMix) + 0.5, uAspB, split);
+      vec2 uv = (vUv - 0.5) * (1.0 - 0.04 * uHover - 0.02 * uMix) + 0.5;
+      vec3 a = mix(uColor * 0.35, tex(uMap, uv, uAspA), uHasMap);
+      vec3 b = tex(uMapB, (vUv - 0.5) * (1.04 - 0.04 * uMix) + 0.5, uAspB);
       // organic diagonal wipe between slides
       float w = (vUv.x * 0.75 + (1.0 - vUv.y) * 0.25) + 0.06 * sin(vUv.y * 18.0 + uTime * 2.0);
       float t = smoothstep(uMix * 1.25 - 0.12, uMix * 1.25, w);
