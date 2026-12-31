@@ -6,15 +6,39 @@
   <title>Khaled Habib — Senior Graphic Designer</title>
   <meta name="description" content="Khaled Habib — Senior Graphic Designer. Brand identities, campaigns and social content for brands in Saudi Arabia, Kuwait, Jordan and Egypt: education, food, healthcare, real estate, retail and fashion." />
   <meta name="theme-color" content="#080809" />
+  <link rel="canonical" href="https://khaled7abib.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://khaled7abib.com/" />
   <meta property="og:title" content="Khaled Habib — Senior Graphic Designer" />
   <meta property="og:description" content="Brands, built in layers. Brand identities, advertising and social media systems." />
-  <meta property="og:image" content="assets/khaled-habib-profile.jpg" />
+  <meta property="og:image" content="https://khaled7abib.com/assets/khaled-habib-profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Khaled Habib — Senior Graphic Designer" />
+  <meta name="twitter:description" content="Brands, built in layers. Brand identities, advertising and social media systems." />
+  <meta name="twitter:image" content="https://khaled7abib.com/assets/khaled-habib-profile.jpg" />
   <link rel="icon" href="assets/logo-kah.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;800&family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="t3-upgrade.css?v=6" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Khaled Habib",
+    "alternateName": "KAH",
+    "url": "https://khaled7abib.com/",
+    "image": "https://khaled7abib.com/assets/khaled-habib-profile.jpg",
+    "jobTitle": "Senior Graphic Designer",
+    "email": "mailto:khaledamgadhabib@gmail.com",
+    "sameAs": [
+      "https://www.behance.net/khaled7abib",
+      "https://www.linkedin.com/in/khaled-habib-b48740171/"
+    ]
+  }
+  </script>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
 </head>
 <body class="is-loading">
@@ -42,6 +66,34 @@
   <div class="vignette" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"><span>Open</span></div>
+
+  <!-- FLOATING PHYSICS SQUIRCLE LAYER (Flies from Hero -> Craft Stack on scroll; grab & drag!) -->
+  <div class="t3-flight-layer" id="t3FlightLayer" aria-hidden="true">
+    <div class="t3-squircle" data-tile="ps" title="Drag me">
+      <span class="t3-squircle-badge" style="color:#38B6FF">Ps</span>
+      <span class="t3-squircle-hint">Drag me</span>
+    </div>
+    <div class="t3-squircle" data-tile="ai" title="Drag me">
+      <span class="t3-squircle-badge" style="color:#FF9F1C">Ai</span>
+      <span class="t3-squircle-hint">Drag me</span>
+    </div>
+    <div class="t3-squircle" data-tile="ae" title="Drag me">
+      <span class="t3-squircle-badge" style="color:#f4f4f2">Ae<span style="color:#D71921">.</span></span>
+      <span class="t3-squircle-hint">Drag me</span>
+    </div>
+    <div class="t3-squircle" data-tile="lr" title="Drag me">
+      <span class="t3-squircle-badge" style="color:#64D2FF">Lr</span>
+      <span class="t3-squircle-hint">Drag me</span>
+    </div>
+    <div class="t3-squircle" data-tile="pr" title="Drag me">
+      <span class="t3-squircle-badge" style="color:#e4e4e7">Pr<span style="color:#D71921">.</span></span>
+      <span class="t3-squircle-hint">Drag me</span>
+    </div>
+    <div class="t3-squircle is-red" data-tile="pg" title="Drag me">
+      <img src="assets/store/packglass-icon.svg" alt="" />
+      <span class="t3-squircle-hint">PackGlass</span>
+    </div>
+  </div>
 
   <!-- HUD -->
   <div class="hud" aria-hidden="true">
@@ -75,9 +127,9 @@
     <section class="hero chapter" id="top" data-ch="00" data-name="The mark">
       <div class="hero-copy">
         <p class="kicker mono"><i class="live"></i>Senior Graphic Designer · Freelance · Remote</p>
-        <h1 class="hero-title">
+        <h1 class="hero-title t3-stepped">
           <span class="line"><span class="w">Brands,</span></span>
-          <span class="line"><span class="w">built in <em>layers.</em></span></span>
+          <span class="line"><span class="w">built in <em>layers</em></span></span>
         </h1>
         <p class="hero-lede">I'm <strong>Khaled Habib</strong>. I design brands, campaigns and social content that sell, for clients in <strong>Saudi Arabia, Kuwait, Jordan and Egypt</strong>.</p>
         <hr class="hero-rule" aria-hidden="true" />
@@ -87,8 +139,86 @@
           <a href="#work" class="btn btn-glass lg magnetic">See selected work</a>
           <a href="store.html" class="btn btn-glass lg magnetic">Plugins &amp; Store ↗</a>
         </div>
+        <div class="hero-laurel" aria-label="46+ published projects across 5 regional markets">
+          <svg class="laurel" viewBox="0 0 42 84" fill="currentColor" aria-hidden="true"><path d="M27 79c-7-4-13-11-16-19-4-11-3-25 4-38 4-7 10-13 17-17l2 2c-6 4-11 9-15 16-6 12-7 25-3 35 3 8 8 14 14 18l-3 3z"/><ellipse cx="14" cy="18" rx="6" ry="3" transform="rotate(-38 14 18)"/><ellipse cx="9" cy="30" rx="6.5" ry="3" transform="rotate(-22 9 30)"/><ellipse cx="8" cy="43" rx="6.5" ry="3" transform="rotate(-6 8 43)"/><ellipse cx="10" cy="56" rx="6.5" ry="3" transform="rotate(14 10 56)"/><ellipse cx="16" cy="68" rx="6" ry="3" transform="rotate(34 16 68)"/></svg>
+          <div class="laurel-mid">
+            <strong class="laurel-title">46+ Behance Projects</strong>
+            <span class="laurel-sub">SA · KW · JO · EG · IQ · Since 2018</span>
+          </div>
+          <svg class="laurel laurel-r" viewBox="0 0 42 84" fill="currentColor" aria-hidden="true"><path d="M27 79c-7-4-13-11-16-19-4-11-3-25 4-38 4-7 10-13 17-17l2 2c-6 4-11 9-15 16-6 12-7 25-3 35 3 8 8 14 14 18l-3 3z"/><ellipse cx="14" cy="18" rx="6" ry="3" transform="rotate(-38 14 18)"/><ellipse cx="9" cy="30" rx="6.5" ry="3" transform="rotate(-22 9 30)"/><ellipse cx="8" cy="43" rx="6.5" ry="3" transform="rotate(-6 8 43)"/><ellipse cx="10" cy="56" rx="6.5" ry="3" transform="rotate(14 10 56)"/><ellipse cx="16" cy="68" rx="6" ry="3" transform="rotate(34 16 68)"/></svg>
+        </div>
       </div>
-      <p class="hero-note mono" aria-hidden="true">Drag the mark · move your cursor</p>
+
+      <!-- Hero Right Visual Stage: Open 3D KAH Glass Logo + Orbiting Floating Tile Anchors -->
+      <div class="hero-stage hero-stage-open" aria-hidden="true">
+        <div class="hero-anchors">
+          <span class="hero-anchor" data-tile="ps"></span>
+          <span class="hero-anchor" data-tile="ai"></span>
+          <span class="hero-anchor" data-tile="ae"></span>
+          <span class="hero-anchor" data-tile="lr"></span>
+          <span class="hero-anchor" data-tile="pr"></span>
+          <span class="hero-anchor" data-tile="pg"></span>
+        </div>
+      </div>
+      <p class="hero-note mono" aria-hidden="true">Drag the floating tiles · scroll to dock</p>
+    </section>
+
+    <!-- T3-INSPIRED STAGGERED CRAFT STACK (Floating Hero Tiles Fly & Dock Here!) -->
+    <section class="craft-stack wrap" id="craftStack">
+      <div class="craft-head">
+        <h2 class="craft-title t3-stepped">
+          <span class="st-line">Crafted with</span>
+          <span class="st-line">every tool.</span>
+        </h2>
+        <span class="craft-drag-note mono"><i class="live"></i> Grab &amp; toss any tile — spring physics</span>
+      </div>
+      <ul class="craft-docks">
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="ps"><div class="dock-fallback"><span class="t3-squircle-badge" style="color:#38B6FF">Ps</span></div></div>
+          <strong>Photoshop</strong>
+          <code>key visuals · retouch</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="ai"><div class="dock-fallback"><span class="t3-squircle-badge" style="color:#FF9F1C">Ai</span></div></div>
+          <strong>Illustrator</strong>
+          <code>marks · brand grids</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="ae"><div class="dock-fallback"><span class="t3-squircle-badge" style="color:#f4f4f2">Ae<span style="color:#D71921">.</span></span></div></div>
+          <strong>After Effects</strong>
+          <code>motion · brand reels</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="lr"><div class="dock-fallback"><span class="t3-squircle-badge" style="color:#64D2FF">Lr</span></div></div>
+          <strong>Lightroom</strong>
+          <code>look · color grading</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="pr"><div class="dock-fallback"><span class="t3-squircle-badge" style="color:#e4e4e7">Pr<span style="color:#D71921">.</span></span></div></div>
+          <strong>Premiere Pro</strong>
+          <code>campaign edits</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="pg"><div class="dock-fallback"><img src="assets/store/packglass-icon.svg" alt="" /></div></div>
+          <strong>PackGlass 3D</strong>
+          <code>KAH studio app</code>
+        </li>
+      </ul>
+    </section>
+
+    <!-- T3-INSPIRED EDITORIAL STATEMENT WITH SCROLL-POPPING INLINE ICON CLUSTERS -->
+    <section class="editorial-praise wrap" id="editorialPraise">
+      <span class="eyebrow mono praise-eyebrow">Studio craft · In motion</span>
+      <blockquote class="praise-quote" id="praiseQuote">
+        Every brand starts as a rough brief — I turn it into a <b>clear, cohesive, high-converting identity</b> built across <b>real regional <span class="praise-keep">brands<span class="inline-cluster" aria-hidden="true"><i style="--r:-10deg"><img src="assets/logos/one-logo-05.png" alt="" /></i><i style="--r:7deg"><img src="assets/logos/final-logo-2.png" alt="" /></i><i style="--r:-6deg"><img src="assets/logos/logo-black.png" alt="" /></i><i style="--r:9deg"><img src="assets/logos/ping-pong-final-logo-2024.png" alt="" /></i><i style="--r:-8deg"><img src="assets/logos/final-logo-1.png" alt="" /></i></span></span></b> in Saudi Arabia, Kuwait, Jordan and Egypt, crafted through <b>every visual <span class="praise-keep">layer<span class="inline-cluster" aria-hidden="true"><i style="--r:-8deg"><span class="ic-txt" style="color:#38B6FF">Ps</span></i><i style="--r:9deg"><span class="ic-txt" style="color:#FF9F1C">Ai</span></i><i style="--r:-6deg"><span class="ic-txt" style="color:#f4f4f2">Ae</span></i><i class="ic-red" style="--r:7deg"><img src="assets/logo-kah.svg" alt="" /></i></span></span></b> from strategy and typography to packaging and <b>bespoke 3D <span class="praise-keep">tools<span class="inline-cluster" aria-hidden="true"><i class="ic-red ic-color" style="--r:-9deg"><img src="assets/store/packglass-icon.svg" alt="" /></i></span></span></b> built for working designers.
+      </blockquote>
+      <div class="praise-foot">
+        <img src="assets/khaled-habib-profile.jpg" alt="Khaled Habib" width="44" height="44" />
+        <div>
+          <strong>Khaled Habib · KAH</strong>
+          <span>Senior Brand &amp; Identity Designer · Remote worldwide</span>
+        </div>
+      </div>
     </section>
 
     <!-- 01 · LOGOS -->
@@ -163,14 +293,17 @@
       <div class="work-sticky">
         <header class="work-head">
           <span class="eyebrow mono">03 — Selected work</span>
-          <span class="work-count mono"><b id="workIdx" class="doto">01</b> <span class="doto">/ <span id="workTotal">08</span></span></span>
+          <div class="work-head-r">
+            <button type="button" class="work-shuffle mono" id="workShuffle">Shuffle projects ↻</button>
+            <span class="work-count mono" dir="ltr"><b id="workIdx" class="doto">01</b> <span class="doto">/ <span id="workTotal">10</span></span></span>
+          </div>
         </header>
         <div class="work-info lg" id="workInfo" aria-live="polite">
           <span class="wi-kind mono" id="wiKind"></span>
           <h2 class="wi-title" id="wiTitle"></h2>
           <p class="wi-blurb" id="wiBlurb"></p>
           <dl class="wi-meta"><div><dt>Year</dt><dd id="wiYear"></dd></div><div><dt>Discipline</dt><dd id="wiCat"></dd></div><div><dt>Gallery</dt><dd id="wiCount"></dd></div></dl>
-          <div class="wi-slides" aria-hidden="true"><span class="mono" id="wiSlideTxt">1 / 5</span><div class="wi-track"><i id="wiSlideBar"></i></div><span class="mono">Live preview</span></div>
+          <div class="wi-slides" aria-hidden="true"><span class="mono" id="wiSlideTxt" dir="ltr">1 / 4</span><div class="wi-track"><i id="wiSlideBar"></i></div><span class="mono">Live preview</span></div>
           <div class="wi-actions">
             <button class="btn btn-solid" id="wiOpen" type="button">Open case study</button>
             <a class="btn btn-line" id="wiBehance" target="_blank" rel="noopener">Behance ↗</a>
@@ -359,12 +492,68 @@
         </div>
       </div>
 
-      <ol class="steps">
-        <li class="step reveal"><b class="mono">T-03</b><h3>Decode the brief</h3><p>Audience, offer, competitors and tone become one clear creative target.</p></li>
-        <li class="step reveal"><b class="mono">T-02</b><h3>Visual routes</h3><p>Moodboards and directions, so you choose a territory, not a guess.</p></li>
-        <li class="step reveal"><b class="mono">T-01</b><h3>Build the system</h3><p>Templates and rules that scale across posts, ads, print and packaging.</p></li>
-        <li class="step reveal"><b class="mono">T-00</b><h3>Launch &amp; after</h3><p>Pixel-level polish, exports for every platform and support after delivery.</p></li>
+      <ol class="steps t3-relay">
+        <li class="step"><div class="step-head"><b class="mono">T-03</b><span class="step-dot"></span></div><h3>Decode the brief</h3><p>Audience, offer, competitors and tone become one clear creative target.</p></li>
+        <li class="step"><div class="step-head"><b class="mono">T-02</b><span class="step-dot"></span></div><h3>Visual routes</h3><p>Moodboards and directions, so you choose a territory, not a guess.</p></li>
+        <li class="step"><div class="step-head"><b class="mono">T-01</b><span class="step-dot"></span></div><h3>Build the system</h3><p>Templates and rules that scale across posts, ads, print and packaging.</p></li>
+        <li class="step"><div class="step-head"><b class="mono">T-00</b><span class="step-dot"></span></div><h3>Launch &amp; after</h3><p>Pixel-level polish, exports for every platform and support after delivery.</p></li>
       </ol>
+    </section>
+
+    <!-- T3-INSPIRED STAGGERED TILTED STUDIO HIGHLIGHTS WALL (100% Real Verified Data) -->
+    <section class="t3-wall wrap" id="proofWall">
+      <div class="t3-wall-head">
+        <h2 class="t3-wall-title t3-stepped">
+          <span class="st-line">Built across</span>
+          <span class="st-line">five markets.</span>
+        </h2>
+        <a href="store.html" class="t3-slanted-pill">
+          <i class="live"></i>
+          <span>Explore PackGlass 3D &amp; Store ↗</span>
+        </a>
+      </div>
+      <div class="t3-wall-cols">
+        <div class="t3-wall-col">
+          <article class="t3-note" data-size="l" style="--nr:-1.8deg">
+            <p>46+ published case studies on Behance — from real estate &amp; malls to restaurants and personal care.</p>
+            <div class="t3-note-meta mono"><span>BEHANCE ARCHIVE</span><b>2018–2026</b></div>
+          </article>
+          <article class="t3-note" data-size="s" style="--nr:1.6deg">
+            <p>Print-ready packaging, dielines, stationery and outdoor signage handed over cleanly organized.</p>
+            <div class="t3-note-meta mono"><span>DELIVERY</span><b>PRODUCTION</b></div>
+          </article>
+        </div>
+        <div class="t3-wall-col">
+          <article class="t3-note" data-size="m" style="--nr:1.5deg">
+            <p>Bilingual Arabic RTL &amp; English visual systems crafted natively — typography, spacing and campaign copy that read effortlessly in Gulf and Egyptian markets.</p>
+            <div class="t3-note-meta mono"><span>MARKETS</span><b>SA · KW · JO · EG · IQ</b></div>
+          </article>
+          <article class="t3-note" data-size="l" style="--nr:-2deg">
+            <p>Agency-tested speed at OMC Kuwait, DGlab, Handile and Vendo.</p>
+            <div class="t3-note-meta mono"><span>EXPERIENCE</span><b>5 STUDIOS</b></div>
+          </article>
+        </div>
+        <div class="t3-wall-col">
+          <article class="t3-note" data-size="l" style="--nr:1.2deg">
+            <p>Not just client work — I also build Adobe tools &amp; PackGlass 3D Studio for fellow designers.</p>
+            <div class="t3-note-meta mono"><span>KAH STORE</span><b>MAC &amp; WIN</b></div>
+          </article>
+          <article class="t3-note" data-size="m" style="--nr:-1.5deg">
+            <p>Direct WhatsApp collaboration from initial brief to final source files — zero agency bureaucracy.</p>
+            <div class="t3-note-meta mono"><span>WORKFLOW</span><b>REMOTE</b></div>
+          </article>
+        </div>
+        <div class="t3-wall-col">
+          <article class="t3-note" data-size="m" style="--nr:-2.2deg">
+            <p>Logo identities, social systems, ad key visuals and product retouching under one cohesive direction.</p>
+            <div class="t3-note-meta mono"><span>DISCIPLINES</span><b>06 CORE</b></div>
+          </article>
+          <article class="t3-note" data-size="s" style="--nr:1.4deg">
+            <p>Every project closes with clean vector masters, brand rules and platform-sized exports.</p>
+            <div class="t3-note-meta mono"><span>HANDOVER</span><b>READY TO USE</b></div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="experience chapter wrap" id="experience" data-ch="05" data-name="Experience">
@@ -375,7 +564,7 @@
       <div class="ruler" id="ruler" aria-hidden="true" dir="ltr"><!-- JS --></div>
       <div class="jobs" id="jobs">
         <details class="job" open>
-          <summary><span class="when">Apr 2022 — Now</span><span class="who"><b>Freelance</b><em>Senior Graphic Designer · Remote · Saudi Arabia, Jordan &amp; Egypt</em></span><i class="plus"></i></summary>
+          <summary><span class="when">Feb 2020 — Now</span><span class="who"><b>Freelance</b><em>Senior Graphic Designer · Remote · Saudi Arabia, Jordan &amp; Egypt</em></span><i class="plus"></i></summary>
           <ul><li>Brands in education, food, healthcare, real estate, retail and fashion across Saudi Arabia, Jordan and Egypt.</li><li>Arabic and English layouts, delivered remotely from brief to final files.</li></ul>
         </details>
         <details class="job">
@@ -439,6 +628,29 @@
     </section>
   </main>
 
+  <!-- T3-INSPIRED CLOSING STEPPED CTA + TUMBLED ICON PILE -->
+  <section class="t3-closing" id="closingCta">
+    <div class="wrap t3-closing-inner">
+      <h2 class="t3-closing-title t3-stepped">
+        <span class="st-line">Your brand deserves</span>
+        <span class="st-line">more than a logo.</span>
+      </h2>
+      <div class="t3-closing-actions">
+        <a href="#brief" class="btn btn-solid lg-btn magnetic">Build your 30-second brief <span aria-hidden="true">→</span></a>
+        <a href="https://wa.me/201098597273" target="_blank" rel="noopener" class="btn btn-glass lg magnetic">WhatsApp directly ↗</a>
+        <a href="store.html" class="btn btn-line magnetic">Open KAH Store</a>
+      </div>
+    </div>
+    <div class="t3-pile" aria-hidden="true">
+      <span class="t3-pile-tile" data-pile="1"><span class="t3-squircle-badge" style="color:#38B6FF">Ps</span></span>
+      <span class="t3-pile-tile" data-pile="2"><span class="t3-squircle-badge" style="color:#FF9F1C">Ai</span></span>
+      <span class="t3-pile-tile" data-pile="3"><img src="assets/logo-kah.svg" alt="" style="filter:brightness(0) invert(1)" /></span>
+      <span class="t3-pile-tile" data-pile="4"><img src="assets/store/packglass-icon.svg" alt="" /></span>
+      <span class="t3-pile-tile" data-pile="5"><span class="t3-squircle-badge" style="color:#f4f4f2;font-size:24px">Ae<span style="color:#D71921">.</span></span></span>
+      <span class="t3-pile-tile" data-pile="6"><span class="t3-squircle-badge" style="color:#64D2FF;font-size:28px">Lr</span></span>
+    </div>
+  </section>
+
   <footer class="footer" id="contact">
     <div class="f-main">
       <p class="f-status"><i class="live"></i>Available for freelance projects and full-time remote roles.</p>
@@ -496,9 +708,10 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="data.js"></script>
-  <script src="store-data.js?v=8"></script>
-  <script src="i18n.js?v=8"></script>
-  <script type="module" src="app.js?v=8"></script>
+  <script src="data.js?v=13"></script>
+  <script src="store-data.js?v=9"></script>
+  <script src="i18n.js?v=13"></script>
+  <script type="module" src="app.js?v=15"></script>
+  <script src="t3-upgrade.js?v=4"></script>
 </body>
 </html>

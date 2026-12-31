@@ -178,17 +178,83 @@ window.PROJECTS = [
     url: "https://www.behance.net/gallery/192060625/Ping-Pong-Cafe-LOGO",
     cover: "038947192060625.Y3JvcCwxNDIxLDExMTEsMTkzLDc0ODA.jpg",
     images: ["4ef051192060625.668b1b3fdcbdf.jpg"]
+  },
+  {
+    id: "dls",
+    title: "DLS",
+    kind: "Brand Identity",
+    cats: ["branding"],
+    year: "2025",
+    accent: "#D71921",
+    blurb: "A sharp, modern corporate identity system built for clarity and recognition across print, stationery and digital platforms.",
+    url: "https://www.behance.net/gallery/218601419/DLS-brand-identity",
+    cover: "4449e3218601419.Y3JvcCwxMzQ2LDEwNTMsMjYsMA.jpg",
+    images: []
+  },
+  {
+    id: "twinky",
+    title: "Twinky Studio",
+    kind: "Visual Identity",
+    cats: ["branding"],
+    year: "2024",
+    accent: "#ff9f5a",
+    blurb: "An expressive, playful studio identity combining characterful lettering, cohesive packaging and vibrant brand touchpoints.",
+    url: "https://www.behance.net/gallery/206607607/Twinky-Studio-visual-identity",
+    cover: "93d5c9206607607.Y3JvcCwzMDY4LDI0MDAsMCww.jpg",
+    images: []
+  },
+  {
+    id: "agroth",
+    title: "AGRO TH",
+    kind: "Packaging & Brand Identity",
+    cats: ["branding"],
+    year: "2024",
+    accent: "#9be27a",
+    blurb: "Agricultural packaging and brand identity crafted for shelf impact, technical legibility and strong product differentiation.",
+    url: "https://www.behance.net/gallery/199801845/AGRO-TH-Packaging-Project",
+    cover: "291ad2199801845.Y3JvcCwyMDUwLDE2MDQsMTA2LDA.jpg",
+    images: []
+  },
+  {
+    id: "nadc",
+    title: "NADC",
+    kind: "Brand Identity · Construction",
+    cats: ["branding"],
+    year: "2023",
+    accent: "#7fd1ff",
+    blurb: "An architectural, high-trust visual identity for a construction company — engineered for signage, fleet and corporate collateral.",
+    url: "https://www.behance.net/gallery/160728123/NADC-Constructions-company",
+    cover: "373844160728123.Y3JvcCwxMjg0LDEwMDQsMjQ4LDc5.png",
+    images: []
+  },
+  {
+    id: "wisteria",
+    title: "Wisteria",
+    kind: "Brand Identity · Boutique",
+    cats: ["branding"],
+    year: "2022",
+    accent: "#c9a46a",
+    blurb: "A refined, feminine brand identity for an online fashion boutique — delicate typography paired with memorable packaging.",
+    url: "https://www.behance.net/gallery/147386131/Wisteria-Online-Boutique",
+    cover: "061476147386131.Y3JvcCwyMDQ1LDE2MDAsMTc3LDA.png",
+    images: []
+  },
+  {
+    id: "dopamine",
+    title: "Dopamine",
+    kind: "Restaurant Brand Identity",
+    cats: ["branding"],
+    year: "2024",
+    accent: "#ff5f4a",
+    blurb: "Energetic restaurant branding designed to spark appetite and stand out across cups, boxes, menus and storefronts.",
+    url: "https://www.behance.net/gallery/204109095/Dopamine-restaurant-",
+    cover: "c20529204109095.Y3JvcCw5ODgsNzcyLDAsNDc5Mw.jpg",
+    images: []
   }
 ];
 
-/* Older Behance projects shown as small archive cards (cover + link only). */
+/* Older Behance social projects shown as small archive cards (cover + link only). */
 window.ARCHIVE = [
-  { title: "DLS", kind: "Brand identity", url: "https://www.behance.net/gallery/218601419/DLS-brand-identity", cover: "4449e3218601419.Y3JvcCwxMzQ2LDEwNTMsMjYsMA.jpg" },
-  { title: "Twinky Studio", kind: "Visual identity", url: "https://www.behance.net/gallery/206607607/Twinky-Studio-visual-identity", cover: "93d5c9206607607.Y3JvcCwzMDY4LDI0MDAsMCww.jpg" },
-  { title: "AGRO TH", kind: "Packaging", url: "https://www.behance.net/gallery/199801845/AGRO-TH-Packaging-Project", cover: "291ad2199801845.Y3JvcCwyMDUwLDE2MDQsMTA2LDA.jpg" },
-  { title: "NADC", kind: "Constructions company", url: "https://www.behance.net/gallery/160728123/NADC-Constructions-company", cover: "373844160728123.Y3JvcCwxMjg0LDEwMDQsMjQ4LDc5.png" },
-  { title: "Wisteria", kind: "Online boutique", url: "https://www.behance.net/gallery/147386131/Wisteria-Online-Boutique", cover: "061476147386131.Y3JvcCwyMDQ1LDE2MDAsMTc3LDA.png" },
-  { title: "Dopamine", kind: "Restaurant", url: "https://www.behance.net/gallery/204109095/Dopamine-restaurant-", cover: "c20529204109095.Y3JvcCw5ODgsNzcyLDAsNDc5Mw.jpg" },
   { title: "Let's Go Driving School", kind: "Social media", url: "https://www.behance.net/gallery/238694889/lets-go-driving-school-Social-Media", cover: "df00e7238694889.Y3JvcCwyMzYyLDE4NDcsMCw1NDk.jpg" },
   { title: "Farha Pasta", kind: "Social media", url: "https://www.behance.net/gallery/225405479/Farha-Pasta-Social-Media-Design-Project", cover: "0698f3225405479.Y3JvcCwzODM1LDMwMDAsODUsMA.jpg" }
 ];

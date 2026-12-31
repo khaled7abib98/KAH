@@ -223,7 +223,11 @@ html[dir="rtl"] .pg-scrim{background:linear-gradient(270deg,rgba(8,8,9,.96) 0%,r
 .pm-ticket-note{font-size:12px;color:#555;line-height:1.5;text-align:center;margin-top:2px}
 
 /* ---------- RTL Support for Store ---------- */
-html[dir="rtl"] .store-title{font-weight:900;line-height:1.16;font-size:clamp(38px,6vw,86px);letter-spacing:0}
+html[dir="rtl"] .store-title{font-weight:900;line-height:1.38;font-size:clamp(36px,5.4vw,80px);letter-spacing:0}
+html[dir="rtl"] .pg-title{line-height:1.36;letter-spacing:0}
+html[dir="rtl"] .ds-head h2,html[dir="rtl"] .store-custom h2{line-height:1.44;letter-spacing:0}
+html[dir="rtl"] .p-body h3{line-height:1.45}
+html[dir="rtl"] .pg-desc,html[dir="rtl"] .p-body p,html[dir="rtl"] .store-custom p,html[dir="rtl"] .ds-head p,html[dir="rtl"] .pm-desc,html[dir="rtl"] .pm-list li,html[dir="rtl"] .store-lede{line-height:1.78}
 html[dir="rtl"] .store-hero-note .mono,
 html[dir="rtl"] .p-status,
 html[dir="rtl"] .pm-block h3{letter-spacing:0;text-transform:none}

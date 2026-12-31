@@ -4,19 +4,40 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Store — Khaled Habib · Plugins &amp; Apps</title>
-  <meta name="description" content="Adobe plugins, scripts and creative workflow tools by Khaled Habib — built for Photoshop, Illustrator and After Effects." />
+  <meta name="description" content="Adobe plugins, scripts and creative workflow tools by Khaled Habib — PackGlass 3D Studio and native tools for Photoshop, Illustrator and After Effects." />
   <meta name="theme-color" content="#080809" />
+  <link rel="canonical" href="https://khaled7abib.com/store.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://khaled7abib.com/store.html" />
   <meta property="og:title" content="KAH Store — Plugins &amp; Apps by Khaled Habib" />
-  <meta property="og:description" content="Adobe plugins, scripts and workflow utilities built from real design studio workflows." />
-  <meta property="og:image" content="assets/khaled-habib-profile.jpg" />
+  <meta property="og:description" content="PackGlass 3D Studio, Adobe plugins, scripts and workflow utilities built from real design studio workflows." />
+  <meta property="og:image" content="https://khaled7abib.com/assets/store/packglass-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KAH Store — Plugins &amp; Apps by Khaled Habib" />
+  <meta name="twitter:description" content="PackGlass 3D Studio, Adobe plugins, scripts and workflow utilities built from real design studio workflows." />
+  <meta name="twitter:image" content="https://khaled7abib.com/assets/store/packglass-banner.jpg" />
   <link rel="icon" href="assets/logo-kah.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;800&family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
-  <link rel="stylesheet" href="store.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="store.css?v=11" />
+  <link rel="stylesheet" href="t3-upgrade.css?v=6" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PackGlass 3D Studio",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "macOS, Windows",
+    "url": "https://khaled7abib.com/store.html#product-packglass-3d-studio",
+    "image": "https://khaled7abib.com/assets/store/packglass-banner.jpg",
+    "author": { "@type": "Person", "name": "Khaled Habib", "url": "https://khaled7abib.com/" },
+    "offers": { "@type": "Offer", "price": "29", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+  }
+  </script>
 </head>
-<body class="ready">
+<body class="ready store-page">
   <a class="skip" href="#catalog" data-i18n="skip">Skip to tools &amp; plugins</a>
 
   <!-- STUDIO DOT-GRID BACKDROP -->
@@ -24,6 +45,34 @@
   <div class="vignette" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"><span>Open</span></div>
+
+  <!-- FLOATING PHYSICS SQUIRCLE LAYER (Flies from Store Hero -> Stack Docks on scroll; grab & drag!) -->
+  <div class="t3-flight-layer" id="t3FlightLayer" aria-hidden="true">
+    <div class="t3-squircle is-red" data-tile="ps" title="Drag me">
+      <img src="assets/store/packglass-icon.svg" alt="" />
+      <span class="t3-squircle-hint">PackGlass</span>
+    </div>
+    <div class="t3-squircle" data-tile="ai" title="Drag me">
+      <span class="t3-squircle-badge" style="color:#38B6FF">Ps</span>
+      <span class="t3-squircle-hint">Drag me</span>
+    </div>
+    <div class="t3-squircle" data-tile="ae" title="Drag me">
+      <span class="t3-squircle-badge" style="color:#FF9F1C">Ai</span>
+      <span class="t3-squircle-hint">Drag me</span>
+    </div>
+    <div class="t3-squircle" data-tile="lr" title="Drag me">
+      <span class="t3-squircle-badge" style="color:#f4f4f2">Ae<span style="color:#D71921">.</span></span>
+      <span class="t3-squircle-hint">Drag me</span>
+    </div>
+    <div class="t3-squircle" data-tile="pr" title="Drag me">
+      <svg viewBox="0 0 24 24" fill="#f4f4f2" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+      <span class="t3-squircle-hint">macOS</span>
+    </div>
+    <div class="t3-squircle" data-tile="pg" title="Drag me">
+      <svg viewBox="0 0 24 24" fill="#f4f4f2" aria-hidden="true"><path d="M3 5.55 10.95 4.5v7.1H3V5.55zm8.95-1.19L21 3v8.6h-9.05V4.36zM3 12.5h7.95v7.1L3 18.55V12.5zm8.95 0H21V21l-9.05-1.26V12.5z"/></svg>
+      <span class="t3-squircle-hint">Windows</span>
+    </div>
+  </div>
 
   <!-- HUD -->
   <div class="hud" aria-hidden="true">
@@ -52,28 +101,145 @@
   </nav>
 
   <main>
-    <!-- STORE HERO -->
-    <section class="store-hero" id="top">
-      <div class="store-hero-top">
-        <div>
-          <p class="kicker mono"><i class="live"></i><span data-i18n="heroBadge">KAH Lab · Plugins &amp; Apps</span></p>
-          <h1 class="store-title" data-i18n="heroTitle">Tools, built<br />for <em>craft.</em></h1>
-          <p class="store-lede" data-i18n="heroLede">Adobe plugins, scripts and lightweight creative apps engineered from real agency workflows — built to save hours on <strong>Photoshop, Illustrator and After Effects</strong>.</p>
+    <!-- STORE HERO (T3 Kinetic Editorial + KAH Liquid Glass) -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="kicker mono"><i class="live"></i><span data-i18n="heroBadge">KAH Lab · Plugins &amp; Apps</span></p>
+        <h1 class="hero-title t3-stepped" data-i18n="heroTitle">
+          <span class="line"><span class="w">Tools, built</span></span>
+          <span class="line"><span class="w">for <em>craft</em></span></span>
+        </h1>
+        <p class="hero-lede" data-i18n="heroLede">Standalone desktop apps, Adobe plugins and workflow scripts engineered from real studio deadlines — built for <strong>Photoshop, Illustrator, After Effects &amp; 3D Packaging</strong>.</p>
+        <hr class="hero-rule" aria-hidden="true" />
+        <p class="hero-tags mono" data-i18n="heroTags">One-time licenses · Zero subscriptions · macOS &amp; Windows · Full Arabic RTL + English</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-solid lg-btn magnetic" data-product="packglass-3d-studio" data-i18n="pgBuyBtn">Get PackGlass — $29 →</button>
+          <a href="#catalog" class="btn btn-glass lg magnetic" data-i18n="heroCatalogBtn">Browse catalog ↓</a>
+          <a href="#designerSandbox" class="btn btn-glass lg magnetic" data-i18n="heroSandboxBtn">Try Sandbox</a>
         </div>
-        <aside class="store-hero-note">
-          <span class="mono" data-i18n="noteEyebrow">Supported platforms</span>
-          <div class="store-apps-row">
-            <span class="app-pill"><b>Ps</b> Photoshop</span>
-            <span class="app-pill"><b>Ai</b> Illustrator</span>
-            <span class="app-pill"><b>Ae</b> After Effects</span>
-            <span class="app-pill"><b>OS</b> macOS &amp; Win</span>
+        <div class="hero-laurel" aria-label="PackGlass 3D Studio v3 First Release">
+          <svg class="laurel" viewBox="0 0 42 84" fill="currentColor" aria-hidden="true"><path d="M27 79c-7-4-13-11-16-19-4-11-3-25 4-38 4-7 10-13 17-17l2 2c-6 4-11 9-15 16-6 12-7 25-3 35 3 8 8 14 14 18l-3 3z"/><ellipse cx="14" cy="18" rx="6" ry="3" transform="rotate(-38 14 18)"/><ellipse cx="9" cy="30" rx="6.5" ry="3" transform="rotate(-22 9 30)"/><ellipse cx="8" cy="43" rx="6.5" ry="3" transform="rotate(-6 8 43)"/><ellipse cx="10" cy="56" rx="6.5" ry="3" transform="rotate(14 10 56)"/><ellipse cx="16" cy="68" rx="6" ry="3" transform="rotate(34 16 68)"/></svg>
+          <div class="laurel-mid">
+            <strong class="laurel-title" data-i18n="laurelTitle">PackGlass 3D v3 · Live</strong>
+            <span class="laurel-sub" data-i18n="laurelSub">ONE-TIME $29 · MAC &amp; WIN · NO SUBSCRIPTION</span>
           </div>
-          <p data-i18n="noteBody">Instant checkout via Gumroad / Lemon Squeezy, direct download for freebies, or quick order via WhatsApp for local payment in Egypt &amp; the Gulf.</p>
-        </aside>
+          <svg class="laurel laurel-r" viewBox="0 0 42 84" fill="currentColor" aria-hidden="true"><path d="M27 79c-7-4-13-11-16-19-4-11-3-25 4-38 4-7 10-13 17-17l2 2c-6 4-11 9-15 16-6 12-7 25-3 35 3 8 8 14 14 18l-3 3z"/><ellipse cx="14" cy="18" rx="6" ry="3" transform="rotate(-38 14 18)"/><ellipse cx="9" cy="30" rx="6.5" ry="3" transform="rotate(-22 9 30)"/><ellipse cx="8" cy="43" rx="6.5" ry="3" transform="rotate(-6 8 43)"/><ellipse cx="10" cy="56" rx="6.5" ry="3" transform="rotate(14 10 56)"/><ellipse cx="16" cy="68" rx="6" ry="3" transform="rotate(34 16 68)"/></svg>
+        </div>
       </div>
 
-      <ul class="stats store-stats">
-        <li><b class="doto"><span id="statTotal">0</span></b><span data-i18n="stat1">plugins, scripts &amp; tools in the lab</span></li>
+      <!-- Store Hero Right Visual Stage: Tilted PackGlass Window + Mobile Spec Card + Flight Anchors -->
+      <div class="hero-stage">
+        <div class="hero-stage-card hero-frame-desk" data-product="packglass-3d-studio" role="button" tabindex="0" aria-label="Inspect PackGlass 3D Studio">
+          <div class="hero-frame-bar mono">
+            <span class="hero-frame-dots"><i></i><i></i><i></i></span>
+            <span dir="ltr">KAH // PACKGLASS v3.0</span>
+          </div>
+          <img src="assets/store/packglass-banner.jpg" alt="PackGlass 3D Studio desktop interface" loading="eager" />
+          <div class="hero-frame-cap">
+            <strong>PackGlass 3D Studio</strong>
+            <span data-i18n="heroDeskCap">Offline 3D Packaging · $29</span>
+          </div>
+        </div>
+
+        <div class="hero-stage-card hero-frame-phone" data-product="packglass-3d-studio" role="button" tabindex="0" aria-label="PackGlass 3D Studio quick specs">
+          <div class="hero-phone-screen">
+            <span class="hero-phone-island"></span>
+            <div class="hero-phone-top mono"><span>KAH LAB</span><b>v3.0</b></div>
+            <div class="hero-phone-specs">
+              <div class="hps-head">
+                <img src="assets/store/packglass-icon.svg" alt="" />
+                <div>
+                  <strong>PackGlass 3D</strong>
+                  <span data-i18n="pgSave">SAVE 41%</span>
+                </div>
+              </div>
+              <ul class="hps-list">
+                <li><span data-i18n="hps1">Live Dielines</span><b dir="ltr">SVG</b></li>
+                <li><span data-i18n="hps2">Export Video</span><b dir="ltr">4K60</b></li>
+                <li><span data-i18n="hps3">Textures</span><b dir="ltr">8192px</b></li>
+                <li><span data-i18n="hps4">Languages</span><b dir="ltr">AR / EN</b></li>
+              </ul>
+              <div class="hps-price-row">
+                <div><b dir="ltr">$29</b><s dir="ltr">$49</s></div>
+                <span data-i18n="hpsOnce">ONCE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-anchors" aria-hidden="true">
+          <span class="hero-anchor" data-tile="ps"></span>
+          <span class="hero-anchor" data-tile="ai"></span>
+          <span class="hero-anchor" data-tile="ae"></span>
+          <span class="hero-anchor" data-tile="lr"></span>
+          <span class="hero-anchor" data-tile="pr"></span>
+          <span class="hero-anchor" data-tile="pg"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- T3-INSPIRED STAGGERED ECOSYSTEM STACK (Floating Hero Tiles Fly & Dock Here!) -->
+    <section class="craft-stack wrap" id="craftStack">
+      <div class="craft-head">
+        <h2 class="craft-title t3-stepped" data-i18n="stackTitle">
+          <span class="st-line">Works across</span>
+          <span class="st-line">your stack.</span>
+        </h2>
+        <span class="craft-drag-note mono" data-i18n="stackDragNote"><i class="live"></i> Grab &amp; toss any tile — spring physics</span>
+      </div>
+      <ul class="craft-docks">
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="ps"><div class="dock-fallback"><img src="assets/store/packglass-icon.svg" alt="" /></div></div>
+          <strong>PackGlass 3D</strong>
+          <code data-i18n="dk1">standalone · .dmg / .exe</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="ai"><div class="dock-fallback"><span class="t3-squircle-badge" style="color:#38B6FF">Ps</span></div></div>
+          <strong>Photoshop</strong>
+          <code data-i18n="dk2">.ccx · UXP native</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="ae"><div class="dock-fallback"><span class="t3-squircle-badge" style="color:#FF9F1C">Ai</span></div></div>
+          <strong>Illustrator</strong>
+          <code data-i18n="dk3">.jsx · brand grids</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="lr"><div class="dock-fallback"><span class="t3-squircle-badge" style="color:#f4f4f2">Ae<span style="color:#D71921">.</span></span></div></div>
+          <strong>After Effects</strong>
+          <code data-i18n="dk4">RTL kinetic rigs</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="pr"><div class="dock-fallback"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg></div></div>
+          <strong>macOS</strong>
+          <code data-i18n="dk5">Apple Silicon + Intel</code>
+        </li>
+        <li class="craft-dock">
+          <div class="dock-slot" data-tile="pg"><div class="dock-fallback"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M3 5.55 10.95 4.5v7.1H3V5.55zm8.95-1.19L21 3v8.6h-9.05V4.36zM3 12.5h7.95v7.1L3 18.55V12.5zm8.95 0H21V21l-9.05-1.26V12.5z"/></svg></div></div>
+          <strong>Windows</strong>
+          <code data-i18n="dk6">Windows 10/11 x64</code>
+        </li>
+      </ul>
+    </section>
+
+    <!-- T3-INSPIRED EDITORIAL STATEMENT WITH SCROLL-POPPING INLINE ICON CLUSTERS -->
+    <section class="editorial-praise wrap" id="editorialPraise">
+      <span class="eyebrow mono praise-eyebrow" data-i18n="praiseEyebrow">Why KAH Lab exists</span>
+      <blockquote class="praise-quote" id="praiseQuote" data-i18n="praiseQuote">
+        Designers waste hours on repetitive exports, slow mockups and broken Arabic text — KAH Lab builds <b>fast, offline-first tools</b> led by <b>PackGlass 3D <span class="praise-keep">Studio<span class="inline-cluster" aria-hidden="true"><i class="ic-red ic-color" style="--r:-9deg"><img src="assets/store/packglass-icon.svg" alt="" /></i></span></span></b> and native plugins for <b>Adobe Creative <span class="praise-keep">Cloud<span class="inline-cluster" aria-hidden="true"><i style="--r:-8deg"><span class="ic-txt" style="color:#38B6FF">Ps</span></i><i style="--r:9deg"><span class="ic-txt" style="color:#FF9F1C">Ai</span></i><i style="--r:-6deg"><span class="ic-txt" style="color:#f4f4f2">Ae</span></i></span></span></b> running locally on <b>macOS &amp; <span class="praise-keep">Windows<span class="inline-cluster" aria-hidden="true"><i style="--r:-8deg"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg></i><i style="--r:8deg"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M3 5.55 10.95 4.5v7.1H3V5.55zm8.95-1.19L21 3v8.6h-9.05V4.36zM3 12.5h7.95v7.1L3 18.55V12.5zm8.95 0H21V21l-9.05-1.26V12.5z"/></svg></i></span></span></b> with <b>one-time pricing</b> and zero subscriptions.
+      </blockquote>
+      <div class="praise-foot">
+        <img src="assets/khaled-habib-profile.jpg" alt="Khaled Habib" width="44" height="44" />
+        <div>
+          <strong data-i18n="praiseAuthor">Khaled Habib · KAH Lab</strong>
+          <span data-i18n="praiseRole">Designer &amp; Toolmaker · Built from real client deadlines</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP BANNER + STATS + INTERACTIVE SANDBOX -->
+    <section class="store-hero" style="padding-top:clamp(24px,4vh,48px)">
+      <ul class="stats store-stats" style="margin-top:0">
+        <li><b class="doto"><span id="statTotal">05</span></b><span data-i18n="stat1">plugins, scripts &amp; tools in the lab</span></li>
         <li><b class="doto"><span>Ps · Ai · Ae</span></b><span data-i18n="stat2">built natively for Adobe Creative Cloud</span></li>
         <li><b class="doto"><span>RTL</span></b><span data-i18n="stat3">Arabic &amp; English workflow ready</span></li>
         <li><b class="doto"><span>100%</span></b><span data-i18n="stat4">commercial license &amp; direct support</span></li>
@@ -192,6 +358,73 @@
 
       <div class="store-grid" id="storeGrid"></div>
 
+      <!-- SCROLL-SCRUBBED 4-STEP ORDER & INSTALL RELAY -->
+      <div class="store-relay-sec">
+        <span class="eyebrow mono" data-i18n="relayEyebrow">From order to studio in minutes</span>
+        <ol class="steps t3-relay">
+          <li class="step"><div class="step-head"><b class="mono">01</b><span class="step-dot"></span></div><h3 data-i18n="r1t">Pick your tool</h3><p data-i18n="r1p">Inspect live specs for PackGlass 3D Studio or any Adobe Creative Cloud utility.</p></li>
+          <li class="step"><div class="step-head"><b class="mono">02</b><span class="step-dot"></span></div><h3 data-i18n="r2t">Pay once, locally or global</h3><p data-i18n="r2p">Order directly via WhatsApp (InstaPay / bank transfer in Egypt &amp; Gulf) or card checkout.</p></li>
+          <li class="step"><div class="step-head"><b class="mono">03</b><span class="step-dot"></span></div><h3 data-i18n="r3t">Clean offline install</h3><p data-i18n="r3p">Receive your signed .dmg, .exe, .ccx or .jsx installer — runs 100% locally on your machine.</p></li>
+          <li class="step"><div class="step-head"><b class="mono">04</b><span class="step-dot"></span></div><h3 data-i18n="r4t">Own it forever</h3><p data-i18n="r4p">Commercial license included, zero monthly fees, plus direct WhatsApp support from Khaled.</p></li>
+        </ol>
+      </div>
+
+      <!-- T3-INSPIRED STAGGERED TILTED STUDIO ADVANTAGES WALL -->
+      <section class="t3-wall" id="proofWall">
+        <div class="t3-wall-head">
+          <h2 class="t3-wall-title t3-stepped" data-i18n="wallTitle">
+            <span class="st-line">Built for</span>
+            <span class="st-line">real studios.</span>
+          </h2>
+          <button type="button" class="t3-slanted-pill" data-product="packglass-3d-studio">
+            <i class="live"></i>
+            <span data-i18n="wallPill">Inspect PackGlass 3D Specs ↗</span>
+          </button>
+        </div>
+        <div class="t3-wall-cols">
+          <div class="t3-wall-col">
+            <article class="t3-note" data-size="l" style="--nr:-1.8deg">
+              <p data-i18n="wn1">Pay $29 once for PackGlass 3D Studio — zero recurring subscriptions, yours forever.</p>
+              <div class="t3-note-meta mono"><span>LICENSE</span><b>ONE-TIME</b></div>
+            </article>
+            <article class="t3-note" data-size="s" style="--nr:1.6deg">
+              <p data-i18n="wn2">macOS Apple Silicon, Intel Mac &amp; Windows 64-bit installers ready out of the box.</p>
+              <div class="t3-note-meta mono"><span>PLATFORMS</span><b>MAC &amp; WIN</b></div>
+            </article>
+          </div>
+          <div class="t3-wall-col">
+            <article class="t3-note" data-size="m" style="--nr:1.5deg">
+              <p data-i18n="wn3">100% offline desktop engine — your unreleased client packaging artwork and .packglass project files never touch a cloud server.</p>
+              <div class="t3-note-meta mono"><span>PRIVACY</span><b>LOCAL FIRST</b></div>
+            </article>
+            <article class="t3-note" data-size="l" style="--nr:-2deg">
+              <p data-i18n="wn4">Import custom Illustrator SVG dielines with automatic CUT &amp; CREASE folding.</p>
+              <div class="t3-note-meta mono"><span>DIELINE</span><b>LIVE 3D FOLD</b></div>
+            </article>
+          </div>
+          <div class="t3-wall-col">
+            <article class="t3-note" data-size="l" style="--nr:1.2deg">
+              <p data-i18n="wn5">Export 4K stills (up to 8192px print textures), GLB 3D models &amp; 60fps MP4 / WebM videos.</p>
+              <div class="t3-note-meta mono"><span>OUTPUT</span><b>4K60 STUDIO</b></div>
+            </article>
+            <article class="t3-note" data-size="m" style="--nr:-1.5deg">
+              <p data-i18n="wn6">Native Arabic RTL &amp; English interface across every tool — no broken ligatures or flipped panels.</p>
+              <div class="t3-note-meta mono"><span>BILINGUAL</span><b>AR + EN</b></div>
+            </article>
+          </div>
+          <div class="t3-wall-col">
+            <article class="t3-note" data-size="m" style="--nr:-2.2deg">
+              <p data-i18n="wn7">Easy local payment in Egypt &amp; the Gulf via WhatsApp / InstaPay, alongside global checkout.</p>
+              <div class="t3-note-meta mono"><span>CHECKOUT</span><b>DIRECT</b></div>
+            </article>
+            <article class="t3-note" data-size="s" style="--nr:1.4deg">
+              <p data-i18n="wn8">Need a custom automation script for your agency team? Commission bespoke tools directly.</p>
+              <div class="t3-note-meta mono"><span>CUSTOM</span><b>KAH LAB</b></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- CUSTOM TOOL REQUEST -->
       <div class="store-custom">
         <div>
@@ -203,6 +436,29 @@
           <a href="#" id="customWaBtn" class="btn btn-solid magnetic" target="_blank" rel="noopener" data-i18n="customWa">Request via WhatsApp →</a>
           <a href="index.html#brief" class="btn btn-line magnetic" data-i18n="customBrief">Start a project</a>
         </div>
+      </div>
+    </section>
+
+    <!-- T3-INSPIRED CLOSING STEPPED CTA + TUMBLED ICON PILE -->
+    <section class="t3-closing" id="closingCta">
+      <div class="wrap t3-closing-inner">
+        <h2 class="t3-closing-title t3-stepped" data-i18n="closingTitle">
+          <span class="st-line">Your workflow deserves</span>
+          <span class="st-line">faster tools.</span>
+        </h2>
+        <div class="t3-closing-actions">
+          <button type="button" class="btn btn-solid lg-btn magnetic" data-product="packglass-3d-studio" data-i18n="pgBuyBtn">Get PackGlass — $29 →</button>
+          <a href="https://wa.me/201098597273?text=Hi%20Khaled%20%F0%9F%91%8B%20%E2%80%94%20I%27d%20like%20to%20order%20from%20KAH%20Store." target="_blank" rel="noopener" class="btn btn-glass lg magnetic" data-i18n="closingWa">Order on WhatsApp ↗</a>
+          <a href="index.html" class="btn btn-line magnetic" data-i18n="fPortfolio">Back to Portfolio</a>
+        </div>
+      </div>
+      <div class="t3-pile" aria-hidden="true">
+        <span class="t3-pile-tile" data-pile="1"><img src="assets/store/packglass-icon.svg" alt="" /></span>
+        <span class="t3-pile-tile" data-pile="2"><span class="t3-squircle-badge" style="color:#38B6FF">Ps</span></span>
+        <span class="t3-pile-tile" data-pile="3"><img src="assets/logo-kah.svg" alt="" style="filter:brightness(0) invert(1)" /></span>
+        <span class="t3-pile-tile" data-pile="4"><span class="t3-squircle-badge" style="color:#FF9F1C">Ai</span></span>
+        <span class="t3-pile-tile" data-pile="5"><span class="t3-squircle-badge" style="color:#f4f4f2;font-size:24px">Ae<span style="color:#D71921">.</span></span></span>
+        <span class="t3-pile-tile" data-pile="6"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg></span>
       </div>
     </section>
   </main>
@@ -293,6 +549,7 @@
 
   <script src="vendor/lenis.min.js"></script>
   <script src="store-data.js?v=9"></script>
-  <script src="store.js?v=9"></script>
+  <script src="store.js?v=11"></script>
+  <script src="t3-upgrade.js?v=4"></script>
 </body>
 </html>

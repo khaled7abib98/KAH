@@ -71,8 +71,29 @@ primeStore();
 
 /* ---------------------------------------------------------
    0. Content that both the 3D and the DOM use
+      Focus Selected Work on BRANDING, LOGO & REBRANDING projects (10 freshly
+      shuffled on every refresh from all 14 branding projects).
    --------------------------------------------------------- */
-const FEATURED = ["onemall", "nbm", "nobilia", "osool", "markethome", "abuelias", "ethra", "mfa"].map(byId).filter(Boolean);
+const BRANDING_POOL = P.filter((p) => p.cats && p.cats.includes("branding") && p.id !== "portfolio");
+const FEATURED_COUNT = Math.min(10, BRANDING_POOL.length);
+function buildFeaturedSelection() {
+  const pool = [...BRANDING_POOL];
+  for (let k = pool.length - 1; k > 0; k--) {
+    const r = Math.floor(Math.random() * (k + 1));
+    [pool[k], pool[r]] = [pool[r], pool[k]];
+  }
+  // Ensure a fresh lead project compared to the previous visit/refresh
+  try {
+    const prevLead = sessionStorage.getItem("kah-prev-lead");
+    if (prevLead && pool.length > 1 && pool[0].id === prevLead) {
+      const swapIdx = 1 + Math.floor(Math.random() * (pool.length - 1));
+      [pool[0], pool[swapIdx]] = [pool[swapIdx], pool[0]];
+    }
+    if (pool[0]) sessionStorage.setItem("kah-prev-lead", pool[0].id);
+  } catch {}
+  return pool.slice(0, FEATURED_COUNT);
+}
+let FEATURED = buildFeaturedSelection();
 const catName = { branding: "Branding", social: "Social media", advertising: "Advertising" };
 let LOGOS = [];
 
@@ -110,10 +131,10 @@ if (window.Lenis && !reduce) {
   lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
   if (hasGSAP) {
     lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.add((t) => { if (!document.hidden) lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
   } else {
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    const raf = (t) => { if (!document.hidden) lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
 }
@@ -264,8 +285,16 @@ const setCursor = (mode, label) => {
   if (label) cur.querySelector("span").textContent = label;
 };
 if (!touch) {
-  let ax = -100, ay = -100;
-  (function loop() { ax += (pointer.x - ax) * 0.22; ay += (pointer.y - ay) * 0.22; cur.style.transform = `translate(${ax}px,${ay}px)`; requestAnimationFrame(loop); })();
+  let ax = -100, ay = -100, curRaf = 0;
+  const stepCur = () => {
+    curRaf = 0;
+    if (document.hidden) return;
+    ax += (pointer.x - ax) * 0.22;
+    ay += (pointer.y - ay) * 0.22;
+    cur.style.transform = `translate(${ax.toFixed(1)}px,${ay.toFixed(1)}px)`;
+    if (Math.abs(pointer.x - ax) > 0.25 || Math.abs(pointer.y - ay) > 0.25) curRaf = requestAnimationFrame(stepCur);
+  };
+  addEventListener("pointermove", () => { if (!curRaf) curRaf = requestAnimationFrame(stepCur); }, { passive: true });
   document.addEventListener("pointerover", (e) => {
     if (e.target.closest("[data-open]")) return setCursor("view", tr("open", "Open"));
     setCursor(e.target.closest("a,button,.opt,summary") ? "hover" : "");
@@ -312,12 +341,12 @@ const cntObs = new IntersectionObserver((ents) => ents.forEach((en) => {
 $$("[data-count]").forEach((el) => cntObs.observe(el));
 
 /* archive grid: the rest of the in-site projects + older Behance projects */
-const restIds = P.filter((p) => !FEATURED.includes(p));
 function renderGrid() {
-$("#grid").innerHTML =
+  const restIds = P.filter((p) => !FEATURED.includes(p));
+  $("#grid").innerHTML =
   restIds.map((p) => `
     <article class="card reveal" data-open="${p.id}" tabindex="0" role="button" aria-label="Open ${p.title}" style="--ca:${p.accent}">
-      <div class="card-media">${imgTag(cover(p.cover), p.title, "", img(p.images[0]))}${p.images[1] ? imgTag(img(p.images[1]), "", "b") : ""}</div>
+      <div class="card-media">${imgTag(cover(p.cover), p.title, "", p.images[0] ? img(p.images[0]) : "https://mir-s3-cdn-cf.behance.net/projects/404/" + p.cover)}${p.images[1] ? imgTag(img(p.images[1]), "", "b") : ""}</div>
       <div class="card-body"><span class="k">${pKind(p)} · ${p.year}</span><h3>${p.title}<span>↗</span></h3><p>${pBlurb(p)}</p></div>
     </article>`).join("") +
   ARCHIVE.map((a, k) => `
@@ -367,17 +396,17 @@ function ruler() {
   const el = $("#ruler"); if (!el) return;
   const Y0 = 2019, Y1 = 2027, n = Y1 - Y0;
   const bars = [
-    { t: "LAVIO PRINT", a: 2019.67, b: 2020.25, row: 1, cls: "soft" },
-    { t: "Freelance · Remote", a: 2022.25, b: 2026.95, row: 0, cls: "hot" },
+    { t: "LAVIO", full: "LAVIO PRINT", a: 2019.67, b: 2020.25, row: 1, cls: "soft" },
+    { t: "Freelance · Remote (since 2020)", a: 2020.15, b: 2026.95, row: 0, cls: "hot" },
     { t: "Vendo", a: 2022.42, b: 2023.25, row: 1, cls: "" },
     { t: "Handile Agency", a: 2023.25, b: 2025.75, row: 1, cls: "" },
     { t: "DGlab", a: 2025.33, b: 2026.67, row: 2, cls: "" },
-    { t: "OMC Kuwait", a: 2025.75, b: 2026.25, row: 1, cls: "" }
+    { t: "OMC", a: 2025.75, b: 2026.25, row: 1, cls: "" }
   ];
   if (isAR() && AR) bars.forEach((b, i) => (b.t = AR.js.ruler[i] || b.t));
   el.style.setProperty("--n", n); el.style.setProperty("--rows", 3);
   el.innerHTML = `<div class="r-years">${Array.from({ length: n }, (_, i) => `<span>${i === 0 || (Y0 + i) % 5 === 0 ? Y0 + i : String(Y0 + i).slice(2)}</span>`).join("")}</div>
-    <div class="r-bars">${bars.map((b, i) => `<span class="r-bar ${b.cls}" style="left:${(b.a - Y0) / n * 100}%;width:${(b.b - b.a) / n * 100}%;top:${8 + b.row * 30}px;transition-delay:${i * 0.12}s" title="${b.t}">${b.t}</span>`).join("")}</div>`;
+    <div class="r-bars">${bars.map((b, i) => `<span class="r-bar ${b.cls}" style="left:${(b.a - Y0) / n * 100}%;width:${(b.b - b.a) / n * 100}%;top:${8 + b.row * 30}px;transition-delay:${i * 0.12}s" title="${b.full || b.t}">${b.t}</span>`).join("")}</div>`;
 }
 watch();
 
@@ -388,7 +417,7 @@ $("#workTotal").textContent = String(N).padStart(2, "0");
 $("#workDots").innerHTML = FEATURED.map((p, i) => `<li><button type="button" aria-label="${p.title}" data-i="${i}"></button></li>`).join("");
 const renderFallback = () => $("#workFallback").innerHTML = FEATURED.map((p) => `
   <article class="card" data-open="${p.id}" tabindex="0" role="button" style="--ca:${p.accent}">
-    <div class="card-media">${imgTag(cover(p.cover), p.title, "", img(p.images[0]))}</div>
+    <div class="card-media">${imgTag(cover(p.cover), p.title, "", p.images[0] ? img(p.images[0]) : "https://mir-s3-cdn-cf.behance.net/projects/404/" + p.cover)}</div>
     <div class="card-body"><span class="k">${pKind(p)} · ${p.year}</span><h3>${p.title}<span>↗</span></h3><p>${pBlurb(p)}</p></div>
   </article>`).join("");
 const slideBar = $("#wiSlideBar"), slideTxt = $("#wiSlideTxt");
@@ -403,7 +432,7 @@ function setWork(i, force) {
   $("#wiBlurb").textContent = pBlurb(p);
   $("#wiYear").textContent = p.year;
   $("#wiCat").textContent = p.cats.map((c) => (isAR() ? tr("cats", {})[c] : catName[c])).join(isAR() ? "، " : ", ");
-  $("#wiCount").textContent = p.images.length + " " + tr("visuals", "visuals");
+  $("#wiCount").textContent = p.images.length ? p.images.length + " " + tr("visuals", "visuals") : tr("behanceCase", "On Behance");
   $("#wiBehance").href = p.url;
   $("#workIdx").textContent = String(i + 1).padStart(2, "0");
   const info = $("#workInfo"); info.classList.remove("swap"); void info.offsetWidth; info.classList.add("swap");
@@ -434,7 +463,8 @@ function openCase(id) {
   $("#caseTitle").textContent = p.title;
   $("#caseBlurb").textContent = pBlurb(p);
   $("#caseBehance").href = $("#caseBehance2").href = p.url;
-  gal.innerHTML = p.images.map((f, i) => `<figure data-i="${i}">${imgTag(img(f), `${p.title}, image ${i + 1}`)}</figure>`).join("");
+  const slides = p.images.length ? p.images.map((f) => img(f)) : [cover(p.cover)];
+  gal.innerHTML = slides.map((src, i) => `<figure data-i="${i}">${imgTag(src, `${p.title}, image ${i + 1}`, "", "https://mir-s3-cdn-cf.behance.net/projects/404/" + p.cover)}</figure>`).join("");
   $$("figure", gal).forEach((f) => galObs.observe(f));
   caseEl.hidden = false; caseScroll.scrollTop = 0;
   requestAnimationFrame(() => caseEl.classList.add("open"));
@@ -476,7 +506,14 @@ if (hm) setTimeout(() => openCase(hm[1]), 1500);
 
 const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
 let li = 0;
-const lbShow = (i) => { const p = P[ci]; li = (i + p.images.length) % p.images.length; lbImg.src = img(p.images[li], "1400_webp"); lbImg.alt = `${p.title}, image ${li + 1}`; lbCap.textContent = `${p.title} · ${li + 1} / ${p.images.length}`; };
+const lbShow = (i) => {
+  const p = P[ci];
+  const fulls = p.images.length ? p.images.map((f) => img(f, "1400_webp")) : [cover(p.cover)];
+  li = (i + fulls.length) % fulls.length;
+  lbImg.src = fulls[li];
+  lbImg.alt = `${p.title}, image ${li + 1}`;
+  lbCap.textContent = `${p.title} · ${li + 1} / ${fulls.length}`;
+};
 gal.addEventListener("click", (e) => { const f = e.target.closest("figure"); if (f) { lbShow(+f.dataset.i); lb.hidden = false; } });
 $("#lbClose").addEventListener("click", () => (lb.hidden = true));
 $("#lbPrev").addEventListener("click", () => lbShow(li - 1));
@@ -702,6 +739,7 @@ function setLang(l, first) {
   if (!caseEl.hidden) openCase(P[ci].id);
   try { localStorage.setItem("kah-lang", lang); } catch {}
   if (!first && hasGSAP) requestAnimationFrame(() => { ScrollTrigger.refresh(); moveGlider(activeNavLink); });
+  if (window.KAH_T3) requestAnimationFrame(() => window.KAH_T3.refresh());
 }
 langBtn.addEventListener("click", () => {
   document.body.classList.add("lang-swap");
@@ -836,7 +874,12 @@ watch();
   });
 
   const labelEl = $("#dotMatrixCh");
+  let dotVisible = false;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { dotVisible = es[0]?.isIntersecting || false; if (dotVisible && !reduce) requestAnimationFrame(drawMatrix); }, { threshold: 0.05 }).observe(cv);
+  } else dotVisible = true;
   function drawMatrix() {
+    if (!dotVisible && !reduce) return;
     const w = cv.width, h = cv.height;
     ctx.clearRect(0, 0, w, h);
     const pat = STYLES[wmMode] || STYLES.symbol;
@@ -866,7 +909,7 @@ watch();
         ctx.fill();
       }
     }
-    if (!reduce) requestAnimationFrame(drawMatrix);
+    if (!reduce && dotVisible && !document.hidden) requestAnimationFrame(drawMatrix);
   }
   updateWmTip();
   drawMatrix();
@@ -931,7 +974,7 @@ const canvas = $("#stage");
 const stage = { paused: false, ok: false };
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: "high-performance", alpha: true });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: "default", alpha: true });
   stage.ok = true;
 } catch (e) {
   html.classList.add("no-webgl");
@@ -941,7 +984,7 @@ if (stage.ok) initStage().catch((e) => { console.warn("3D disabled:", e); html.c
 else Promise.all([document.fonts?.ready, logosReady]).finally(reveal);
 
 async function initStage() {
-  let dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.25 : 1.75);
+  let dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.15 : 1.5);
   renderer.setPixelRatio(dpr);
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.setClearColor(0x080809, 0);
@@ -1078,21 +1121,31 @@ async function initStage() {
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
   const PA = (PW / PH).toFixed(3), PAH = (PW / PH / 2).toFixed(3);
   const panelFS = `
-    uniform sampler2D uMap, uMapB; uniform float uHasMap, uHasB, uMix, uActive, uOpacity, uHover, uAspA, uAspB, uVel, uTime;
+    uniform sampler2D uMap, uMapB;
+    uniform float uHasMap, uHasB, uMix, uActive, uOpacity, uHover, uAspA, uAspB, uVel, uTime;
+    uniform vec2 uFocusA, uFocusB;
     uniform vec3 uColor; varying vec2 vUv;
     float sdRound(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
-    vec2 coverUv(vec2 uv, float a){ float pa = ${PA};
-      if (a > pa) uv.x = (uv.x - 0.5) * pa / a + 0.5; else uv.y = (uv.y - 0.5) * a / pa + 0.5; return uv; }
-    vec3 tex(sampler2D m, vec2 uv, float a){
-      return texture2D(m, coverUv(uv, a)).rgb; }
+    vec2 coverUv(vec2 uv, float a, vec2 focus, float zoom){
+      float pa = ${PA};
+      vec2 z = (uv - 0.5) * zoom + 0.5;
+      if (a > pa) {
+        float visW = pa / a;
+        z.x = focus.x * (1.0 - visW) + z.x * visW;
+      } else {
+        float visH = a / pa;
+        z.y = focus.y * (1.0 - visH) + z.y * visH;
+      }
+      return clamp(z, 0.002, 0.998);
+    }
     void main(){
       vec2 p = (vUv - 0.5) * vec2(${PA}, 1.0);
       float d = sdRound(p, vec2(${PAH}, 0.5), 0.045);
       float mask = 1.0 - smoothstep(0.0, 0.004, d);
       if (mask <= 0.0) discard;
-      vec2 uv = (vUv - 0.5) * (1.0 - 0.04 * uHover - 0.02 * uMix) + 0.5;
-      vec3 a = mix(uColor * 0.35, tex(uMap, uv, uAspA), uHasMap);
-      vec3 b = tex(uMapB, (vUv - 0.5) * (1.04 - 0.04 * uMix) + 0.5, uAspB);
+      float zoomA = 1.0 - 0.03 * uHover - 0.015 * uMix;
+      vec3 a = mix(uColor * 0.35, texture2D(uMap, coverUv(vUv, uAspA, uFocusA, zoomA)).rgb, uHasMap);
+      vec3 b = texture2D(uMapB, coverUv(vUv, uAspB, uFocusB, 1.02 - 0.02 * uMix)).rgb;
       // organic diagonal wipe between slides
       float w = (vUv.x * 0.75 + (1.0 - vUv.y) * 0.25) + 0.06 * sin(vUv.y * 18.0 + uTime * 2.0);
       float t = smoothstep(uMix * 1.25 - 0.12, uMix * 1.25, w);
@@ -1106,6 +1159,35 @@ async function initStage() {
       col += vec3(0.84, 0.10, 0.13) * edge * (0.2 + 0.55 * uActive);
       gl_FragColor = vec4(col, mask * uOpacity);
     }`;
+  // Hand-curated full-bleed logo & mockup crops for every Branding / Rebranding project (zero letterbox bars, zero blank cards)
+  const CURATED_SLIDES = {
+    onemall:    [[3, 1.0, 0.5], [2, 0.0, 0.5], [10, 0.0, 0.5], [12, 1.0, 0.5]],
+    nbm:        [["cov", 0.5, 0.5], [4, 0.5, 0.5], [1, 0.35, 0.5], [14, 0.6, 0.5]],
+    nobilia:    [[11, 0.5, 0.5], [0, 0.5, 0.5], [9, 0.5, 0.5], [10, 0.5, 0.5]],
+    markethome: [[0, 0.5, 0.5], [2, 0.5, 0.5], [6, 0.5, 0.5], [9, 0.5, 0.5]],
+    osool:      [[15, 0.5, 0.5], [4, 0.5, 0.5], [5, 0.5, 0.5], [14, 0.5, 0.5]],
+    abuelias:   [[0, 0.5, 0.5], [5, 0.5, 0.5], [6, 0.5, 0.5], [2, 0.06, 0.5]],
+    logofolio:  [[0, 0.5, 0.5], [1, 0.5, 0.5], [4, 0.5, 0.5], [13, 0.5, 0.5]],
+    pingpong:   [["cov", 0.5, 0.5]],
+    dls:        [["cov", 0.5, 0.5]],
+    twinky:     [["cov", 0.5, 0.5]],
+    agroth:     [["cov", 0.5, 0.5]],
+    nadc:       [["cov", 0.5, 0.5]],
+    wisteria:   [["cov", 0.5, 0.5]],
+    dopamine:   [["cov", 0.5, 0.5]]
+  };
+  function projectSlides(p) {
+    const spec = CURATED_SLIDES[p.id];
+    if (spec) {
+      return spec
+        .map(([k, fx, fy]) => ({
+          url: k === "cov" ? cover(p.cover) : (p.images[k] ? img(p.images[k]) : null),
+          fx, fy
+        }))
+        .filter((s) => s.url);
+    }
+    return [{ url: cover(p.cover), fx: 0.5, fy: 0.5 }, ...p.images.slice(0, 3).map((f) => ({ url: img(f), fx: 0.5, fy: 0.5 }))];
+  }
   const texCache = new Map();
   function getTex(url, fallback, done) {
     if (texCache.has(url)) { const t = texCache.get(url); if (t.image) done(t); else t.userData.wait.push(done); return; }
@@ -1116,51 +1198,86 @@ async function initStage() {
     t.userData.wait = [done];
     texCache.set(url, t);
   }
+  function bindPanelProject(m, p) {
+    const mat = m.material;
+    const slides = projectSlides(p);
+    m.userData.id = p.id;
+    m.userData.slides = slides;
+    m.userData.cur = 0;
+    m.userData.next = -1;
+    m.userData.timer = 4.2;
+    m.userData.mixing = false;
+    mat.uniforms.uColor.value.set(p.accent);
+    mat.uniforms.uHasB.value = 0;
+    mat.uniforms.uMix.value = 0;
+    const first = slides[0];
+    const fbUrl = slides[1]?.url || cover(p.cover) || (p.images[0] ? img(p.images[0]) : null);
+    getTex(first.url, fbUrl !== first.url ? fbUrl : null, (t) => {
+      if (m.userData.id !== p.id) return;
+      mat.uniforms.uMap.value = t;
+      mat.uniforms.uAspA.value = t.image.width / t.image.height;
+      mat.uniforms.uFocusA.value.set(first.fx, first.fy);
+      mat.uniforms.uHasMap.value = 1;
+    });
+  }
   const panels = FEATURED.map((p, i) => {
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, depthTest: false,
       uniforms: {
         uMap: { value: null }, uMapB: { value: null }, uHasMap: { value: 0 }, uHasB: { value: 0 }, uMix: { value: 0 },
         uActive: { value: 0 }, uOpacity: { value: 0 }, uHover: { value: 0 }, uAspA: { value: 1.28 }, uAspB: { value: 1.28 },
+        uFocusA: { value: new THREE.Vector2(0.5, 0.5) }, uFocusB: { value: new THREE.Vector2(0.5, 0.5) },
         uVel: { value: 0 }, uTime: { value: 0 }, uColor: { value: new THREE.Color(p.accent) }
       },
       vertexShader: panelVS, fragmentShader: panelFS
     });
     const m = new THREE.Mesh(panelGeo, mat);
-    // slideshow: the cover, then a few images from inside the project
-    const slides = [cover(p.cover), ...p.images.slice(0, 4).map((f) => img(f))];
-    m.userData = { i, id: p.id, hover: 0, slides, cur: 0, next: -1, timer: 2.2, mixing: false };
-    getTex(slides[0], img(p.images[0]), (t) => {
-      mat.uniforms.uMap.value = t; mat.uniforms.uAspA.value = t.image.width / t.image.height; mat.uniforms.uHasMap.value = 1;
-    });
+    m.userData = { i, id: p.id, hover: 0, slides: [], cur: 0, next: -1, timer: 4.2, mixing: false };
+    bindPanelProject(m, p);
     helix.add(m);
     return m;
   });
+  // Live on-demand shuffle button inside Selected Work header
+  const shuffleBtn = $("#workShuffle");
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener("click", () => {
+      FEATURED = buildFeaturedSelection();
+      panels.forEach((m, idx) => { if (FEATURED[idx]) bindPanelProject(m, FEATURED[idx]); });
+      $("#workDots").innerHTML = FEATURED.map((p, i) => `<li><button type="button" aria-label="${p.title}" data-i="${i}"></button></li>`).join("");
+      renderFallback();
+      renderGrid();
+      setWork(workActive, true);
+    });
+  }
   // the slideshow only runs on the card in focus, so images load as they are needed
   function runSlides(m, active, dt) {
     const u = m.material.uniforms, d = m.userData;
-    if (!active || reduce) { d.timer = Math.min(d.timer, 1.6); return; }
+    if (!active || reduce) { d.timer = Math.min(d.timer, 3.2); return; }
     if (d.mixing) {
-      u.uMix.value += dt / 1.1;
+      u.uMix.value += dt / 1.0;
       if (u.uMix.value >= 1) {
-        u.uMap.value = u.uMapB.value; u.uAspA.value = u.uAspB.value;
-        u.uMix.value = 0; u.uHasB.value = 0; d.cur = d.next; d.mixing = false; d.timer = 2.6;
+        u.uMap.value = u.uMapB.value; u.uAspA.value = u.uAspB.value; u.uFocusA.value.copy(u.uFocusB.value);
+        u.uMix.value = 0; u.uHasB.value = 0; d.cur = d.next; d.mixing = false;
+        d.timer = d.cur === 0 ? 4.4 : 3.0;
       }
       return;
     }
     d.timer -= dt;
-    if (d.timer <= 0 && d.next !== -2) {
+    if (d.timer <= 0 && d.next !== -2 && d.slides.length > 1) {
       const n = (d.cur + 1) % d.slides.length;
+      const sl = d.slides[n];
+      const curId = d.id;
       d.next = -2;                                     // loading
-      getTex(d.slides[n], null, (t) => {
-        u.uMapB.value = t; u.uAspB.value = t.image.width / t.image.height;
+      getTex(sl.url, null, (t) => {
+        if (d.id !== curId) return;
+        u.uMapB.value = t; u.uAspB.value = t.image.width / t.image.height; u.uFocusB.value.set(sl.fx, sl.fy);
         u.uHasB.value = 1; u.uMix.value = 0; d.next = n; d.mixing = true;
       });
     }
   }
   // the slide position for the DOM progress bar
   const slideInfo = () => { const m = panels[Math.round(clamp(live.workS, 0, N - 1))]; if (!m) return [0, 1, 0];
-    const d = m.userData; return [d.cur, d.slides.length, d.mixing ? 1 : 1 - clamp(d.timer / 2.6)]; };
+    const d = m.userData; const dur = d.cur === 0 ? 4.4 : 2.9; return [d.cur, d.slides.length, d.mixing ? 1 : 1 - clamp(d.timer / dur)]; };
 
   /* a slow orbit of small thumbnails behind the helix — the archive always in motion */
   const orbit = new THREE.Group(); scene.add(orbit);

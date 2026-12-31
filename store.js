@@ -32,8 +32,52 @@
       quickWa: "WhatsApp · Quick order",
       navCta: "Start a project",
       heroBadge: "KAH Lab · Plugins & Apps",
-      heroTitle: "Tools, built<br />for <em>craft.</em>",
-      heroLede: "Adobe plugins, scripts and lightweight creative apps engineered from real agency workflows — built to save hours on <strong>Photoshop, Illustrator and After Effects</strong>.",
+      heroTitle: '<span class="line"><span class="w">Tools, built</span></span><span class="line"><span class="w">for <em>craft</em></span></span>',
+      heroLede: "Standalone desktop apps, Adobe plugins and workflow scripts engineered from real studio deadlines — built for <strong>Photoshop, Illustrator, After Effects &amp; 3D Packaging</strong>.",
+      heroTags: "One-time licenses · Zero subscriptions · macOS &amp; Windows · Full Arabic RTL + English",
+      heroCatalogBtn: "Browse catalog ↓",
+      heroSandboxBtn: "Try Sandbox",
+      laurelTitle: "PackGlass 3D v3 · Live",
+      laurelSub: "ONE-TIME $29 · MAC &amp; WIN · NO SUBSCRIPTION",
+      heroDeskCap: "Offline 3D Packaging · $29",
+      hps1: "Live Dielines",
+      hps2: "Export Video",
+      hps3: "Textures",
+      hps4: "Languages",
+      hpsOnce: "ONCE",
+      stackTitle: '<span class="st-line">Works across</span><span class="st-line">your stack.</span>',
+      stackDragNote: '<i class="live"></i> Grab &amp; toss any tile — spring physics',
+      dk1: "standalone · .dmg / .exe",
+      dk2: ".ccx · UXP native",
+      dk3: ".jsx · brand grids",
+      dk4: "RTL kinetic rigs",
+      dk5: "Apple Silicon + Intel",
+      dk6: "Windows 10/11 x64",
+      praiseEyebrow: "Why KAH Lab exists",
+      praiseQuote: 'Designers waste hours on repetitive exports, slow mockups and broken Arabic text — KAH Lab builds <b>fast, offline-first tools</b> led by <b>PackGlass 3D <span class="praise-keep">Studio<span class="inline-cluster" aria-hidden="true"><i class="ic-red ic-color" style="--r:-9deg"><img src="assets/store/packglass-icon.svg" alt="" /></i></span></span></b> and native plugins for <b>Adobe Creative <span class="praise-keep">Cloud<span class="inline-cluster" aria-hidden="true"><i style="--r:-8deg"><span class="ic-txt" style="color:#38B6FF">Ps</span></i><i style="--r:9deg"><span class="ic-txt" style="color:#FF9F1C">Ai</span></i><i style="--r:-6deg"><span class="ic-txt" style="color:#f4f4f2">Ae</span></i></span></span></b> running locally on <b>macOS &amp; <span class="praise-keep">Windows<span class="inline-cluster" aria-hidden="true"><i style="--r:-8deg"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg></i><i style="--r:8deg"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M3 5.55 10.95 4.5v7.1H3V5.55zm8.95-1.19L21 3v8.6h-9.05V4.36zM3 12.5h7.95v7.1L3 18.55V12.5zm8.95 0H21V21l-9.05-1.26V12.5z"/></svg></i></span></span></b> with <b>one-time pricing</b> and zero subscriptions.',
+      praiseAuthor: "Khaled Habib · KAH Lab",
+      praiseRole: "Designer & Toolmaker · Built from real client deadlines",
+      relayEyebrow: "From order to studio in minutes",
+      r1t: "Pick your tool",
+      r1p: "Inspect live specs for PackGlass 3D Studio or any Adobe Creative Cloud utility.",
+      r2t: "Pay once, locally or global",
+      r2p: "Order directly via WhatsApp (InstaPay / bank transfer in Egypt & Gulf) or card checkout.",
+      r3t: "Clean offline install",
+      r3p: "Receive your signed .dmg, .exe, .ccx or .jsx installer — runs 100% locally on your machine.",
+      r4t: "Own it forever",
+      r4p: "Commercial license included, zero monthly fees, plus direct WhatsApp support from Khaled.",
+      wallTitle: '<span class="st-line">Built for</span><span class="st-line">real studios.</span>',
+      wallPill: "Inspect PackGlass 3D Specs ↗",
+      wn1: "Pay $29 once for PackGlass 3D Studio — zero recurring subscriptions, yours forever.",
+      wn2: "macOS Apple Silicon, Intel Mac & Windows 64-bit installers ready out of the box.",
+      wn3: "100% offline desktop engine — your unreleased client packaging artwork and .packglass project files never touch a cloud server.",
+      wn4: "Import custom Illustrator SVG dielines with automatic CUT & CREASE folding.",
+      wn5: "Export 4K stills (up to 8192px print textures), GLB 3D models & 60fps MP4 / WebM videos.",
+      wn6: "Native Arabic RTL & English interface across every tool — no broken ligatures or flipped panels.",
+      wn7: "Easy local payment in Egypt & the Gulf via WhatsApp / InstaPay, alongside global checkout.",
+      wn8: "Need a custom automation script for your agency team? Commission bespoke tools directly.",
+      closingTitle: '<span class="st-line">Your workflow deserves</span><span class="st-line">faster tools.</span>',
+      closingWa: "Order on WhatsApp ↗",
       noteEyebrow: "Supported platforms",
       noteBody: "Instant checkout via Gumroad / Lemon Squeezy, direct download for freebies, or quick order via WhatsApp for local payment in Egypt & the Gulf.",
       stat1: "plugins, scripts & tools in the lab",
@@ -124,8 +168,52 @@
       quickWa: "واتساب · طلب سريع",
       navCta: "ابدأ مشروعك",
       heroBadge: "مختبر KAH · بلاجنز وبرامج",
-      heroTitle: "أدوات تُصنع<br /><em>لإتقان وسرعة التنفيذ.</em>",
-      heroLede: "إضافات وسكربتات أدوبي وتطبيقات مساعدة طوّرتها من واقع العمل الفعلي في الوكالات — لتوفير ساعات من المهام المتكررة في <strong>فوتوشوب وإليستريتور وأفتر إفكتس</strong>.",
+      heroTitle: '<span class="line"><span class="w">أدوات تُبنى</span></span><span class="line"><span class="w"><em>لإتقان العمل</em></span></span>',
+      heroLede: "تطبيقات سطح مكتب وإضافات وسكربتات أدوبي طوّرتها من واقع ضغط العمل الفعلي — لتوفير ساعات في <strong>فوتوشوب وإليستريتور وأفتر إفكتس وتصميم العبوات 3D</strong>.",
+      heroTags: "شراء لمرة واحدة · بدون اشتراك شهري · ماك وويندوز · دعم كامل للعربية والإنجليزية",
+      heroCatalogBtn: "تصفّح الأدوات ↓",
+      heroSandboxBtn: "جرّب المختبر",
+      laurelTitle: "PackGlass 3D v3 · متاح الآن",
+      laurelSub: "دفعة واحدة $29 · ماك وويندوز · بدون اشتراك",
+      heroDeskCap: "تصميم عبوات 3D محليًا · $29",
+      hps1: "دايلاين فوري",
+      hps2: "تصدير فيديو",
+      hps3: "دقة الخامات",
+      hps4: "اللغات",
+      hpsOnce: "مرة واحدة",
+      stackTitle: '<span class="st-line">يعمل عبر</span><span class="st-line">كل أدواتك.</span>',
+      stackDragNote: '<i class="live"></i> اسحب وألقِ أي أيقونة — حركة فيزيائية',
+      dk1: "برنامج مستقل · Mac / Win",
+      dk2: "إضافة UXP أصلية",
+      dk3: "سكربتات شبكات الشعار",
+      dk4: "تحريك نصوص عربي RTL",
+      dk5: "Apple Silicon و Intel",
+      dk6: "ويندوز 10/11 (64-bit)",
+      praiseEyebrow: "لماذا أنشأت مختبر KAH",
+      praiseQuote: 'يهدر المصممون ساعات في التصدير المتكرر والموكاب البطيئة وتقطيع النصوص العربية — مختبر KAH يطوّر <b>أدوات إبداعية سريعة تعمل محليًا</b> يتصدرها <b>PackGlass 3D <span class="praise-keep">Studio<span class="inline-cluster" aria-hidden="true"><i class="ic-red ic-color" style="--r:-9deg"><img src="assets/store/packglass-icon.svg" alt="" /></i></span></span></b> وإضافات أصلية لبرامج <b>Adobe Creative <span class="praise-keep">Cloud<span class="inline-cluster" aria-hidden="true"><i style="--r:-8deg"><span class="ic-txt" style="color:#38B6FF">Ps</span></i><i style="--r:9deg"><span class="ic-txt" style="color:#FF9F1C">Ai</span></i><i style="--r:-6deg"><span class="ic-txt" style="color:#f4f4f2">Ae</span></i></span></span></b> على <b>ماك <span class="praise-keep">وويندوز<span class="inline-cluster" aria-hidden="true"><i style="--r:-8deg"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg></i><i style="--r:8deg"><svg viewBox="0 0 24 24" fill="#f4f4f2"><path d="M3 5.55 10.95 4.5v7.1H3V5.55zm8.95-1.19L21 3v8.6h-9.05V4.36zM3 12.5h7.95v7.1L3 18.55V12.5zm8.95 0H21V21l-9.05-1.26V12.5z"/></svg></i></span></span></b> بنظام <b>الشراء لمرة واحدة</b> وبدون اشتراكات شهرية.',
+      praiseAuthor: "خالد حبيب · مختبر KAH",
+      praiseRole: "مصمم ومطوّر أدوات إبداعية · من واقع العمل اليومي",
+      relayEyebrow: "من الطلب إلى جهازك خلال دقائق",
+      r1t: "اختر أداتك",
+      r1p: "استعرض مواصفات PackGlass 3D Studio أو أي إضافة من إضافات Adobe Creative Cloud.",
+      r2t: "ادفع مرة واحدة محليًا أو دوليًا",
+      r2p: "اطلب مباشرة عبر واتساب (إنستاباي / تحويل بنكي في مصر والخليج) أو بالبطاقة.",
+      r3t: "تثبيت محلي سريع",
+      r3p: "استلم ملف التثبيت (.dmg أو .exe أو .ccx أو .jsx) ويعمل 100% على جهازك بدون إنترنت.",
+      r4t: "امتلكه للأبد",
+      r4p: "رخصة استخدام تجاري، بدون أي رسوم شهرية، مع دعم مباشر عبر واتساب من خالد.",
+      wallTitle: '<span class="st-line">مصممة لفرق</span><span class="st-line">العمل الحقيقية.</span>',
+      wallPill: "مواصفات PackGlass 3D ↗",
+      wn1: "ادفع $29 مرة واحدة لبرنامج PackGlass 3D Studio — بدون اشتراكات شهرية ويبقى ملكك للأبد.",
+      wn2: "نسخ جاهزة فورًا لأجهزة ماك (Apple Silicon و Intel) وأجهزة ويندوز 64-bit.",
+      wn3: "يعمل محليًا 100% بدون إنترنت — ملفات تغليف عملائك السرية لا تغادر جهازك أبدًا.",
+      wn4: "استورد ملفات SVG Dieline من إليستريتور مع تعرّف تلقائي لخطوط القصّ والطيّ.",
+      wn5: "تصدير صور 4K (خامات حتى 8192px) وملفات 3D GLB وفيديوهات 60 إطارًا بصيغ MP4 وWebM.",
+      wn6: "واجهة عربية RTL وإنجليزية أصلية في كل أداة — بدون تقطيع حروف أو قوائم مقلوبة.",
+      wn7: "خيارات دفع محلية سهلة في مصر والخليج عبر واتساب وإنستاباي إلى جانب الدفع الدولي.",
+      wn8: "هل يحتاج فريقك سكربتًا مخصصًا لمهام متكررة؟ يمكنك طلب تطوير أداة خاصة باستوديوك.",
+      closingTitle: '<span class="st-line">سير عملك يستحق</span><span class="st-line">أدوات أسرع.</span>',
+      closingWa: "اطلب عبر واتساب ↗",
       noteEyebrow: "المنصات المدعومة",
       noteBody: "شراء وتحميل فوري عبر Gumroad وLemon Squeezy، تحميل مباشر للأدوات المجانية، أو طلب سريع عبر واتساب لخيارات الدفع المحلية في مصر والخليج.",
       stat1: "إضافة وسكربت وأداة متخصصة",
@@ -220,7 +308,7 @@
   let lenis = null;
   if (window.Lenis && !reduce) {
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    const raf = (t) => { if (!document.hidden) lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
 
@@ -327,14 +415,16 @@
   const cur = $("#cursor");
   const pointer = { x: -100, y: -100 };
   if (!touch && cur) {
-    addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-    let ax = -100, ay = -100;
-    (function loop() {
+    let ax = -100, ay = -100, curRaf = 0;
+    const stepCur = () => {
+      curRaf = 0;
+      if (document.hidden) return;
       ax += (pointer.x - ax) * 0.22;
       ay += (pointer.y - ay) * 0.22;
-      cur.style.transform = `translate(${ax}px,${ay}px)`;
-      requestAnimationFrame(loop);
-    })();
+      cur.style.transform = `translate(${ax.toFixed(1)}px,${ay.toFixed(1)}px)`;
+      if (Math.abs(pointer.x - ax) > 0.25 || Math.abs(pointer.y - ay) > 0.25) curRaf = requestAnimationFrame(stepCur);
+    };
+    addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; if (!curRaf) curRaf = requestAnimationFrame(stepCur); }, { passive: true });
     document.addEventListener("pointerover", (e) => {
       const card = e.target.closest(".p-card");
       if (card) {
@@ -674,6 +764,7 @@
     renderGrid();
     if (activeProduct && !modal.hidden) openProduct(activeProduct.id);
     try { localStorage.setItem("kah-lang", lang); } catch {}
+    if (window.KAH_T3) requestAnimationFrame(() => window.KAH_T3.refresh());
   }
 
   langBtn.addEventListener("click", () => {
