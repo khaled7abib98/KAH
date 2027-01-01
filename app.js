@@ -41,8 +41,9 @@ let lang = "en";
 const isAR = () => lang === "ar";
 const SX = () => (isAR() ? -1 : 1);                     // mirror the 3D layout in Arabic (text sits on the right)
 const tr = (key, en) => (isAR() && AR && AR.js[key] != null ? AR.js[key] : en);
-const pKind = (p) => (isAR() && AR && AR.projects[p.id] ? AR.projects[p.id].kind : p.kind);
-const pBlurb = (p) => (isAR() && AR && AR.projects[p.id] ? AR.projects[p.id].blurb : p.blurb);
+const pKind = (p) => (isAR() ? (p.kindAr || (AR && AR.projects[p.id] ? AR.projects[p.id].kind : p.kind)) : p.kind);
+const pBlurb = (p) => (isAR() ? (p.blurbAr || (AR && AR.projects[p.id] ? AR.projects[p.id].blurb : p.blurb)) : p.blurb);
+const aKind = (a, k) => (isAR() ? (a.kindAr || (AR && AR.archive[k] ? AR.archive[k] : a.kind)) : a.kind);
 const enStore = new Map();
 const EN_META = { title: document.title, desc: document.querySelector('meta[name="description"]')?.content || "" };
 $$(".opt").forEach((o) => (o.dataset.key = o.textContent.trim()));   // stable keys for the brief, whatever the language
@@ -357,7 +358,7 @@ function renderGrid() {
   ARCHIVE.map((a, k) => `
     <a class="card reveal" href="${a.url}" target="_blank" rel="noopener" style="--ca:#D71921">
       <div class="card-media">${imgTag(cover(a.cover), a.title, "", "https://mir-s3-cdn-cf.behance.net/projects/404/" + a.cover)}</div>
-      <div class="card-body"><span class="k">${isAR() && AR ? AR.archive[k] || a.kind : a.kind} · ${tr("behance", "Behance")}</span><h3>${a.title}<span>↗</span></h3></div>
+      <div class="card-body"><span class="k">${aKind(a, k)} · ${tr("behance", "Behance")}</span><h3>${a.title}<span>↗</span></h3></div>
     </a>`).join("");
 $$("#grid .reveal").forEach((el) => rev.observe(el));
 }
@@ -726,6 +727,33 @@ function updateWmTip() {
   if (el && WM_TIPS[wmMode]) el.textContent = isAR() ? WM_TIPS[wmMode].ar : WM_TIPS[wmMode].en;
 }
 
+function applyBehanceSettings() {
+  const bUrl = window.BEHANCE_URL || "https://www.behance.net/khaled7abib";
+  const bCnt = Number(window.BEHANCE_COUNT) || 46;
+  $$('a[href*="behance.net/"]').forEach((a) => {
+    if (!a.href.includes("/gallery/")) a.href = bUrl;
+  });
+  const archLink = $("#archive .sec-head > p a");
+  if (archLink) {
+    archLink.href = bUrl;
+    archLink.textContent = isAR()
+      ? `تصفّح جميع المشاريع الـ ${bCnt} على بيهانس ↗`
+      : `All ${bCnt} projects on Behance ↗`;
+  }
+  const laurel = $(".laurel-title");
+  if (laurel) {
+    laurel.textContent = isAR()
+      ? `أكثر من ${bCnt} مشروعًا على بيهانس`
+      : `${bCnt}+ Projects on Behance`;
+  }
+  const statBehance = document.querySelector('[data-count="46"], [data-behance-count]');
+  if (statBehance) {
+    statBehance.dataset.behanceCount = "1";
+    statBehance.dataset.count = String(bCnt);
+    if (+statBehance.textContent > 0) statBehance.textContent = String(bCnt);
+  }
+}
+
 const langBtn = $("#langBtn");
 function setLang(l, first) {
   lang = l === "ar" && AR ? "ar" : "en";
@@ -733,6 +761,7 @@ function setLang(l, first) {
   document.title = isAR() ? AR.title : EN_META.title;
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = isAR() ? AR.description : EN_META.desc;
   applyStatic();
+  applyBehanceSettings();
   buildManifesto();
   renderGrid(); renderStoreTeaser(); renderFallback(); ruler(); updateBrandLab(); typeof updateWmTip === "function" && updateWmTip();
   setWork(Math.max(0, workActive), true);

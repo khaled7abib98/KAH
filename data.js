@@ -7,8 +7,9 @@
    on Behance → Copy image address → keep only the last part).
    ========================================================= */
 const CDN = "https://mir-s3-cdn-cf.behance.net/";
-const img = (file, size = "max_1200_webp") => `${CDN}project_modules/${size}/${file}`;
-const cover = (file) => `${CDN}projects/808/${file}`;
+const isAbsUrl = (s) => /^(https?:\/\/|assets\/|\/)/i.test(s || "");
+const img = (file, size = "max_1200_webp") => (isAbsUrl(file) ? file : `${CDN}project_modules/${size}/${file}`);
+const cover = (file) => (isAbsUrl(file) ? file : `${CDN}projects/808/${file}`);
 
 window.PROJECTS = [
   {
@@ -258,5 +259,6 @@ window.ARCHIVE = [
   { title: "Let's Go Driving School", kind: "Social media", url: "https://www.behance.net/gallery/238694889/lets-go-driving-school-Social-Media", cover: "df00e7238694889.Y3JvcCwyMzYyLDE4NDcsMCw1NDk.jpg" },
   { title: "Farha Pasta", kind: "Social media", url: "https://www.behance.net/gallery/225405479/Farha-Pasta-Social-Media-Design-Project", cover: "0698f3225405479.Y3JvcCwzODM1LDMwMDAsODUsMA.jpg" }
 ];
+window.BEHANCE_URL = "https://www.behance.net/khaled7abib";
 window.BEHANCE_COUNT = 46;
 window.KAH_IMG = { img, cover };
