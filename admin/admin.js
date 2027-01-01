@@ -33,8 +33,11 @@
       kpiArchive: "ARCHIVE CARDS",
       kpiBehance: "BEHANCE TOTAL",
       tabProjects: "Projects",
+      tabCopy: "Homepage Copy",
       tabArchive: "Archive Links",
       tabSettings: "Behance Settings",
+      copyTitle: "Homepage Paragraphs & Sections",
+      copySub: "Edit any headline, paragraph, service, package, or experience text in English or Arabic — then click Publish Live.",
       reloadBtn: "Reload ↻",
       newProjectBtn: "+ New Project",
       fAll: "All",
@@ -114,8 +117,11 @@
       kpiArchive: "بطاقات الأرشيف",
       kpiBehance: "إجمالي بيهانس",
       tabProjects: "المشاريع",
+      tabCopy: "نصوص الصفحة الرئيسية",
       tabArchive: "روابط الأرشيف",
       tabSettings: "إعدادات بيهانس",
+      copyTitle: "فقرات وأقسام الصفحة الرئيسية",
+      copySub: "عدّل أي عنوان أو فقرة أو خدمة أو باقة أو خبرة بالعربي أو الإنجليزي — وبعدها اضغط (نشر التعديلات).",
       reloadBtn: "تحديث ↻",
       newProjectBtn: "+ مشروع جديد",
       fAll: "الكل",
@@ -188,6 +194,10 @@
   let archive = [];
   let behanceUrl = "https://www.behance.net/khaled7abib";
   let behanceCount = 46;
+  let siteContent = null; // { en: {...}, ar: {...} }
+  let copyEditLang = "ar";
+  let dataDirty = false;
+  let copyDirty = false;
   let dirtyCount = 0;
   let activeCat = "all";
   let searchQuery = "";
@@ -371,6 +381,31 @@ window.KAH_IMG = { img, cover };
 `;
   }
 
+  function cloneSiteDefaults() {
+    const src = window.KAH_SITE_CONTENT || { en: {}, ar: {} };
+    return JSON.parse(JSON.stringify(src));
+  }
+
+  function parseSiteContentJs(source) {
+    const sandbox = {};
+    new Function("window", source)(sandbox);
+    const base = cloneSiteDefaults();
+    const parsed = sandbox.KAH_SITE_CONTENT || {};
+    return {
+      en: { ...base.en, ...(parsed.en || {}) },
+      ar: { ...base.ar, ...(parsed.ar || {}) }
+    };
+  }
+
+  function generateSiteContentJs() {
+    return `/* =========================================================
+   KAH — Homepage Copy & Sections (managed via khaled7abib.com/admin/)
+   Edit any paragraph or section visually in /admin/ -> Homepage Copy.
+   ========================================================= */
+window.KAH_SITE_CONTENT = ${JSON.stringify(siteContent, null, 2)};
+`;
+  }
+
   /* ---------- Load / Publish Data ---------- */
   async function loadFromGitHub() {
     const file = await ghApi(`/repos/${OWNER}/${REPO}/contents/data.js?ref=${BRANCH}`);
@@ -381,6 +416,16 @@ window.KAH_IMG = { img, cover };
     archive = parsed.archive;
     behanceUrl = parsed.behanceUrl;
     behanceCount = parsed.behanceCount;
+
+    try {
+      const scFile = await ghApi(`/repos/${OWNER}/${REPO}/contents/site-content.js?ref=${BRANCH}`);
+      siteContent = parseSiteContentJs(fromBase64Utf8(scFile.content));
+    } catch {
+      siteContent = cloneSiteDefaults();
+    }
+
+    dataDirty = false;
+    copyDirty = false;
     dirtyCount = 0;
     renderAll();
     checkPagesStatus();
@@ -392,32 +437,57 @@ window.KAH_IMG = { img, cover };
     const oldTxt = btn.textContent;
     btn.textContent = T().publishing;
     try {
-      const code = generateDataJs();
-      // Validate generated JS locally before pushing
-      parseDataJs(code);
+      let bumpData = false;
+      let bumpCopy = false;
 
-      // 1. Fetch latest data.js sha to avoid conflicts
-      const latestData = await ghApi(`/repos/${OWNER}/${REPO}/contents/data.js?ref=${BRANCH}`);
-      const resData = await ghApi(`/repos/${OWNER}/${REPO}/contents/data.js`, {
-        method: "PUT",
-        body: {
-          message: `Admin update: Behance projects & settings (${projects.length} projects)`,
-          content: toBase64Utf8(code),
-          sha: latestData.sha,
-          branch: BRANCH
-        }
-      });
-      dataSha = resData.content.sha;
+      if (dataDirty || !copyDirty) {
+        const code = generateDataJs();
+        parseDataJs(code);
+        const latestData = await ghApi(`/repos/${OWNER}/${REPO}/contents/data.js?ref=${BRANCH}`);
+        const resData = await ghApi(`/repos/${OWNER}/${REPO}/contents/data.js`, {
+          method: "PUT",
+          body: {
+            message: `Admin update: Behance projects & settings (${projects.length} projects)`,
+            content: toBase64Utf8(code),
+            sha: latestData.sha,
+            branch: BRANCH
+          }
+        });
+        dataSha = resData.content.sha;
+        bumpData = true;
+      }
 
-      // 2. Bump data.js?v=N in index.html so visitors immediately bypass cache
+      if (copyDirty && siteContent) {
+        const scCode = generateSiteContentJs();
+        parseSiteContentJs(scCode);
+        let scSha = undefined;
+        try {
+          const latestSc = await ghApi(`/repos/${OWNER}/${REPO}/contents/site-content.js?ref=${BRANCH}`);
+          scSha = latestSc.sha;
+        } catch {}
+        await ghApi(`/repos/${OWNER}/${REPO}/contents/site-content.js`, {
+          method: "PUT",
+          body: {
+            message: "Admin update: Homepage paragraphs & sections",
+            content: toBase64Utf8(scCode),
+            ...(scSha ? { sha: scSha } : {}),
+            branch: BRANCH
+          }
+        });
+        bumpCopy = true;
+      }
+
+      // Bump cache query versions in index.html so visitors immediately bypass cache
       const idxFile = await ghApi(`/repos/${OWNER}/${REPO}/contents/index.html?ref=${BRANCH}`);
       const idxText = fromBase64Utf8(idxFile.content);
-      const updatedIdx = idxText.replace(/data\.js\?v=(\d+)/, (_, n) => `data.js?v=${Number(n) + 1}`);
+      let updatedIdx = idxText;
+      if (bumpData) updatedIdx = updatedIdx.replace(/data\.js\?v=(\d+)/, (_, n) => `data.js?v=${Number(n) + 1}`);
+      if (bumpCopy) updatedIdx = updatedIdx.replace(/site-content\.js\?v=(\d+)/, (_, n) => `site-content.js?v=${Number(n) + 1}`);
       if (updatedIdx !== idxText) {
         await ghApi(`/repos/${OWNER}/${REPO}/contents/index.html`, {
           method: "PUT",
           body: {
-            message: "Bump data.js cache version after admin update",
+            message: "Bump cache version after admin update",
             content: toBase64Utf8(updatedIdx),
             sha: idxFile.sha,
             branch: BRANCH
@@ -425,6 +495,8 @@ window.KAH_IMG = { img, cover };
         });
       }
 
+      dataDirty = false;
+      copyDirty = false;
       dirtyCount = 0;
       updatePublishBar();
       showToast(T().publishedOk);
@@ -451,7 +523,9 @@ window.KAH_IMG = { img, cover };
     }
   }
 
-  function markDirty() {
+  function markDirty(kind = "data") {
+    if (kind === "copy") copyDirty = true;
+    else dataDirty = true;
     dirtyCount += 1;
     updatePublishBar();
     updateKpis();
@@ -556,9 +630,146 @@ window.KAH_IMG = { img, cover };
     $("#setBehanceCount").value = behanceCount;
   }
 
+  function renderCopyEditor() {
+    const wrap = $("#copySections");
+    if (!wrap || !siteContent) return;
+    const sc = siteContent[copyEditLang] || {};
+    const d = copyEditLang === "ar" ? "rtl" : "ltr";
+    const ar = isAR();
+
+    const inp = (path, label, val, multi = false) => `
+      <label class="field">
+        <span>${esc(label)}</span>
+        ${multi
+          ? `<textarea dir="${d}" rows="3" data-copy-path="${esc(path)}">${esc(val || "")}</textarea>`
+          : `<input type="text" dir="${d}" data-copy-path="${esc(path)}" value="${esc(val || "")}" />`}
+      </label>`;
+
+    wrap.innerHTML = `
+      <details class="copy-sec" open>
+        <summary><span>${ar ? "01 — الهيرو (أعلى الصفحة)" : "01 — Hero Section"}</span><span class="sec-tag">HERO</span></summary>
+        <div class="copy-sec-body">
+          ${inp("kicker", ar ? "الشارة العلوية (Kicker)" : "Top Kicker Badge", sc.kicker)}
+          <div class="form-row-2">
+            ${inp("titleLine1", ar ? "العنوان الرئيسي — السطر الأول" : "Headline — Line 1", sc.titleLine1)}
+            ${inp("titleLine2", ar ? "العنوان الرئيسي — السطر الثاني" : "Headline — Line 2", sc.titleLine2)}
+          </div>
+          ${inp("lede", ar ? "الفقرة التعريفية (Hero Intro)" : "Hero Intro Paragraph", sc.lede, true)}
+          <div class="form-row-2">
+            ${inp("tags", ar ? "القطاعات والمجالات" : "Industries Line", sc.tags)}
+            ${inp("laurelSub", ar ? "الأسواق أسفل شارة بيهانس" : "Laurel Markets Subtext", sc.laurelSub)}
+          </div>
+        </div>
+      </details>
+
+      <details class="copy-sec">
+        <summary><span>${ar ? "02 — فلسفة التصميم (عن خالد)" : "02 — About & Design Philosophy"}</span><span class="sec-tag">ABOUT</span></summary>
+        <div class="copy-sec-body">
+          ${inp("manifesto", ar ? "فقرة فلسفة التصميم (Manifesto)" : "Design Philosophy / About Paragraph", sc.manifesto, true)}
+          <div class="form-row-2">
+            ${inp("avail", ar ? "حالة التفرغ (Availability)" : "Availability Label", sc.avail)}
+            ${inp("loc", ar ? "الموقع والعمل عن بُعد" : "Location & Remote Line", sc.loc)}
+          </div>
+        </div>
+      </details>
+
+      <details class="copy-sec">
+        <summary><span>${ar ? "03 — الخدمات (6 بطاقات)" : "03 — Services (6 Cards)"}</span><span class="sec-tag">SERVICES</span></summary>
+        <div class="copy-sec-body">
+          ${inp("svcSub", ar ? "مقدمة قسم الخدمات" : "Services Intro Paragraph", sc.svcSub, true)}
+          <div class="copy-item-grid">
+            ${(sc.services || []).map((s, i) => `
+              <div class="copy-subcard">
+                <span class="copy-subcard-head">SERVICE 0${i + 1}</span>
+                ${inp(`services.${i}.title`, ar ? "العنوان" : "Title", s.title)}
+                ${inp(`services.${i}.desc`, ar ? "الوصف" : "Description", s.desc, true)}
+              </div>`).join("")}
+          </div>
+        </div>
+      </details>
+
+      <details class="copy-sec">
+        <summary><span>${ar ? "04 — الباقات (3 باقات)" : "04 — Packages (3 Cards)"}</span><span class="sec-tag">PACKAGES</span></summary>
+        <div class="copy-sec-body">
+          ${inp("pkgsSub", ar ? "مقدمة قسم الباقات" : "Packages Intro Paragraph", sc.pkgsSub, true)}
+          <div class="copy-item-grid">
+            ${(sc.packages || []).map((pk, i) => `
+              <div class="copy-subcard">
+                <span class="copy-subcard-head">PACKAGE 0${i + 1}</span>
+                ${inp(`packages.${i}.title`, ar ? "اسم الباقة" : "Package Title", pk.title)}
+                ${inp(`packages.${i}.turn`, ar ? "مدة التنفيذ" : "Turnaround", pk.turn)}
+                ${inp(`packages.${i}.desc`, ar ? "الوصف" : "Description", pk.desc, true)}
+              </div>`).join("")}
+          </div>
+        </div>
+      </details>
+
+      <details class="copy-sec">
+        <summary><span>${ar ? "05 — خطوات العمل (4 مراحل)" : "05 — 4-Step Process"}</span><span class="sec-tag">PROCESS</span></summary>
+        <div class="copy-sec-body">
+          <div class="copy-item-grid">
+            ${(sc.steps || []).map((st, i) => `
+              <div class="copy-subcard">
+                <span class="copy-subcard-head">STEP 0${i + 1}</span>
+                ${inp(`steps.${i}.title`, ar ? "العنوان" : "Step Title", st.title)}
+                ${inp(`steps.${i}.desc`, ar ? "الوصف" : "Description", st.desc, true)}
+              </div>`).join("")}
+          </div>
+        </div>
+      </details>
+
+      <details class="copy-sec">
+        <summary><span>${ar ? "06 — الخبرات المهنية (6 أدوار)" : "06 — Experience Roles (6 Jobs)"}</span><span class="sec-tag">EXPERIENCE</span></summary>
+        <div class="copy-sec-body">
+          ${inp("expSub", ar ? "مقدمة قسم الخبرات" : "Experience Intro Paragraph", sc.expSub, true)}
+          <div class="copy-item-grid">
+            ${(sc.jobs || []).map((jb, i) => `
+              <div class="copy-subcard">
+                <span class="copy-subcard-head">ROLE 0${i + 1}</span>
+                ${inp(`jobs.${i}.company`, ar ? "الشركة / الوكالة" : "Company / Agency", jb.company)}
+                ${inp(`jobs.${i}.when`, ar ? "الفترة الزمنية" : "Dates", jb.when)}
+                ${inp(`jobs.${i}.role`, ar ? "المسمى والموقع" : "Role & Location", jb.role)}
+              </div>`).join("")}
+          </div>
+        </div>
+      </details>
+
+      <details class="copy-sec">
+        <summary><span>${ar ? "07 — بطاقات أبرز النقاط (8 بطاقات)" : "07 — Highlights Wall (8 Cards)"}</span><span class="sec-tag">HIGHLIGHTS</span></summary>
+        <div class="copy-sec-body">
+          <div class="copy-item-grid">
+            ${(sc.notes || []).map((nt, i) => `
+              <div class="copy-subcard">
+                <span class="copy-subcard-head">CARD 0${i + 1}</span>
+                ${inp(`notes.${i}`, ar ? "نص البطاقة" : "Card Text", nt, true)}
+              </div>`).join("")}
+          </div>
+        </div>
+      </details>
+
+      <details class="copy-sec">
+        <summary><span>${ar ? "08 — الختام، نموذج الطلب، والفوتر" : "08 — Closing CTA, Brief & Footer"}</span><span class="sec-tag">FOOTER</span></summary>
+        <div class="copy-sec-body">
+          <div class="form-row-2">
+            ${inp("closingLine1", ar ? "عنوان الختام — سطر 1" : "Closing CTA — Line 1", sc.closingLine1)}
+            ${inp("closingLine2", ar ? "عنوان الختام — سطر 2" : "Closing CTA — Line 2", sc.closingLine2)}
+          </div>
+          ${inp("briefSub", ar ? "مقدمة نموذج الطلب السريع" : "Brief Builder Intro Paragraph", sc.briefSub, true)}
+          ${inp("fStatus", ar ? "حالة التفرغ في الفوتر" : "Footer Availability Status", sc.fStatus)}
+          <div class="form-row-3">
+            ${inp("fTitleLine1", ar ? "عنوان الفوتر — سطر 1" : "Footer Headline — Line 1", sc.fTitleLine1)}
+            ${inp("fTitleLine2", ar ? "عنوان الفوتر — سطر 2 (المميّز)" : "Footer Headline — Line 2", sc.fTitleLine2)}
+            ${inp("fTitleLine3", ar ? "عنوان الفوتر — سطر 3" : "Footer Headline — Line 3", sc.fTitleLine3)}
+          </div>
+        </div>
+      </details>
+    `;
+  }
+
   function renderAll() {
     updateKpis();
     renderProjects();
+    renderCopyEditor();
     renderArchive();
     renderSettings();
     updatePublishBar();
@@ -792,6 +1003,28 @@ window.KAH_IMG = { img, cover };
   });
 
   $("#projSearch").addEventListener("input", (e) => { searchQuery = e.target.value; renderProjects(); });
+
+  $("#copyLangPills").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy-lang]");
+    if (!b) return;
+    copyEditLang = b.dataset.copyLang;
+    $$("#copyLangPills .chip").forEach((x) => x.classList.toggle("on", x === b));
+    renderCopyEditor();
+  });
+
+  $("#copySections").addEventListener("input", (e) => {
+    const el = e.target.closest("[data-copy-path]");
+    if (!el || !siteContent) return;
+    const parts = el.dataset.copyPath.split(".");
+    let cur = siteContent[copyEditLang];
+    for (let i = 0; i < parts.length - 1; i++) {
+      const k = /^\d+$/.test(parts[i]) ? Number(parts[i]) : parts[i];
+      cur = cur[k];
+    }
+    const last = /^\d+$/.test(parts[parts.length - 1]) ? Number(parts[parts.length - 1]) : parts[parts.length - 1];
+    cur[last] = el.value;
+    markDirty("copy");
+  });
   $("#projFilters").addEventListener("click", (e) => {
     const c = e.target.closest("[data-cat]");
     if (!c) return;

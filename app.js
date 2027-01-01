@@ -754,6 +754,90 @@ function applyBehanceSettings() {
   }
 }
 
+function escHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function applySiteContent() {
+  const sc = window.KAH_SITE_CONTENT && window.KAH_SITE_CONTENT[lang];
+  if (!sc) return;
+  const setTxt = (sel, val) => { const el = $(sel); if (el && val) el.textContent = val; };
+
+  if (sc.kicker) {
+    const el = $(".kicker");
+    if (el) el.innerHTML = `<i class="live"></i>${escHtml(sc.kicker)}`;
+  }
+  if (sc.titleLine1 || sc.titleLine2) {
+    const el = $(".hero-title");
+    if (el) {
+      el.innerHTML = `<span class="line"><span class="w">${escHtml(sc.titleLine1 || "")}</span></span><span class="line"><span class="w"><em>${escHtml(sc.titleLine2 || "")}</em></span></span>`;
+    }
+  }
+  setTxt(".hero-lede", sc.lede);
+  setTxt(".hero-tags", sc.tags);
+  setTxt(".laurel-sub", sc.laurelSub);
+  setTxt("#manifesto", sc.manifesto);
+  setTxt(".w-avail", sc.avail);
+  setTxt(".w-loc", sc.loc);
+  setTxt("#services .sec-head > p", sc.svcSub);
+  if (Array.isArray(sc.services)) {
+    const h3s = $$(".svc-card h3"), ps = $$(".svc-card p");
+    sc.services.forEach((s, i) => {
+      if (h3s[i] && s.title) h3s[i].textContent = s.title;
+      if (ps[i] && s.desc) ps[i].textContent = s.desc;
+    });
+  }
+  setTxt(".pkgs-sub", sc.pkgsSub);
+  if (Array.isArray(sc.packages)) {
+    const h3s = $$(".pkg-card h3"), turns = $$(".pkg-turn"), fors = $$(".pkg-for");
+    sc.packages.forEach((pk, i) => {
+      if (h3s[i] && pk.title) h3s[i].textContent = pk.title;
+      if (turns[i] && pk.turn) turns[i].textContent = pk.turn;
+      if (fors[i] && pk.desc) fors[i].textContent = pk.desc;
+    });
+  }
+  if (Array.isArray(sc.steps)) {
+    const h3s = $$(".step h3"), ps = $$(".step p");
+    sc.steps.forEach((st, i) => {
+      if (h3s[i] && st.title) h3s[i].textContent = st.title;
+      if (ps[i] && st.desc) ps[i].textContent = st.desc;
+    });
+  }
+  if (sc.expSub) {
+    const expP = $("#experience .sec-head > p");
+    if (expP) {
+      const lnk = expP.querySelector("a");
+      const lnkHtml = lnk ? " " + lnk.outerHTML : "";
+      expP.innerHTML = escHtml(sc.expSub) + lnkHtml;
+    }
+  }
+  if (Array.isArray(sc.jobs)) {
+    const whens = $$(".job .when"), comps = $$(".job .who b"), roles = $$(".job .who em");
+    sc.jobs.forEach((jb, i) => {
+      if (whens[i] && jb.when) whens[i].textContent = jb.when;
+      if (comps[i] && jb.company) comps[i].textContent = jb.company;
+      if (roles[i] && jb.role) roles[i].textContent = jb.role;
+    });
+  }
+  if (Array.isArray(sc.notes)) {
+    const nps = $$(".t3-note p");
+    sc.notes.forEach((txt, i) => { if (nps[i] && txt) nps[i].textContent = txt; });
+  }
+  if (sc.closingLine1 || sc.closingLine2) {
+    const ct = $(".t3-closing-title");
+    if (ct) ct.innerHTML = `<span class="st-line">${escHtml(sc.closingLine1 || "")}</span><span class="st-line">${escHtml(sc.closingLine2 || "")}</span>`;
+  }
+  setTxt("#brief .sec-head > p", sc.briefSub);
+  if (sc.fStatus) {
+    const fs = $(".f-status");
+    if (fs) fs.innerHTML = `<i class="live"></i>${escHtml(sc.fStatus)}`;
+  }
+  if (sc.fTitleLine1 || sc.fTitleLine2 || sc.fTitleLine3) {
+    const ft = $(".f-title");
+    if (ft) ft.innerHTML = `${escHtml(sc.fTitleLine1 || "")}<br /><span>${escHtml(sc.fTitleLine2 || "")}</span><br />${escHtml(sc.fTitleLine3 || "")}`;
+  }
+}
+
 const langBtn = $("#langBtn");
 function setLang(l, first) {
   lang = l === "ar" && AR ? "ar" : "en";
@@ -761,6 +845,7 @@ function setLang(l, first) {
   document.title = isAR() ? AR.title : EN_META.title;
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = isAR() ? AR.description : EN_META.desc;
   applyStatic();
+  applySiteContent();
   applyBehanceSettings();
   buildManifesto();
   renderGrid(); renderStoreTeaser(); renderFallback(); ruler(); updateBrandLab(); typeof updateWmTip === "function" && updateWmTip();
