@@ -257,9 +257,9 @@ section.work,section.more,section.process,section.experience,section.brief-sec{p
 .toast.show{transform:translate(-50%,0)}
 
 /* ---------- case modal ---------- */
-.case{position:fixed;inset:0;z-index:150;background:rgba(8,8,9,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transition:opacity .45s var(--ease)}
+.case{position:fixed;inset:0;z-index:150;background:rgba(8,8,9,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow-y:auto;overscroll-behavior:contain;color-scheme:dark;scrollbar-width:thin;scrollbar-color:rgba(244,244,242,.24) transparent;opacity:0;transition:opacity .45s var(--ease)}
 .case.open{opacity:1}
-.case-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(70px,8vw,110px) var(--pad) 50px;max-width:1400px;margin:0 auto}
+.case-scroll{min-height:100%;padding:clamp(70px,8vw,110px) var(--pad) 50px;max-width:1400px;margin:0 auto}
 .case-close{position:fixed;top:20px;right:20px;width:50px;height:50px;border-radius:50%;background:var(--paper);color:var(--ink-dark);font-size:17px;z-index:5;transition:transform .4s var(--ease)}
 .case-close:hover{transform:rotate(90deg)}
 .case-head{max-width:880px}

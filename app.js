@@ -128,7 +128,12 @@ const hasGSAP = !!(window.gsap && window.ScrollTrigger);
 if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
 let lenis = null;
 if (window.Lenis && !reduce) {
-  lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
+  lenis = new Lenis({
+    lerp: 0.085,
+    smoothWheel: true,
+    wheelMultiplier: 0.95,
+    prevent: (node) => !!(node && node.closest && node.closest(".case, [data-lenis-prevent]"))
+  });
   if (hasGSAP) {
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => { if (!document.hidden) lenis.raf(t * 1000); });
@@ -453,7 +458,7 @@ $("#workDots").addEventListener("click", (e) => {
    --------------------------------------------------------- */
 const caseEl = $("#case"), caseScroll = $("#caseScroll"), gal = $("#caseGallery");
 let ci = 0, lastFocus = null;
-const galObs = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); galObs.unobserve(en.target); } }), { root: caseScroll, threshold: 0.05 });
+const galObs = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); galObs.unobserve(en.target); } }), { root: caseEl, threshold: 0.05 });
 function openCase(id) {
   ci = Math.max(0, P.findIndex((p) => p.id === id));
   const p = P[ci];
@@ -466,7 +471,7 @@ function openCase(id) {
   const slides = p.images.length ? p.images.map((f) => img(f)) : [cover(p.cover)];
   gal.innerHTML = slides.map((src, i) => `<figure data-i="${i}">${imgTag(src, `${p.title}, image ${i + 1}`, "", "https://mir-s3-cdn-cf.behance.net/projects/404/" + p.cover)}</figure>`).join("");
   $$("figure", gal).forEach((f) => galObs.observe(f));
-  caseEl.hidden = false; caseScroll.scrollTop = 0;
+  caseEl.hidden = false; caseEl.scrollTop = 0; caseScroll.scrollTop = 0;
   requestAnimationFrame(() => caseEl.classList.add("open"));
   lenis && lenis.stop(); document.body.style.overflow = "hidden";
   stage.paused = true;
@@ -494,7 +499,7 @@ document.addEventListener("keydown", (e) => {
 $("#caseClose").addEventListener("click", closeCase);
 $("#casePrev").addEventListener("click", () => stepCase(-1));
 $("#caseNext").addEventListener("click", () => stepCase(1));
-caseEl.addEventListener("click", (e) => { if (e.target === caseScroll) closeCase(); });
+caseEl.addEventListener("click", (e) => { if (e.target === caseEl || e.target === caseScroll) closeCase(); });
 $("#caseBrief").addEventListener("click", () => {
   const p = P[ci];
   selectOpt("need", { branding: "Brand identity", social: "Social media", advertising: "Advertising" }[p.cats[0]]);

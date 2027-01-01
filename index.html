@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;800&family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
   <link rel="stylesheet" href="t3-upgrade.css?v=6" />
   <script type="application/ld+json">
   {
@@ -678,8 +678,8 @@
   </a>
 
   <!-- CASE MODAL -->
-  <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
-    <div class="case-scroll" id="caseScroll">
+  <div class="case" id="case" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+    <div class="case-scroll" id="caseScroll" data-lenis-prevent>
       <button class="case-close" id="caseClose" aria-label="Close project">✕</button>
       <header class="case-head">
         <span class="mono" id="caseKind"></span>
@@ -711,7 +711,7 @@
   <script src="data.js?v=13"></script>
   <script src="store-data.js?v=11"></script>
   <script src="i18n.js?v=13"></script>
-  <script type="module" src="app.js?v=15"></script>
+  <script type="module" src="app.js?v=16"></script>
   <script src="t3-upgrade.js?v=4"></script>
 </body>
 </html>

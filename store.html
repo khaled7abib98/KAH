@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;800&family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
   <link rel="stylesheet" href="store.css?v=13" />
   <link rel="stylesheet" href="t3-upgrade.css?v=6" />
   <script type="application/ld+json">
@@ -489,8 +489,8 @@
   </a>
 
   <!-- PRODUCT DETAIL MODAL -->
-  <div class="case" id="pmModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
-    <div class="case-scroll" id="pmScroll">
+  <div class="case" id="pmModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="case-scroll" id="pmScroll" data-lenis-prevent>
       <button class="case-close" id="pmClose" aria-label="Close product">✕</button>
       <header class="case-head">
         <span class="mono" id="pmKind"></span>
@@ -550,7 +550,7 @@
 
   <script src="vendor/lenis.min.js"></script>
   <script src="store-data.js?v=11"></script>
-  <script src="store.js?v=12"></script>
+  <script src="store.js?v=13"></script>
   <script src="t3-upgrade.js?v=4"></script>
 </body>
 </html>

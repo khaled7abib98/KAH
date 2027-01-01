@@ -309,7 +309,12 @@
      --------------------------------------------------------- */
   let lenis = null;
   if (window.Lenis && !reduce) {
-    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
+    lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      prevent: (node) => !!(node && node.closest && node.closest(".case, [data-lenis-prevent]"))
+    });
     const raf = (t) => { if (!document.hidden) lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
@@ -743,6 +748,7 @@
     $("#pmActions").innerHTML = actions.join("");
 
     modal.hidden = false;
+    modal.scrollTop = 0;
     pmScroll.scrollTop = 0;
     requestAnimationFrame(() => modal.classList.add("open"));
     lenis && lenis.stop();
@@ -775,7 +781,7 @@
     if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProduct(card.dataset.product); }
   });
   $("#pmClose").addEventListener("click", closeProduct);
-  modal.addEventListener("click", (e) => { if (e.target === pmScroll) closeProduct(); });
+  modal.addEventListener("click", (e) => { if (e.target === modal || e.target === pmScroll) closeProduct(); });
 
   // Lightbox
   const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
