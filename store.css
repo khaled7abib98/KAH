@@ -191,10 +191,13 @@ html[dir="rtl"] .pg-scrim{background:linear-gradient(270deg,rgba(8,8,9,.96) 0%,r
 .pm-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:clamp(28px,4vw,48px);align-items:start;margin-top:24px}
 .pm-preview{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0c0c10;aspect-ratio:16/10;position:relative;margin-bottom:28px}
 .pm-preview img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.pm-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:-14px 0 28px}
-.pm-gallery button{border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--bg2);cursor:zoom-in;transition:border-color .3s,transform .3s}
-.pm-gallery button:hover{border-color:var(--ca,var(--accent));transform:translateY(-2px)}
+.pm-preview .pm-video{width:100%;height:100%;object-fit:contain;background:#080809;display:block}
+.pm-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-14px 0 28px}
+.pm-gallery button{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--bg2);cursor:pointer;transition:border-color .3s,transform .3s}
+.pm-gallery button:hover,.pm-gallery button.on{border-color:var(--ca,var(--accent));transform:translateY(-2px)}
+.pm-gallery button.on{box-shadow:0 0 0 1px var(--ca,var(--accent))}
 .pm-gallery img{width:100%;height:100%;object-fit:cover}
+.pm-vid-badge{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:999px;background:rgba(8,8,9,.82);border:1px solid rgba(244,244,242,.45);color:#f4f4f2;display:grid;place-items:center;font-size:13px;padding-inline-start:2px;pointer-events:none}
 
 .pm-block{padding-top:24px;margin-top:24px;border-top:1px solid var(--line)}
 .pm-block h3{font:600 13px var(--mono);color:var(--ca,var(--accent));text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
@@ -221,6 +224,8 @@ html[dir="rtl"] .pg-scrim{background:linear-gradient(270deg,rgba(8,8,9,.96) 0%,r
 .pm-ticket .btn-line{border-color:rgba(0,0,0,.25);color:var(--ink-dark)}
 .pm-ticket .btn-line:hover{background:rgba(0,0,0,.06);border-color:#000}
 .pm-ticket-note{font-size:12px;color:#555;line-height:1.5;text-align:center;margin-top:2px}
+.pm-setup-note{font-size:12.5px;color:#2b2b30;line-height:1.55;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.055);border:1px solid rgba(0,0,0,.1);margin:-2px 0 2px}
+html[dir="rtl"] .pm-setup-note{line-height:1.7}
 
 /* ---------- RTL Support for Store ---------- */
 html[dir="rtl"] .store-title{font-weight:900;line-height:1.38;font-size:clamp(36px,5.4vw,80px);letter-spacing:0}

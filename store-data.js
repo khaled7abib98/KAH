@@ -50,30 +50,36 @@ window.KAH_PRODUCTS = [
     coverTitle: "PackGlass\n3D Studio",
     oneTime: true,
     tagline: {
-      en: "3D packaging design, live dieline folding & 4K product video studio — runs 100% offline on Mac & Windows.",
-      ar: "استوديو تصميم العبوات ثلاثي الأبعاد وطيّ الدايلاين وفيديو المنتجات بدقة 4K — يعمل محليًا بالكامل على ماك وويندوز."
+      en: "3D packaging design, live SVG or PDF dieline folding & 4K product video studio — runs 100% offline on Mac & Windows.",
+      ar: "استوديو تصميم العبوات ثلاثي الأبعاد وطيّ دايلاين SVG أو PDF وفيديو المنتجات بدقة 4K — يعمل محليًا بالكامل على ماك وويندوز."
     },
     description: {
-      en: "Our first flagship desktop app built for packaging designers and brand studios. Pick a parametric box template or import your own SVG dieline (CUT/CREASE), apply outside & inside artwork from Illustrator or Photoshop with live 3D folding, and render 4K stills (up to 8192px print textures), GLB 3D models, or 60fps MP4 & transparent WebM product videos. One-time purchase — zero monthly subscriptions.",
-      ar: "أول برنامج رسمي من مختبر KAH مصمّم خصيصًا لمصممي التغليف واستوديوهات الهويات البصرية. اختر قالب عبوة جاهز أو استورد ملف SVG دايلاين خاص بك (CUT/CREASE)، وطبّق تصميمك من إليستريتور أو فوتوشوب مع معاينة طيّ ثلاثية الأبعاد فورية، ثم صدّر صورًا بدقة 4K (خامات طباعة حتى 8192px) أو ملفات 3D GLB أو فيديوهات MP4 وWebM شفافة بسرعة 60 إطارًا. دفعة واحدة مدى الحياة — بدون اشتراك شهري."
+      en: "Our first flagship desktop app built for packaging designers and brand studios. Pick from 20 ready-made templates or import your own SVG or vector PDF dieline, apply outside & inside artwork from Illustrator or Photoshop with live 3D folding, run print preflight checks, and export 300 DPI print-ready sheets, 4K stills, GLB 3D models, or up to 4K60 MP4 & transparent WebM product videos. One-time purchase — zero monthly subscriptions.",
+      ar: "أول برنامج رسمي من مختبر KAH مصمّم خصيصًا لمصممي التغليف واستوديوهات الهويات البصرية. اختر من 20 قالبًا جاهزًا أو استورد الدايلاين الخاص بك بصيغة SVG أو PDF فيكتور، وطبّق تصميمك من إليستريتور أو فوتوشوب مع طيّ مباشر في 3D وفحص ما قبل الطباعة، ثم صدّر ملفًا جاهزًا للطباعة بدقة 300 DPI أو صور 4K أو نماذج GLB أو فيديوهات حتى 4K60 بصيغ MP4 وWebM شفاف. دفعة واحدة مدى الحياة — بدون اشتراك شهري."
     },
     compatibility: ["macOS (Apple Silicon & Intel)", "Windows 10/11 (x64)", "Arabic & English UI", "Offline · One-Time"],
     compatibilityAr: ["ماك (Apple Silicon و Intel)", "ويندوز 10/11 (64-bit)", "واجهة عربية وإنجليزية", "بدون اشتراك شهري"],
     highlights: {
       en: [
-        "3 integrated workspaces: Structure (Dieline), Artwork (Outside & Inside), and 3D Studio",
-        "Import custom SVG dielines with automatic CUT & CREASE fold detection",
-        "Export 4K PNG stills (up to 8192px textures), 3D GLB, and 1080p60 / 4K60 MP4 & transparent WebM",
-        "Full native Arabic & English interface with offline .packglass project files",
-        "One-time $29 launch license (Save 41% off $49) — pay once, no recurring subscription"
+        "20 ready-made templates: 11 folding boxes and 9 containers, including bottles, cups, pouches and coffee bags",
+        "Import your own SVG or vector PDF dieline and fold it live in 3D, with control over every crease",
+        "Preflight check for low-resolution images, missing 3 mm bleed and text too close to the edge",
+        "Print-ready 300 DPI sheet with cut lines, creases, bleed and safe area",
+        "4K stills, video up to 4K60 (MP4 or transparent WebM), GLB models and multi-size batch export",
+        "Full Arabic & English interface, works offline — pay $29 once, no subscription"
       ],
       ar: [
-        "3 مساحات عمل متكاملة: الهيكل والدايلاين، تطبيق التصميم (خارجي وداخلي)، واستوديو الإخراج ثلاثي الأبعاد",
-        "استيراد ملفات SVG Dieline المخصصة مع التعرّف التلقائي على خطوط القصّ والطيّ",
-        "تصدير صور 4K (حتى 8192px) وملفات 3D GLB وفيديوهات 1080p60 / 4K60 بصيغ MP4 وWebM شفاف",
-        "واجهة عربية وإنجليزية أصلية بالكامل مع حفظ مشاريع .packglass محليًا بدون إنترنت",
-        "رخصة شراء لمرة واحدة بسعر الإطلاق $29 بدلًا من $49 (وفّر 41%) — تدفع مرة واحدة فقط بدون اشتراك شهري"
+        "20 قالبًا جاهزًا: 11 علبة قابلة للطي و9 عبوات، منها الزجاجات والأكواب والأكياس وأكياس القهوة",
+        "استورد الدايلاين الخاص بك بصيغة SVG أو PDF فيكتور واطوِه مباشرة في 3D مع التحكم في كل خط تكسير",
+        "فحص ما قبل الطباعة للصور ضعيفة الدقة ونقص البليد 3 مم والنصوص القريبة من الحواف",
+        "ملف جاهز للطباعة بدقة 300 DPI يشمل خطوط القص والتكسير والبليد والمنطقة الآمنة",
+        "صور 4K وفيديو حتى 4K60 (MP4 أو WebM شفاف) ونماذج GLB وتصدير جماعي بعدة مقاسات",
+        "واجهة عربية وإنجليزية كاملة تعمل بدون إنترنت — تدفع $29 مرة واحدة بدون اشتراك"
       ]
+    },
+    setupNote: {
+      en: "macOS or Windows may show a security warning the first time you open the app. Setup steps are included with your download.",
+      ar: "قد يظهر تحذير أمان من ماك أو ويندوز عند أول تشغيل، وخطوات الفتح مرفقة مع البرنامج."
     },
     specs: {
       format: ".dmg (macOS) + .exe (Win)",
@@ -84,11 +90,23 @@ window.KAH_PRODUCTS = [
     changelog: [
       { v: "v3.0.0", date: "Dec 2026", notes: { en: "Public launch release — macOS Apple Silicon, macOS Intel & Windows Portable builds, 4K60 video engine, full Arabic & English UI.", ar: "إصدار الإطلاق الرسمي — نسخ macOS Apple Silicon وIntel وWindows، محرك فيديو 4K60، وواجهة عربية وإنجليزية كاملة." } }
     ],
-    buyUrl: "",       // Paste Gumroad / Lemon Squeezy checkout URL anytime
-    downloadUrl: "",  // Keep installers private (delivered after purchase, never in public repo)
+    buyUrl: "",       // Leave empty until a checkout link is added
+    downloadUrl: "",  // Keep installers private (never in public repo)
     demoUrl: "",
     cover: "assets/store/packglass-banner.jpg",
-    gallery: ["assets/store/packglass-banner.jpg"]
+    gallery: [
+      { src: "assets/store/packglass-01-studio.jpg", alt: { en: "PackGlass 3D Studio — 3D unboxing scene & 4K60 video presets", ar: "PackGlass 3D Studio — استوديو الإخراج ثلاثي الأبعاد وفيديو 4K60" } },
+      { src: "assets/store/packglass-02-dieline.jpg", alt: { en: "PackGlass 3D Studio — 11 folding box templates & live 2D dieline", ar: "PackGlass 3D Studio — 11 قالب علبة قابلة للطي ودايلاين 2D مباشر" } },
+      { src: "assets/store/packglass-03-artwork-preflight.jpg", alt: { en: "PackGlass 3D Studio — Artwork editor, 3 mm bleed guides & 300 DPI preflight check", ar: "PackGlass 3D Studio — محرر التصميم وفحص ما قبل الطباعة وملف 300 DPI" } },
+      { src: "assets/store/packglass-04-containers-dark.jpg", alt: { en: "PackGlass 3D Studio — 9 containers library in Pro Dark Studio", ar: "PackGlass 3D Studio — مكتبة الـ 9 عبوات والزجاجات في الوضع الداكن" } },
+      { src: "assets/store/packglass-05-arabic-rtl.jpg", alt: { en: "PackGlass 3D Studio — Full native Arabic RTL interface", ar: "PackGlass 3D Studio — واجهة عربية RTL كاملة وأصلية" } },
+      { src: "assets/store/packglass-06-batch-export.jpg", alt: { en: "PackGlass 3D Studio — Multi-size & multi-angle 4K batch export", ar: "PackGlass 3D Studio — التصدير الجماعي بعدة مقاسات وزوايا كاميرا" } }
+    ],
+    video: {
+      src: "assets/store/packglass-demo.mp4",
+      poster: "assets/store/packglass-demo-poster.jpg",
+      alt: { en: "PackGlass 3D Studio — 6-second Hero Unboxing Reveal rendered inside the app", ar: "PackGlass 3D Studio — فيديو عرض ثلاثي الأبعاد مُصدَّر مباشرة من البرنامج" }
+    }
   },
   {
     id: "kah-layer-exporter",

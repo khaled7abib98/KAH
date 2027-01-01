@@ -60,10 +60,10 @@
       relayEyebrow: "From order to studio in minutes",
       r1t: "Pick your tool",
       r1p: "Inspect live specs for PackGlass 3D Studio or any Adobe Creative Cloud utility.",
-      r2t: "Pay once, locally or global",
-      r2p: "Order directly via WhatsApp (InstaPay / bank transfer in Egypt & Gulf) or card checkout.",
+      r2t: "Pay once, directly",
+      r2p: "Order directly via WhatsApp and pay by InstaPay or bank transfer.",
       r3t: "Clean offline install",
-      r3p: "Receive your signed .dmg, .exe, .ccx or .jsx installer — runs 100% locally on your machine.",
+      r3p: "Receive your installer with step-by-step setup instructions — runs 100% locally on your machine.",
       r4t: "Own it forever",
       r4p: "Commercial license included, zero monthly fees, plus direct WhatsApp support from Khaled.",
       wallTitle: '<span class="st-line">Built for</span><span class="st-line">real studios.</span>',
@@ -71,22 +71,22 @@
       wn1: "Pay $29 once for PackGlass 3D Studio — zero recurring subscriptions, yours forever.",
       wn2: "macOS Apple Silicon, Intel Mac & Windows 64-bit installers ready out of the box.",
       wn3: "100% offline desktop engine — your unreleased client packaging artwork and .packglass project files never touch a cloud server.",
-      wn4: "Import custom Illustrator SVG dielines with automatic CUT & CREASE folding.",
+      wn4: "Import custom SVG or vector PDF dielines with live 3D folding and control over every crease.",
       wn5: "Export 4K stills (up to 8192px print textures), GLB 3D models & 60fps MP4 / WebM videos.",
       wn6: "Native Arabic RTL & English interface across every tool — no broken ligatures or flipped panels.",
-      wn7: "Easy local payment in Egypt & the Gulf via WhatsApp / InstaPay, alongside global checkout.",
+      wn7: "Easy local payment in Egypt & the Gulf via WhatsApp, InstaPay or bank transfer.",
       wn8: "Need a custom automation script for your agency team? Commission bespoke tools directly.",
       closingTitle: '<span class="st-line">Your workflow deserves</span><span class="st-line">faster tools.</span>',
       closingWa: "Order on WhatsApp ↗",
       noteEyebrow: "Supported platforms",
-      noteBody: "Instant checkout via Gumroad / Lemon Squeezy, direct download for freebies, or quick order via WhatsApp for local payment in Egypt & the Gulf.",
+      noteBody: "Order via WhatsApp or email, pay by InstaPay or bank transfer, and receive your files after payment is confirmed.",
       stat1: "plugins, scripts & tools in the lab",
       stat2: "built natively for Adobe Creative Cloud",
       stat3: "Arabic & English workflow ready",
       stat4: "commercial license & direct support",
       pgBadge: "FIRST RELEASE · NOW LIVE",
       pgSave: "SAVE 41%",
-      pgDesc: "3D packaging design, live SVG dieline folding, 4K stills & 60fps product video — running 100% offline on macOS & Windows with full Arabic & English UI.",
+      pgDesc: "3D packaging design, live SVG or PDF dieline folding, 4K stills & 60fps product video — running 100% offline on macOS & Windows with full Arabic & English UI.",
       pgOneTimeBanner: "<strong>One-time purchase · No subscription.</strong> Pay $29 once and own it forever.",
       pgPriceNote: "One-time payment · Zero monthly fees",
       pgBuyBtn: "Get PackGlass — $29 →",
@@ -141,7 +141,8 @@
       btnWaSupport: "Ask on WhatsApp",
       btnEmail: "Inquire by email",
       btnDemo: "Watch Demo ↗",
-      ticketNoteLive: "Instant digital delivery. Need local payment (InstaPay / bank transfer)? Order directly via WhatsApp.",
+      videoLabel: "Video preview",
+      ticketNoteLive: "Delivered via WhatsApp or email after payment is confirmed. Setup instructions included.",
       ticketNoteFree: "100% free to download and use in personal and commercial projects.",
       ticketNoteSoon: "Currently in final testing. Message me on WhatsApp for early access or launch notification.",
       open: "Inspect",
@@ -196,10 +197,10 @@
       relayEyebrow: "من الطلب إلى جهازك خلال دقائق",
       r1t: "اختر أداتك",
       r1p: "استعرض مواصفات PackGlass 3D Studio أو أي إضافة من إضافات Adobe Creative Cloud.",
-      r2t: "ادفع مرة واحدة محليًا أو دوليًا",
-      r2p: "اطلب مباشرة عبر واتساب (إنستاباي / تحويل بنكي في مصر والخليج) أو بالبطاقة.",
+      r2t: "ادفع مرة واحدة مباشرة",
+      r2p: "اطلب مباشرة عبر واتساب وادفع بإنستاباي أو تحويل بنكي.",
       r3t: "تثبيت محلي سريع",
-      r3p: "استلم ملف التثبيت (.dmg أو .exe أو .ccx أو .jsx) ويعمل 100% على جهازك بدون إنترنت.",
+      r3p: "استلم ملف التثبيت مع خطوات تشغيل واضحة، ويعمل 100% على جهازك بدون إنترنت.",
       r4t: "امتلكه للأبد",
       r4p: "رخصة استخدام تجاري، بدون أي رسوم شهرية، مع دعم مباشر عبر واتساب من خالد.",
       wallTitle: '<span class="st-line">مصممة لفرق</span><span class="st-line">العمل الحقيقية.</span>',
@@ -207,22 +208,22 @@
       wn1: "ادفع $29 مرة واحدة لبرنامج PackGlass 3D Studio — بدون اشتراكات شهرية ويبقى ملكك للأبد.",
       wn2: "نسخ جاهزة فورًا لأجهزة ماك (Apple Silicon و Intel) وأجهزة ويندوز 64-bit.",
       wn3: "يعمل محليًا 100% بدون إنترنت — ملفات تغليف عملائك السرية لا تغادر جهازك أبدًا.",
-      wn4: "استورد ملفات SVG Dieline من إليستريتور مع تعرّف تلقائي لخطوط القصّ والطيّ.",
+      wn4: "استورد الدايلاين الخاص بك بصيغة SVG أو PDF فيكتور واطوِه مباشرة في 3D مع التحكم في كل خط تكسير.",
       wn5: "تصدير صور 4K (خامات حتى 8192px) وملفات 3D GLB وفيديوهات 60 إطارًا بصيغ MP4 وWebM.",
       wn6: "واجهة عربية RTL وإنجليزية أصلية في كل أداة — بدون تقطيع حروف أو قوائم مقلوبة.",
-      wn7: "خيارات دفع محلية سهلة في مصر والخليج عبر واتساب وإنستاباي إلى جانب الدفع الدولي.",
+      wn7: "دفع محلي سهل في مصر والخليج عبر واتساب وإنستاباي أو تحويل بنكي.",
       wn8: "هل يحتاج فريقك سكربتًا مخصصًا لمهام متكررة؟ يمكنك طلب تطوير أداة خاصة باستوديوك.",
       closingTitle: '<span class="st-line">سير عملك يستحق</span><span class="st-line">أدوات أسرع.</span>',
       closingWa: "اطلب عبر واتساب ↗",
       noteEyebrow: "المنصات المدعومة",
-      noteBody: "شراء وتحميل فوري عبر Gumroad وLemon Squeezy، تحميل مباشر للأدوات المجانية، أو طلب سريع عبر واتساب لخيارات الدفع المحلية في مصر والخليج.",
+      noteBody: "اطلب عبر واتساب أو الإيميل، وادفع بإنستاباي أو تحويل بنكي، واستلم ملفاتك بعد تأكيد الدفع.",
       stat1: "إضافة وسكربت وأداة متخصصة",
       stat2: "مصممة خصيصًا لبرامج Adobe Creative Cloud",
       stat3: "متوافقة بالكامل مع العربية والإنجليزية",
       stat4: "رخصة استخدام تجاري ودعم مباشر",
       pgBadge: "الإصدار الأول · متاح الآن",
       pgSave: "خصم 41%",
-      pgDesc: "برنامج تصميم العبوات ثلاثي الأبعاد وطيّ الدايلاين وإخراج صور 4K وفيديوهات 60 إطارًا — يعمل محليًا بالكامل على ماك وويندوز بواجهة عربية وإنجليزية.",
+      pgDesc: "برنامج تصميم العبوات ثلاثي الأبعاد وطيّ دايلاين SVG أو PDF وإخراج صور 4K وفيديوهات 60 إطارًا — يعمل محليًا بالكامل على ماك وويندوز بواجهة عربية وإنجليزية.",
       pgOneTimeBanner: "<strong>شراء لمرة واحدة · بدون اشتراك شهري.</strong> ادفع $29 مرة واحدة فقط وامتلكه للأبد.",
       pgPriceNote: "دفعة واحدة فقط · بدون أي رسوم شهرية",
       pgBuyBtn: "احصل على PackGlass بـ $29 ←",
@@ -270,16 +271,17 @@
       empty: "لا توجد أدوات مطابقة لخيارات البحث الحالية.",
       resetFilter: "عرض جميع الأدوات",
       specs: { format: "الصيغة", size: "الحجم", license: "الرخصة", updates: "التحديثات" },
-      btnBuy: "شراء وتحميل فوري ↗",
+      btnBuy: "شراء وتحميل ↗",
       btnDownload: "تحميل مجاني مباشر ↓",
       btnWaOrder: "اطلب عبر واتساب ←",
       btnWaNotify: "اطلب إشعار الإطلاق / حجز مسبق ←",
       btnWaSupport: "تواصل عبر واتساب",
       btnEmail: "الاستفسار بالبريد الإلكتروني",
       btnDemo: "مشاهدة العرض التوضيحي ↗",
-      ticketNoteLive: "تسليم رقمي فوري. لخيارات الدفع المحلية في مصر والخليج، يمكنك الطلب مباشرة عبر واتساب.",
+      videoLabel: "فيديو تعريفي",
+      ticketNoteLive: "التسليم عبر واتساب أو الإيميل بعد تأكيد الدفع، ومعه خطوات التثبيت.",
       ticketNoteFree: "مجاني بالكامل للتحميل والاستخدام في المشاريع الشخصية والتجارية.",
-      ticketNoteSoon: "الأداة حاليًا في مرحلة الاختبار النهائي. تواصل معي عبر واتساب للحصول على إشعار فوري عند الإطلاق.",
+      ticketNoteSoon: "الأداة حاليًا في مرحلة الاختبار النهائي. تواصل معي عبر واتساب للحصول على إشعار عند الإطلاق.",
       open: "التفاصيل",
       waCustomMsg: "السلام عليكم خالد 👋 — أرغب في مناقشة تطوير بلاجن أو أداة مخصصة لفريق العمل.",
       waOrderMsg: (p) => `السلام عليكم خالد 👋 — أرغب في الحصول على "${p.title.ar}" (${p.version}). هل يمكنك تزويدي بتفاصيل الشراء والدفع؟`,
@@ -582,11 +584,12 @@
      6. Product Detail Modal + Lightbox
      --------------------------------------------------------- */
   const modal = $("#pmModal"), pmScroll = $("#pmScroll");
-  let lastFocus = null;
+  let lastFocus = null, closeTimer = 0;
 
   function openProduct(id) {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return;
+    clearTimeout(closeTimer);
     activeProduct = p;
     if (modal.hidden) lastFocus = document.activeElement;
     modal.style.setProperty("--ca", p.accent || "#D71921");
@@ -596,28 +599,80 @@
     $("#pmTagline").textContent = loc(p.tagline);
     $("#pmDesc").textContent = loc(p.description);
 
-    // Preview & Gallery
-    const images = [p.cover, ...(p.gallery || [])].filter(Boolean);
-    lbImages = images;
+    // Preview & Gallery (supports cover + up to 6 real screenshots + optional short video; zero empty slots)
+    const media = [];
+    const seen = new Set();
+    const pushImg = (item) => {
+      const src = typeof item === "string" ? item : item && item.src;
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      media.push({
+        type: "image",
+        src,
+        alt: (typeof item === "object" && item.alt ? loc(item.alt) : "") || loc(p.title),
+        isCover: src === p.cover
+      });
+    };
+    if (p.cover) pushImg(p.cover);
+    (p.gallery || []).forEach((g) => {
+      if (g && typeof g === "object" && g.type === "video" && g.src) {
+        media.push({ type: "video", src: g.src, poster: g.poster || p.cover || "", alt: loc(g.alt) || T().videoLabel });
+      } else {
+        pushImg(g);
+      }
+    });
+    if (p.video && p.video.src) {
+      media.push({
+        type: "video",
+        src: p.video.src,
+        poster: p.video.poster || p.cover || "",
+        alt: loc(p.video.alt) || T().videoLabel
+      });
+    }
+
+    lbImages = media.filter((m) => m.type === "image").map((m) => m.src);
     const prevEl = $("#pmPreview");
     const lockup = p.coverTitle
       ? `<div class="p-cover-lockup"><span class="pcl-eyebrow">KAH STUDIO</span><span class="pcl-name">${p.coverTitle}</span></div>`
       : "";
-    if (images.length) {
-      prevEl.innerHTML = `<img src="${images[0]}" alt="${loc(p.title)}" data-lb="0" />${lockup}`;
+
+    const renderMediaStage = (idx) => {
+      const m = media[idx];
+      if (!m) { prevEl.innerHTML = blueprintHTML(p, true); return; }
+      if (m.type === "video") {
+        prevEl.innerHTML = `<video class="pm-video" src="${m.src}"${m.poster ? ` poster="${m.poster}"` : ""} controls playsinline preload="metadata"></video>`;
+      } else {
+        const lbPos = lbImages.indexOf(m.src);
+        prevEl.innerHTML = `<img src="${m.src}" alt="${m.alt}" data-lb="${lbPos >= 0 ? lbPos : 0}" />${m.isCover ? lockup : ""}`;
+      }
+      $$("#pmGallery button").forEach((b, k) => b.classList.toggle("on", k === idx));
+    };
+
+    if (media.length) {
+      renderMediaStage(0);
     } else {
       prevEl.innerHTML = blueprintHTML(p, true);
     }
 
     const galEl = $("#pmGallery");
-    if (images.length > 1) {
+    if (media.length > 1) {
       galEl.hidden = false;
-      galEl.innerHTML = images
-        .map((src, idx) => `<button type="button" data-lb="${idx}" aria-label="Preview ${idx + 1}"><img src="${src}" alt="" loading="lazy" /></button>`)
+      galEl.innerHTML = media
+        .map((m, idx) => {
+          const thumbSrc = m.type === "video" ? (m.poster || p.cover || "") : m.src;
+          const badge = m.type === "video" ? `<span class="pm-vid-badge" aria-hidden="true">▶</span>` : "";
+          return `<button type="button" class="${idx === 0 ? "on" : ""}${m.type === "video" ? " is-video" : ""}" data-media-idx="${idx}" aria-label="${m.type === "video" ? T().videoLabel : `${loc(p.title)} ${idx + 1}`}">${thumbSrc ? `<img src="${thumbSrc}" alt="" loading="lazy" />` : ""}${badge}</button>`;
+        })
         .join("");
+      galEl.onclick = (ev) => {
+        const btn = ev.target.closest("[data-media-idx]");
+        if (!btn) return;
+        renderMediaStage(+btn.dataset.mediaIdx);
+      };
     } else {
       galEl.hidden = true;
       galEl.innerHTML = "";
+      galEl.onclick = null;
     }
 
     // Highlights
@@ -650,6 +705,18 @@
       <dt>${T().specs.license}</dt><dd>${loc(sp.license) || "—"}</dd>
       <dt>${T().specs.updates}</dt><dd>${loc(sp.updates) || "—"}</dd>
     `;
+
+    const setupEl = $("#pmSetupNote");
+    if (setupEl) {
+      const noteTxt = p.setupNote ? loc(p.setupNote) : "";
+      if (noteTxt) {
+        setupEl.hidden = false;
+        setupEl.textContent = noteTxt;
+      } else {
+        setupEl.hidden = true;
+        setupEl.textContent = "";
+      }
+    }
 
     // Multi-mode Actions (External checkout / Direct download / WhatsApp / Email / Demo)
     const actions = [];
@@ -685,8 +752,11 @@
   }
 
   function closeProduct() {
+    const vid = $("#pmPreview video");
+    if (vid) vid.pause();
     modal.classList.remove("open");
-    setTimeout(() => (modal.hidden = true), 380);
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => (modal.hidden = true), 380);
     lenis && lenis.start();
     document.body.style.overflow = "";
     activeProduct = null;

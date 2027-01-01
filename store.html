@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;800&family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="store.css?v=11" />
+  <link rel="stylesheet" href="store.css?v=13" />
   <link rel="stylesheet" href="t3-upgrade.css?v=6" />
   <script type="application/ld+json">
   {
@@ -154,7 +154,7 @@
                 </div>
               </div>
               <ul class="hps-list">
-                <li><span data-i18n="hps1">Live Dielines</span><b dir="ltr">SVG</b></li>
+                <li><span data-i18n="hps1">Live Dielines</span><b dir="ltr">SVG / PDF</b></li>
                 <li><span data-i18n="hps2">Export Video</span><b dir="ltr">4K60</b></li>
                 <li><span data-i18n="hps3">Textures</span><b dir="ltr">8192px</b></li>
                 <li><span data-i18n="hps4">Languages</span><b dir="ltr">AR / EN</b></li>
@@ -256,7 +256,7 @@
             <span class="pg-save mono" data-i18n="pgSave">SAVE 41%</span>
           </div>
           <h2 class="pg-title">PackGlass 3D Studio</h2>
-          <p class="pg-desc" data-i18n="pgDesc">3D packaging design, live SVG dieline folding, 4K stills &amp; 60fps product video — running 100% offline on macOS &amp; Windows with full Arabic &amp; English UI.</p>
+          <p class="pg-desc" data-i18n="pgDesc">3D packaging design, live SVG or PDF dieline folding, 4K stills &amp; 60fps product video — running 100% offline on macOS &amp; Windows with full Arabic &amp; English UI.</p>
           <div class="pg-onetime">
             <i class="live"></i>
             <span data-i18n="pgOneTimeBanner"><strong>One-time purchase · No subscription.</strong> Pay $29 once and own it forever.</span>
@@ -363,8 +363,8 @@
         <span class="eyebrow mono" data-i18n="relayEyebrow">From order to studio in minutes</span>
         <ol class="steps t3-relay">
           <li class="step"><div class="step-head"><b class="mono">01</b><span class="step-dot"></span></div><h3 data-i18n="r1t">Pick your tool</h3><p data-i18n="r1p">Inspect live specs for PackGlass 3D Studio or any Adobe Creative Cloud utility.</p></li>
-          <li class="step"><div class="step-head"><b class="mono">02</b><span class="step-dot"></span></div><h3 data-i18n="r2t">Pay once, locally or global</h3><p data-i18n="r2p">Order directly via WhatsApp (InstaPay / bank transfer in Egypt &amp; Gulf) or card checkout.</p></li>
-          <li class="step"><div class="step-head"><b class="mono">03</b><span class="step-dot"></span></div><h3 data-i18n="r3t">Clean offline install</h3><p data-i18n="r3p">Receive your signed .dmg, .exe, .ccx or .jsx installer — runs 100% locally on your machine.</p></li>
+          <li class="step"><div class="step-head"><b class="mono">02</b><span class="step-dot"></span></div><h3 data-i18n="r2t">Pay once, directly</h3><p data-i18n="r2p">Order directly via WhatsApp and pay by InstaPay or bank transfer.</p></li>
+          <li class="step"><div class="step-head"><b class="mono">03</b><span class="step-dot"></span></div><h3 data-i18n="r3t">Clean offline install</h3><p data-i18n="r3p">Receive your installer with step-by-step setup instructions — runs 100% locally on your machine.</p></li>
           <li class="step"><div class="step-head"><b class="mono">04</b><span class="step-dot"></span></div><h3 data-i18n="r4t">Own it forever</h3><p data-i18n="r4p">Commercial license included, zero monthly fees, plus direct WhatsApp support from Khaled.</p></li>
         </ol>
       </div>
@@ -398,7 +398,7 @@
               <div class="t3-note-meta mono"><span>PRIVACY</span><b>LOCAL FIRST</b></div>
             </article>
             <article class="t3-note" data-size="l" style="--nr:-2deg">
-              <p data-i18n="wn4">Import custom Illustrator SVG dielines with automatic CUT &amp; CREASE folding.</p>
+              <p data-i18n="wn4">Import custom SVG or vector PDF dielines with live 3D folding and control over every crease.</p>
               <div class="t3-note-meta mono"><span>DIELINE</span><b>LIVE 3D FOLD</b></div>
             </article>
           </div>
@@ -414,7 +414,7 @@
           </div>
           <div class="t3-wall-col">
             <article class="t3-note" data-size="m" style="--nr:-2.2deg">
-              <p data-i18n="wn7">Easy local payment in Egypt &amp; the Gulf via WhatsApp / InstaPay, alongside global checkout.</p>
+              <p data-i18n="wn7">Easy local payment in Egypt &amp; the Gulf via WhatsApp, InstaPay or bank transfer.</p>
               <div class="t3-note-meta mono"><span>CHECKOUT</span><b>DIRECT</b></div>
             </article>
             <article class="t3-note" data-size="s" style="--nr:1.4deg">
@@ -532,6 +532,7 @@
           <div class="pm-ticket-price" id="pmTicketPrice"></div>
           <div class="pm-onetime" id="pmOneTime" hidden></div>
           <dl id="pmSpecs"></dl>
+          <p class="pm-setup-note" id="pmSetupNote" hidden></p>
           <div id="pmActions" style="display:grid;gap:10px"></div>
           <p class="pm-ticket-note" id="pmTicketNote"></p>
         </aside>
@@ -548,8 +549,8 @@
   </div>
 
   <script src="vendor/lenis.min.js"></script>
-  <script src="store-data.js?v=9"></script>
-  <script src="store.js?v=11"></script>
+  <script src="store-data.js?v=11"></script>
+  <script src="store.js?v=12"></script>
   <script src="t3-upgrade.js?v=4"></script>
 </body>
 </html>
